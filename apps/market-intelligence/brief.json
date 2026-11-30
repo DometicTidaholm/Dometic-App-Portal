@@ -1,6 +1,6 @@
 {
-  "revision": "2026-11-27",
-  "added": 0,
+  "revision": "2026-11-30",
+  "added": 1,
   "stories": [
     {
       "category": "industry",
@@ -536,6 +536,22 @@
         }
       ],
       "family": "Climate & ventilation"
+    },
+    {
+      "id": "story-783b412f64c9a436e3fc",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-11-30",
+      "title": "Ahorn Camp T 690 & A 690 Move: Günstige Einsteiger-Wohnmobile",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/neuheiten/guenstiger-einstieg-ahorn-camp-t-690-a-690-move/"
+        }
+      ],
+      "language": "de"
     },
     {
       "id": "story-6d9c1f65801e98e381d3",
@@ -1193,8 +1209,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-11-29T14:42:10.899547+00:00",
-    "Europe": "2026-11-29T14:42:10.899547+00:00"
+    "China": "2026-11-30T17:40:52.416753+00:00",
+    "Europe": "2026-11-30T17:40:52.416753+00:00"
   },
-  "lastScan": "2026-11-29T14:42:10.899547+00:00"
+  "lastScan": "2026-11-30T17:40:52.416753+00:00"
 }
