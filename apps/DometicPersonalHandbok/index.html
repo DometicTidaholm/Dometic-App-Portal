@@ -9,8 +9,8 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=20261130-startsida">
-  <script src="app.js?v=20261130-startsida" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261130-oversikt">
+  <script src="app.js?v=20261130-oversikt" defer></script>
 </head>
 <body>
 <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -21,7 +21,6 @@
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Zm-4 9 3 3 5-6"/></symbol>
-  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.3 5.7a5 5 0 0 0-7.1 0L12 7l-1.2-1.3a5 5 0 0 0-7.1 7.1L12 21l8.3-8.2a5 5 0 0 0 0-7.1Z"/></symbol>
   <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a1 1 0 0 1 1-1h6l3 3h7a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/></symbol>
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 2-2.5 2-2.5 4M12 17h.01"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4m-3 14h2"/></symbol>
@@ -61,26 +60,6 @@
     </div>
     <section id="overview" aria-labelledby="page-title">
       <div id="home-load-status" class="load-status"><p id="home-status" role="status" aria-live="polite">Läser in handboken…</p><button class="text-button" id="home-retry" type="button" hidden>Försök igen</button></div>
-      <section id="home-shortcuts" class="home-section" aria-labelledby="shortcuts-title" hidden>
-        <h2 id="shortcuts-title">Genvägar</h2>
-        <div class="shortcut-grid">
-          <a class="shortcut" href="#dokument/pers021-ledighetsansokan">
-            <svg class="icon" aria-hidden="true"><use href="#i-forms"/></svg>
-            <span>Fyll i ledighetsansökan</span>
-            <svg class="icon shortcut-arrow" aria-hidden="true"><use href="#i-chevron"/></svg>
-          </a>
-          <a class="shortcut" href="#dokument/f329437f3ce2de3b">
-            <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
-            <span>Så sjukanmäler du dig</span>
-            <svg class="icon shortcut-arrow" aria-hidden="true"><use href="#i-chevron"/></svg>
-          </a>
-          <a class="shortcut" href="#dokument/training-4cbd53aa28d20da3">
-            <svg class="icon" aria-hidden="true"><use href="#i-documents"/></svg>
-            <span>Checklista för nyanställda</span>
-            <svg class="icon shortcut-arrow" aria-hidden="true"><use href="#i-chevron"/></svg>
-          </a>
-        </div>
-      </section>
       <section class="home-section" aria-labelledby="browse-title">
         <h2 id="browse-title">Bläddra i handboken</h2>
         <div class="quick-links">
@@ -128,7 +107,7 @@
 </div>
 <dialog id="reader" aria-labelledby="reader-title"><div class="reader-head"><button id="close-reader" class="secondary">← Tillbaka</button></div><div class="reader-body"><span class="eyebrow" id="reader-meta"></span><h2 id="reader-title"></h2><div class="reader-actions"><button id="print-pdf" class="primary" type="button" hidden>Skriv ut</button><a id="download" class="primary" download>Hämta original</a><a id="open-pdf" class="secondary" target="_blank" rel="noopener" hidden>Öppna PDF</a><button id="share" class="secondary">Kopiera länk</button></div><p class="reading-note" id="reader-note" hidden></p><div id="reader-content"></div></div></dialog>
 <dialog id="quick-print-dialog" aria-labelledby="quick-print-title"><div class="quick-print-heading"><span class="eyebrow">DIREKTUTSKRIFT</span><button id="quick-print-close" class="secondary" type="button">Stäng</button></div><h2 id="quick-print-title"></h2><p id="quick-print-info"></p><p id="quick-print-status" role="status" aria-live="polite">Förbereder utskrift…</p><button id="quick-print-go" class="primary" type="button" disabled>Skriv ut</button><div id="quick-print-host" aria-hidden="true"></div></dialog>
-<dialog id="help" aria-labelledby="help-title"><button id="close-help" class="close" aria-label="Stäng"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button><span class="eyebrow">PERSONALHANDBOK</span><h2 id="help-title">Det du behöver i arbetsdagen.</h2><p>På översikten finns genvägar som öppnar utvalda dokument direkt. Det gemensamma sökfältet söker bland rutiner, policyer, blanketter och upplärningsdokument medan du skriver.</p><h3>Lägg till på hemskärmen</h3><p id="install-instructions">Välj Installera app för att komma igång.</p><button id="install-from-help" class="primary" type="button">Installera app</button><p><strong>iPhone:</strong> öppna i Safari, tryck på Dela och välj Lägg till på hemskärmen.</p><p><strong>Android:</strong> öppna webbläsarens meny och välj Installera app eller Lägg till på startskärmen.</p><h3>Rutiner och blanketter</h3><p>Rutiner, blanketter och upplärningsdokument har knappen Skriv ut direkt i listan. Ifyllbara blanketter har dessutom Fyll i. Rutiner och policyer med PDF-förhandsvisning skrivs ut med samma sidlayout. Blanketter saknar nedladdningsknapp i appen.</p></dialog>
+<dialog id="help" aria-labelledby="help-title"><button id="close-help" class="close" aria-label="Stäng"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button><span class="eyebrow">PERSONALHANDBOK</span><h2 id="help-title">Det du behöver i arbetsdagen.</h2><p>Det gemensamma sökfältet söker bland rutiner, policyer, blanketter och upplärningsdokument medan du skriver.</p><h3>Lägg till på hemskärmen</h3><p id="install-instructions">Välj Installera app för att komma igång.</p><button id="install-from-help" class="primary" type="button">Installera app</button><p><strong>iPhone:</strong> öppna i Safari, tryck på Dela och välj Lägg till på hemskärmen.</p><p><strong>Android:</strong> öppna webbläsarens meny och välj Installera app eller Lägg till på startskärmen.</p><h3>Rutiner och blanketter</h3><p>Rutiner, blanketter och upplärningsdokument har knappen Skriv ut direkt i listan. Ifyllbara blanketter har dessutom Fyll i. Rutiner och policyer med PDF-förhandsvisning skrivs ut med samma sidlayout. Blanketter saknar nedladdningsknapp i appen.</p></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript><p class="noscript">Aktivera JavaScript för att söka och läsa personalhandboken.</p></noscript>
 </body>

@@ -120,41 +120,6 @@ dialog{background:#fff;color:var(--text);border:1px solid #cfdee5;border-radius:
 .home-section { margin-bottom: 28px; }
 .home-section h2 { margin-bottom: 12px; }
 
-.shortcut-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.shortcut {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  min-height: 56px;
-  padding: 11px 15px;
-  border: 1px solid #ccdfdc;
-  border-radius: 10px;
-  background: #e8f2f0;
-  color: #205c57;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.35;
-  text-decoration: none;
-}
-
-.shortcut:hover {
-  border-color: #84b5ad;
-  background: #dceee9;
-}
-
-.shortcut .icon { width: 20px; height: 20px; }
-
-.shortcut .shortcut-arrow {
-  width: 15px;
-  height: 15px;
-  margin-left: auto;
-}
-
 .quick-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -242,8 +207,7 @@ dialog{background:#fff;color:var(--text);border:1px solid #cfdee5;border-radius:
   .install-action[hidden] + .help-button { margin-left: auto; }
   .global-search { margin-bottom: 22px; }
   .home-section { margin-bottom: 23px; }
-  .shortcut-grid, .quick-links { grid-template-columns: 1fr; gap: 8px; }
-  .shortcut { min-height: 49px; padding-inline: 13px; }
+  .quick-links { grid-template-columns: 1fr; gap: 8px; }
   .quick-card { min-height: 72px; gap: 10px; padding: 13px 12px; }
   .quick-icon { width: 38px; height: 38px; border-radius: 9px; }
   .quick-icon .icon { width: 22px; height: 22px; }

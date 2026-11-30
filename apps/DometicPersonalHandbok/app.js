@@ -4,7 +4,6 @@ const state = {docs:[],view:'home',query:'',loaded:false,error:false,current:nul
 const pageNames = {home:'oversikt',documents:'rutiner',forms:'blanketter',policies:'policyer',training:'upplarningsdokument'};
 const pageTitles = {home:'Personalhandbok',documents:'Rutiner',forms:'Blanketter',policies:'Policyer',training:'Upplärningsdokument'};
 const listNames = {documents:['rutin','rutiner'],forms:['blankett','blanketter'],policies:['policy','policyer'],training:['upplärningsdokument','upplärningsdokument']};
-const shortcutLinks = [...document.querySelectorAll('#home-shortcuts a')];
 let returnHash='#oversikt';
 const normalize = value => String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('sv');
 const el = (tag,cls,text) => {const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
@@ -64,8 +63,6 @@ function renderOverview(){
   badge.hidden=!state.loaded||state.error;
   badge.textContent=state.docs.filter(groupFilters[view]).length;
  }
- for(const link of shortcutLinks)link.hidden=!state.docs.some(doc=>link.hash==='#dokument/'+doc.id);
- $('#home-shortcuts').hidden=shortcutLinks.every(link=>link.hidden);
  $('#home-load-status').hidden=state.loaded&&!state.error;
  $('#home-status').textContent=state.error?'Dokumenten kunde inte hämtas. Kontrollera din anslutning.':'Läser in handboken…';
  $('#home-retry').hidden=!state.error;
@@ -192,13 +189,6 @@ async function load(){
  state.loaded=true;render();route();
 }
 document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',event=>{event.preventDefault();navigate(button.dataset.view);}));
-for(const link of shortcutLinks){
- link.addEventListener('click',event=>{
-  if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-  event.preventDefault();
-  openDocument(link.hash.split('/')[1]);
- });
-}
 $('#search').addEventListener('input',event=>updateSearch(event.target.value));
 $('#clear-search').onclick=()=>{updateSearch('');$('#search').focus();};
 $('#retry').onclick=load;
