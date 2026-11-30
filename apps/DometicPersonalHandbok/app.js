@@ -1,32 +1,48 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
-const state = {docs:[],view:'home',category:'Alla',query:'',format:'all',sort:'az',loaded:false,error:false,current:null,highlight:null};
-const pageNames = {home:'oversikt',documents:'rutiner',forms:'blanketter',policies:'policyer',training:'upplarningsdokument',search:'sok'};
-let returnHash='#oversikt', suppressReaderClose=false;
+const state = {docs:[],view:'home',query:'',loaded:false,error:false,current:null,highlight:null};
+const pageNames = {home:'oversikt',documents:'rutiner',forms:'blanketter',policies:'policyer',training:'upplarningsdokument'};
+const pageTitles = {home:'Personalhandbok',documents:'Rutiner',forms:'Blanketter',policies:'Policyer',training:'Upplärningsdokument'};
+const listNames = {documents:['rutin','rutiner'],forms:['blankett','blanketter'],policies:['policy','policyer'],training:['upplärningsdokument','upplärningsdokument']};
+const shortcutLinks = [...document.querySelectorAll('#home-shortcuts a')];
+let returnHash='#oversikt';
 const normalize = value => String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('sv');
 const el = (tag,cls,text) => {const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
 const isForm = doc => doc.kind==='form'||(!doc.kind&&/^(blanketter\/|dokument\/blanketter\/)/i.test(doc.path));
 const isPolicy = doc => !isForm(doc)&&doc.category==='Policyer';
 const isTraining = doc => doc.kind==='training'||doc.category==='Upplärningsdokument';
+const groupFilters = {
+ documents: doc=>!isForm(doc)&&!isPolicy(doc)&&!isTraining(doc),
+ forms: isForm,
+ policies: isPolicy,
+ training: isTraining,
+};
 const fileUrl = doc => doc.path.split('/').map(encodeURIComponent).join('/')+(doc.sha256?'?v='+encodeURIComponent(doc.sha256.slice(0,16)):'');
 function pdfPreview(doc){
  if(doc.format.toUpperCase()==='PDF')return doc;
  return doc.preview?.sourceSha256&&doc.preview.sourceSha256===doc.sha256 ? doc.preview : null;
 }
 const byName = (a,b) => a.title.localeCompare(b.title,'sv');
-const byRecent = (a,b) => (b.updated||'').localeCompare(a.updated||'')||byName(a,b);
 function formatDate(value){if(!value)return '';const date=new Date(value+'T12:00:00');return Number.isNaN(date.getTime())?'':date.toLocaleDateString('sv-SE',{day:'numeric',month:'short',year:'numeric'});}
 function fileSize(bytes){if(!Number.isFinite(bytes)||bytes<0)return '';if(bytes<1024)return bytes+' B';if(bytes<1024*1024)return Math.ceil(bytes/1024)+' kB';return (bytes/(1024*1024)).toLocaleString('sv-SE',{maximumFractionDigits:1})+' MB';}
-function icon(name){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.classList.add('icon');const use=document.createElementNS('http://www.w3.org/2000/svg','use');use.setAttribute('href','#i-'+name);svg.append(use);return svg;}
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').classList.remove('visible'),2500);}
-function pageHash(view=state.view,filters=state){const params=new URLSearchParams();if(filters.query)params.set('q',filters.query);if(filters.category&&filters.category!=='Alla')params.set('kategori',filters.category);if(filters.format&&filters.format!=='all')params.set('filtyp',filters.format);if(filters.sort&&filters.sort!=='az')params.set('sort',filters.sort);return '#'+pageNames[view]+(params.size?'?'+params:'');}
-function navigate(view,filters={}){const next=pageHash(view,{query:'',category:'Alla',format:'all',sort:'az',...filters});if(location.hash!==next)history.pushState({handbookPage:true},'',next);route();window.scrollTo({top:0,behavior:'instant'});}
-function updateFilters(){const next=pageHash();history.replaceState({handbookPage:true},'',next);returnHash=next;render();}
-function viewDocuments(){if(state.error)return [];if(state.view==='forms')return state.docs.filter(isForm);if(state.view==='policies')return state.docs.filter(isPolicy);if(state.view==='training')return state.docs.filter(isTraining);if(state.view==='search')return state.docs;return state.docs.filter(d=>!isForm(d)&&!isPolicy(d)&&!isTraining(d));}
-function categoryButtons(base){const counts=new Map();base.forEach(doc=>counts.set(doc.category,(counts.get(doc.category)||0)+1));const names=['Alla',...Array.from(counts.keys()).sort((a,b)=>a.localeCompare(b,'sv'))];$('#categories').replaceChildren(...names.map(name=>{const button=el('button','chip'+(state.category===name?' active':''),name);button.type='button';button.setAttribute('aria-pressed',String(state.category===name));button.append(el('span','',name==='Alla'?String(base.length):String(counts.get(name))));button.onclick=()=>{state.category=name;updateFilters();};return button;}));}
-function matches(doc){const type=doc.format.toLowerCase();const formats={word:['doc','docx'],powerpoint:['ppt','pptx'],excel:['xls','xlsx'],pdf:['pdf']};return (state.category==='Alla'||doc.category===state.category)&&(state.format==='all'||formats[state.format]?.includes(type))&&normalize(state.query).split(/\s+/).filter(Boolean).every(word=>normalize(doc.title+' '+doc.category+' '+(doc.text||'')).includes(word));}
-function documentCard(doc,compact=false){
- const card=el('article','doc-card'+(compact?' compact':''));
+function pageHash(view=state.view,query=state.query){
+ return '#'+pageNames[view]+(query?'?'+new URLSearchParams({q:query}):'');
+}
+function navigate(view){
+ const next=pageHash(view,'');
+ if(location.hash!==next)history.pushState({handbookPage:true},'',next);
+ route();
+ window.scrollTo({top:0,behavior:'instant'});
+}
+function updateSearch(query){
+ state.query=query;
+ returnHash=pageHash();
+ history.replaceState({handbookPage:true},'',returnHash);
+ render();
+}
+function documentCard(doc){
+ const card=el('article','doc-card');
  const open=el('button','doc-open');open.type='button';open.setAttribute('aria-label','Öppna '+doc.title);
  const type=doc.format.toUpperCase();const kind=type.startsWith('PPT')?'ppt':type.startsWith('XLS')?'excel':type==='PDF'?'pdf':'word';
  open.append(el('span','file-icon '+kind,kind==='ppt'?'P':kind==='excel'?'X':kind==='pdf'?'PDF':'W'));
@@ -34,8 +50,7 @@ function documentCard(doc,compact=false){
  copy.append(el('strong','',title));
  const meta=[code?.[1],doc.category,doc.format];if(isForm(doc)){if(typeof doc.fillable==='boolean')meta.push(doc.fillable?'Ifyllbar':'För utskrift');const size=fileSize(doc.size);if(size)meta.push(size);}else if(doc.updated)meta.push(formatDate(doc.updated));
  copy.append(el('p','',meta.filter(Boolean).join(' · ')));
- if(isForm(doc)&&state.view==='search')copy.append(el('span','type-badge','Blankett'));
- if(!compact&&state.query.trim()){const term=normalize(state.query).trim().split(/\s+/)[0];const text=doc.text||'';const at=normalize(text).indexOf(term);if(at>=0){const start=Math.max(0,at-40);copy.append(el('p','snippet',(start?'…':'')+text.slice(start,start+160)+(text.length>start+160?'…':'')));}}
+ if(state.query.trim()){const term=normalize(state.query).trim().split(/\s+/)[0];const text=doc.text||'';const at=normalize(text).indexOf(term);if(at>=0){const start=Math.max(0,at-40);copy.append(el('p','snippet',(start?'…':'')+text.slice(start,start+160)+(text.length>start+160?'…':'')));}}
  open.append(copy);open.onclick=()=>openDocument(doc.id);card.append(open);
  const actions=el('div','doc-actions');
  if(pdfPreview(doc)||(doc.blocks||[]).length>0){const print=el('button','doc-quick-action','Skriv ut');print.type='button';print.setAttribute('aria-label','Skriv ut '+doc.title);print.onclick=()=>quickPrint(doc);actions.append(print);}
@@ -44,32 +59,50 @@ function documentCard(doc,compact=false){
  return card;
 }
 function renderOverview(){
- const routines=state.docs.filter(doc=>!isForm(doc)&&!isPolicy(doc)&&!isTraining(doc));const forms=state.docs.filter(isForm);const policies=state.docs.filter(isPolicy);const training=state.docs.filter(isTraining);
- for(const [selector,count] of [['#nav-count',routines.length],['#policy-count',policies.length],['#forms-count',forms.length],['#training-count',training.length],['#home-doc-count',routines.length],['#home-policy-count',policies.length],['#home-form-count',forms.length],['#home-training-count',training.length]])$(selector).textContent=count;
- $('#home-status').hidden=state.loaded&&!state.error;$('#home-status').textContent=state.error?'Dokumenten kunde inte hämtas. Kontrollera din anslutning.':'Läser in handboken…';$('#home-retry').hidden=!state.error;$('#home-retry').disabled=!state.loaded;
- const counts=new Map();state.docs.forEach(doc=>counts.set(doc.category,(counts.get(doc.category)||0)+1));
- $('#home-categories').replaceChildren(...Array.from(counts.entries()).sort(([a],[b])=>a.localeCompare(b,'sv')).map(([name,count],index)=>{
-  const key=normalize(name);const style=key.includes('arbetsmiljo')?['shield','blue']:key.includes('halsa')||key.includes('forman')?['heart','teal']:key.includes('lon')||key.includes('ersattning')?['wallet','amber']:['folder',['blue','teal','amber','violet'][index%4]];
-  const button=el('button','category-card tone-'+style[1]);button.type='button';const pictogram=el('span','category-icon');pictogram.append(icon(style[0]));const copy=el('span','category-copy');copy.append(el('strong','',name),el('span','',count+' dokument'));const arrow=el('span','category-arrow');arrow.append(icon('chevron'));button.append(pictogram,copy,arrow);button.onclick=()=>navigate(name==='Policyer'?'policies':name==='Blanketter'?'forms':name==='Upplärningsdokument'?'training':'documents');return button;
- }));
+ for(const [selector,view] of [['#home-doc-count','documents'],['#home-policy-count','policies'],['#home-form-count','forms'],['#home-training-count','training']]){
+  const badge=$(selector);
+  badge.hidden=!state.loaded||state.error;
+  badge.textContent=state.docs.filter(groupFilters[view]).length;
+ }
+ for(const link of shortcutLinks)link.hidden=!state.docs.some(doc=>link.hash==='#dokument/'+doc.id);
+ $('#home-shortcuts').hidden=shortcutLinks.every(link=>link.hidden);
+ $('#home-load-status').hidden=state.loaded&&!state.error;
+ $('#home-status').textContent=state.error?'Dokumenten kunde inte hämtas. Kontrollera din anslutning.':'Läser in handboken…';
+ $('#home-retry').hidden=!state.error;
 }
 function render(){
  document.querySelectorAll('[data-view]').forEach(button=>{const active=button.dataset.view===state.view;button.classList.toggle('active',active);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
- $('#overview').hidden=state.view!=='home';$('#library').hidden=state.view==='home';renderOverview();
+ const searchTerms=normalize(state.query).trim().split(/\s+/).filter(Boolean);
+ const searching=searchTerms.length>0;
+ const overview=state.view==='home'&&!searching;
+ $('#page-title').textContent=pageTitles[state.view];
+ $('#overview').hidden=!overview;
+ $('#library').hidden=overview;
  if($('#search').value!==state.query)$('#search').value=state.query;
- if(state.view==='home')return;
- const info={documents:['PERSONALHANDBOKEN','Rutiner','Rutiner och information för din arbetsdag.'],policies:['PERSONALHANDBOKEN','Policyer','Policyer och Code of Conduct.'],forms:['FYLL I OCH SKRIV UT','Blanketter','Fyll i blanketten direkt på skärmen och skriv ut.'],training:['INTRODUKTION OCH UPPLÄRNING','Upplärningsdokument','Checklistor och instruktioner för introduktion och upplärning.'],search:['SÖK I HELA PERSONALAPPEN','Sökresultat','Sök bland rutiner, policyer, blanketter och upplärningsdokument.']}[state.view];
- $('#section-eyebrow').textContent=info[0];$('#section-title').textContent=info[1];$('#section-description').textContent=info[2];$('#forms-info').hidden=state.view!=='forms';
- if($('#search').value!==state.query)$('#search').value=state.query;$('#format').value=state.format;$('#sort').value=state.sort;
- const base=viewDocuments();const docs=base.filter(matches).sort(state.sort==='recent'?byRecent:byName);categoryButtons(base);
- const noun=state.view==='policies'?'policyer':state.view==='forms'?'blanketter':state.view==='training'?'upplärningsdokument':state.view==='search'?'filer':'rutiner';$('#total').textContent=base.length+' '+noun;
- $('#results-count').textContent=!state.loaded?'Läser in…':state.error?'Dokumenten kunde inte hämtas':docs.length+(state.view==='policies'?(docs.length===1?' policy':' policyer'):state.view==='forms'?(docs.length===1?' blankett':' blanketter'):state.view==='training'?' upplärningsdokument':state.view==='search'?(docs.length===1?' fil':' filer'):(docs.length===1?' rutin':' rutiner'))+(state.query?' matchar sökningen':'');
- $('#documents').replaceChildren(...docs.map(doc=>documentCard(doc)));const filtered=Boolean(state.query||state.category!=='Alla'||state.format!=='all');$('#clear-filters').hidden=!filtered;
- $('#empty').hidden=!state.loaded||docs.length>0;$('#reset').hidden=true;
- if(state.error){$('#empty-title').textContent='Handboken kunde inte hämtas';$('#empty-text').textContent='Kontrollera din anslutning och försök igen.';$('#reset').hidden=false;$('#reset').textContent='Försök igen';}
- else if(state.view==='forms'&&!base.length){$('#empty-title').textContent='Inga blanketter publicerade ännu';$('#empty-text').textContent='Här samlas blanketter som du kan öppna och skriva ut.';}
- else if(!base.length){$('#empty-title').textContent='Inga dokument publicerade ännu';$('#empty-text').textContent='Här samlas rutiner och information när de har lagts till.';}
- else{$('#empty-title').textContent=state.view==='forms'?'Inga blanketter hittades':'Inga dokument hittades';$('#empty-text').textContent='Prova ett annat sökord eller rensa dina filter.';$('#reset').hidden=false;$('#reset').textContent='Rensa filter';}
+ if(overview){renderOverview();return;}
+
+ $('#forms-info').hidden=state.view!=='forms'||searching||state.error;
+ $('#search-title').hidden=!searching;
+ $('#clear-search').hidden=!state.query;
+ const docs=state.docs.filter(searching?doc=>{
+  const text=normalize(doc.title+' '+doc.category+' '+(doc.text||''));
+  return searchTerms.every(term=>text.includes(term));
+ }:groupFilters[state.view]).sort(byName);
+ const names=searching?['träff i handboken','träffar i handboken']:listNames[state.view];
+ $('#results-count').textContent=!state.loaded?'Läser in…':state.error?'':docs.length+' '+names[Number(docs.length!==1)];
+ $('#documents').replaceChildren(...docs.map(documentCard));
+ $('#empty').hidden=!state.loaded||docs.length>0;
+ $('#retry').hidden=!state.error;
+ if(state.error){
+  $('#empty-title').textContent='Handboken kunde inte hämtas';
+  $('#empty-text').textContent='Kontrollera din anslutning och försök igen.';
+ }else if(searching){
+  $('#empty-title').textContent='Inga dokument hittades';
+  $('#empty-text').textContent='Prova ett annat sökord.';
+ }else{
+  $('#empty-title').textContent='Inga dokument publicerade ännu';
+  $('#empty-text').textContent='';
+ }
 }
 function openDocument(id,highlight=null){const hash='#dokument/'+id;state.highlight=highlight;const origin=state.current?(history.state?.readerOrigin||returnHash):pageHash();if(location.hash!==hash){const record={handbookReader:true,readerOrigin:origin};if(state.current)history.replaceState(record,'',hash);else history.pushState(record,'',hash);}returnHash=origin;route();}
 function pdfFrame(doc,pdf){
@@ -85,6 +118,9 @@ function renderReader(doc){
  state.current=doc;
  const form=isForm(doc),training=isTraining(doc),pdf=pdfPreview(doc);
  const download=$('#download'),openPdf=$('#open-pdf'),note=$('#reader-note'),print=$('#print-pdf'),content=$('#reader-content');
+ const back=$('#close-reader');
+ back.textContent='← '+(state.query.trim()?'Sökresultat':state.view==='home'?'Översikt':pageTitles[state.view]);
+ back.disabled=false;
  $('#reader-title').textContent=doc.title;
  $('#reader-meta').textContent=[form?'Blankett':null,doc.category,doc.format,formatDate(doc.updated)].filter(Boolean).join(' · ');
  download.href=form?'#':fileUrl(doc);
@@ -123,8 +159,13 @@ function renderReader(doc){
  }
  if(!$('#reader').open)$('#reader').showModal();const matchNode=content.querySelector('.reader-match');if(matchNode)requestAnimationFrame(()=>matchNode.scrollIntoView({block:'center'}));else $('#reader').scrollTop=0;state.highlight=null;
 }
-function parsePage(hash){const [slug,query='']=hash.replace(/^#/,'').split('?');const view=Object.keys(pageNames).find(key=>pageNames[key]===slug||(key==='documents'&&slug==='dokument'))||'home';const params=new URLSearchParams(query);state.view=view;state.query=params.get('q')||'';state.category=params.get('kategori')||'Alla';const format=params.get('filtyp');state.format=['word','pdf','excel','powerpoint'].includes(format)?format:'all';state.sort=params.get('sort')==='recent'?'recent':'az';}
+function parsePage(hash){
+ const [slug,query='']=hash.replace(/^#/,'').split('?');
+ state.view=slug==='dokument'?'documents':Object.keys(pageNames).find(key=>pageNames[key]===slug)||'home';
+ state.query=new URLSearchParams(query).get('q')||'';
+}
 function route(){
+ const previousView=state.view,previousQuery=state.query;
  const match=location.hash.match(/^#dokument\/([a-zA-Z0-9-]+)$/);
  if(match){
   if(!state.loaded||state.error){render();return;}
@@ -132,10 +173,17 @@ function route(){
   if(!doc){toast('Dokumentet finns inte längre i handboken.');history.replaceState({handbookPage:true},'',returnHash);route();return;}
   const origin=history.state?.readerOrigin;
   if(origin){returnHash=origin;parsePage(origin);}else if(!state.current){parsePage(isForm(doc)?'#blanketter':isTraining(doc)?'#upplarningsdokument':isPolicy(doc)?'#policyer':'#rutiner');returnHash=pageHash();}
-  render();renderReader(doc);return;
+  if(previousView!==state.view||previousQuery!==state.query)render();
+  if(state.current!==doc||!$('#reader').open||state.highlight)renderReader(doc);
+  return;
  }
- if($('#reader').open){$('#reader-content').replaceChildren();suppressReaderClose=true;$('#reader').close();}state.current=null;
- parsePage(location.hash);returnHash=pageHash();render();
+ if($('#reader').open){
+  $('#reader-content').replaceChildren();
+  $('#reader').close();
+ }
+ state.current=null;
+ parsePage(location.hash);returnHash=pageHash();
+ if(previousView!==state.view||previousQuery!==state.query)render();
 }
 async function load(){
  state.loaded=false;state.error=false;state.docs=[];render();
@@ -144,12 +192,29 @@ async function load(){
  state.loaded=true;render();route();
 }
 document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',event=>{event.preventDefault();navigate(button.dataset.view);}));
-$('#search').addEventListener('input',event=>{if(state.view!=='search'){state.view='search';state.category='Alla';state.format='all';}state.query=event.target.value;updateFilters();});
-$('#format').onchange=event=>{state.format=event.target.value;updateFilters();};$('#sort').onchange=event=>{state.sort=event.target.value;updateFilters();};
-function clearFilters(){state.query='';state.category='Alla';state.format='all';updateFilters();$('#search').focus();}
-$('#clear-filters').onclick=clearFilters;$('#reset').onclick=()=>state.error?load():clearFilters();$('#home-retry').onclick=load;
-$('#close-reader').onclick=()=>$('#reader').close();
-$('#reader').addEventListener('close',()=>{$('#reader-content').replaceChildren();if(suppressReaderClose){suppressReaderClose=false;return;}state.current=null;if(location.hash.startsWith('#dokument/')){if(history.state?.handbookReader&&history.state.readerOrigin)history.back();else{history.replaceState({handbookPage:true},'',returnHash);route();}}});
+for(const link of shortcutLinks){
+ link.addEventListener('click',event=>{
+  if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  openDocument(link.hash.split('/')[1]);
+ });
+}
+$('#search').addEventListener('input',event=>updateSearch(event.target.value));
+$('#clear-search').onclick=()=>{updateSearch('');$('#search').focus();};
+$('#retry').onclick=load;
+$('#home-retry').onclick=load;
+function closeReader(){
+ const back=$('#close-reader');
+ if(back.disabled)return;
+ back.disabled=true;
+ if(history.state?.handbookReader&&history.state.readerOrigin)history.back();
+ else{
+  history.replaceState({handbookPage:true},'',returnHash);
+  route();
+ }
+}
+$('#close-reader').onclick=closeReader;
+$('#reader').addEventListener('cancel',event=>{event.preventDefault();closeReader();});
 $('#print-pdf').onclick=()=>{const frame=$('#reader-content iframe[data-form-viewer]');if(!frame)return;frame.contentWindow.postMessage({type:'print-pdf'},location.origin);};
 window.addEventListener('message',event=>{const frame=$('#reader-content iframe[data-form-viewer]');if(!frame||event.origin!==location.origin||event.source!==frame.contentWindow)return;const type=event.data?.type;if(type==='pdf-form-ready'||type==='pdf-form-print-finished'){$('#print-pdf').disabled=false;$('#print-pdf').textContent='Skriv ut';}else if(type==='pdf-form-loading'||type==='pdf-form-printing'){$('#print-pdf').disabled=true;$('#print-pdf').textContent=type==='pdf-form-printing'?'Förbereder utskrift…':'Skriv ut';}else if(type==='pdf-form-error'){$('#print-pdf').disabled=true;$('#print-pdf').textContent='Skriv ut';toast(event.data.message||'PDF-filen kunde inte öppnas.');}});
 
@@ -219,7 +284,6 @@ document.querySelectorAll('.install-help').forEach(button=>button.onclick=()=>$(
 document.querySelectorAll('a[href="#main"]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();$('#main').focus();$('#main').scrollIntoView({block:'start'});}));
 window.addEventListener('popstate',route);window.addEventListener('hashchange',route);
 document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='p'&&$('#reader').open&&!$('#print-pdf').hidden) {event.preventDefault();if(!$('#print-pdf').disabled)$('#print-pdf').click();return;}if(event.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){event.preventDefault();$('#search').focus();}});
-$('#today-date').textContent=new Date().toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long'});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 parsePage(location.hash);load();
 

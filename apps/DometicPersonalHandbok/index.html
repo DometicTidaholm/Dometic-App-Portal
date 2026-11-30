@@ -9,10 +9,8 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=20261130-pdfforhandsvisning">
-  <script src="app.js?v=20261130-pdfforhandsvisning" defer></script>
-<style>.install-action{margin-left:auto;white-space:nowrap;padding:10px 14px;font-size:12px}.install-tile{cursor:pointer}#install-from-help{margin:10px 0 6px}@media(max-width:720px){.install-action{font-size:11px;padding:9px 10px;margin-left:auto}.portal-link{display:none}} .quick-links{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:720px){.quick-links{grid-template-columns:1fr}.header-nav .nav{padding-left:7px;padding-right:7px}}</style>
-<style>@media(min-width:721px) and (max-width:1200px){.header-inner{flex-wrap:wrap;gap:8px 16px;padding-top:10px;padding-bottom:10px}.header-nav{order:1;width:100%;margin-left:0}.header-inner .portal-link{margin-left:auto}.install-action{margin-left:0}}</style>
+  <link rel="stylesheet" href="style.css?v=20261130-startsida">
+  <script src="app.js?v=20261130-startsida" defer></script>
 </head>
 <body>
 <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -24,7 +22,6 @@
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Zm-4 9 3 3 5-6"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.3 5.7a5 5 0 0 0-7.1 0L12 7l-1.2-1.3a5 5 0 0 0-7.1 7.1L12 21l8.3-8.2a5 5 0 0 0 0-7.1Z"/></symbol>
-  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15v12H5a2 2 0 0 1-2-2V6m17 6h-5v4h5m-3-2h.01"/></symbol>
   <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a1 1 0 0 1 1-1h6l3 3h7a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/></symbol>
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 2-2.5 2-2.5 4M12 17h.01"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4m-3 14h2"/></symbol>
@@ -36,13 +33,16 @@
 <div class="shell">
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#oversikt" data-view="home" aria-label="Personalhandbok, startsida"><span class="brand-mark">D</span><span class="brand-text">DOMETIC<small>TIDAHOLM</small></span></a>
+      <a class="brand" href="#oversikt" data-view="home" aria-label="Dometic Tidaholm, personalhandbokens startsida">
+        <img class="brand-logo" src="dometic-logo.png" width="2023" height="269" alt="">
+        <span class="brand-location">Tidaholm</span>
+      </a>
       <nav class="header-nav" aria-label="Huvudmeny">
         <a class="nav active" href="#oversikt" data-view="home">Översikt</a>
-        <a class="nav" href="#rutiner" data-view="documents">Rutiner <b id="nav-count">–</b></a>
-        <a class="nav" href="#policyer" data-view="policies">Policyer <b id="policy-count">–</b></a>
-        <a class="nav" href="#blanketter" data-view="forms">Blanketter <b id="forms-count">–</b></a>
-        <a class="nav" href="#upplarningsdokument" data-view="training">Upplärningsdokument <b id="training-count">–</b></a>
+        <a class="nav" href="#rutiner" data-view="documents">Rutiner</a>
+        <a class="nav" href="#policyer" data-view="policies">Policyer</a>
+        <a class="nav" href="#blanketter" data-view="forms">Blanketter</a>
+        <a class="nav" href="#upplarningsdokument" data-view="training">Upplärningsdokument</a>
       </nav>
       <a class="portal-link" href="../../">← Appportalen</a>
       <button id="install-app" class="primary install-action" type="button">Installera app</button>
@@ -50,36 +50,77 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <div class="global-search" role="search"><div class="search-box"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label class="sr-only" for="search">Sök bland rutiner, policyer, blanketter och upplärningsdokument</label><input id="search" type="search" placeholder="Sök bland rutiner, policyer, blanketter och upplärningsdokument…" autocomplete="off"><kbd aria-hidden="true">/</kbd></div></div>
-    <section id="overview" aria-labelledby="overview-title">
-      <div class="welcome-row">
-        <div><span class="eyebrow">FÖR DIG SOM JOBBAR I TIDAHOLM</span><h1 id="overview-title">Personalhandbok</h1><p class="page-intro">Rutiner, policyer, blanketter och upplärningsdokument för din arbetsdag.</p></div>
-        <span class="date-label" id="today-date"></span>
+    <h1 id="page-title" class="page-title">Personalhandbok</h1>
+    <div class="global-search" role="search">
+      <div class="search-box">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="sr-only" for="search">Sök i hela personalhandboken</label>
+        <input id="search" type="search" placeholder="Sök i handboken, t.ex. semester" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
       </div>
-      <div class="load-status"><p id="home-status" role="status" aria-live="polite">Läser in handboken…</p><button class="text-button" id="home-retry" hidden>Försök igen</button></div>
-      <div class="quick-links" aria-label="Genvägar">
-        <a class="quick-card" data-view="documents" href="#rutiner"><span class="quick-icon tone-blue"><svg class="icon" aria-hidden="true"><use href="#i-documents"/></svg></span><span class="quick-copy"><strong>Rutiner <b id="home-doc-count">–</b></strong><span>Rutiner och information</span></span><svg class="icon quick-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="quick-card" data-view="policies" href="#policyer"><span class="quick-icon tone-blue"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="quick-copy"><strong>Policyer <b id="home-policy-count">–</b></strong><span>Policyer och Code of Conduct</span></span></a>
-        <a class="quick-card" data-view="forms" href="#blanketter"><span class="quick-icon tone-teal"><svg class="icon" aria-hidden="true"><use href="#i-forms"/></svg></span><span class="quick-copy"><strong>Blanketter <b id="home-form-count">–</b></strong><span>Fyll i och skriv ut blanketter</span></span><svg class="icon quick-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="quick-card" data-view="training" href="#upplarningsdokument"><span class="quick-icon tone-violet"><svg class="icon" aria-hidden="true"><use href="#i-documents"/></svg></span><span class="quick-copy"><strong>Upplärningsdokument <b id="home-training-count">–</b></strong><span>Checklistor och instruktioner</span></span></a>
-      </div>
-      <div class="overview-grid">
-        <div class="overview-main">
-          <section class="topics" aria-labelledby="topics-title"><div class="section-heading"><h2 id="topics-title">Kategorier</h2><span class="subtle">Personalhandboken</span></div><div id="home-categories" class="category-grid"></div></section>
+    </div>
+    <section id="overview" aria-labelledby="page-title">
+      <div id="home-load-status" class="load-status"><p id="home-status" role="status" aria-live="polite">Läser in handboken…</p><button class="text-button" id="home-retry" type="button" hidden>Försök igen</button></div>
+      <section id="home-shortcuts" class="home-section" aria-labelledby="shortcuts-title" hidden>
+        <h2 id="shortcuts-title">Genvägar</h2>
+        <div class="shortcut-grid">
+          <a class="shortcut" href="#dokument/pers021-ledighetsansokan">
+            <svg class="icon" aria-hidden="true"><use href="#i-forms"/></svg>
+            <span>Fyll i ledighetsansökan</span>
+            <svg class="icon shortcut-arrow" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </a>
+          <a class="shortcut" href="#dokument/f329437f3ce2de3b">
+            <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+            <span>Så sjukanmäler du dig</span>
+            <svg class="icon shortcut-arrow" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </a>
+          <a class="shortcut" href="#dokument/training-4cbd53aa28d20da3">
+            <svg class="icon" aria-hidden="true"><use href="#i-documents"/></svg>
+            <span>Checklista för nyanställda</span>
+            <svg class="icon shortcut-arrow" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </a>
         </div>
-        <aside class="overview-side">
-          <button class="install-tile" id="install-tile" type="button"><span class="install-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span><span><strong>Handboken i mobilen</strong><span>Lägg till på hemskärmen</span></span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
-        </aside>
-      </div>
+      </section>
+      <section class="home-section" aria-labelledby="browse-title">
+        <h2 id="browse-title">Bläddra i handboken</h2>
+        <div class="quick-links">
+          <a class="quick-card" data-view="documents" href="#rutiner">
+            <span class="quick-icon tone-blue"><svg class="icon" aria-hidden="true"><use href="#i-documents"/></svg></span>
+            <span class="quick-copy"><strong>Rutiner <b id="home-doc-count">–</b></strong><span>Arbetstid, ledighet och lön</span></span>
+            <svg class="icon quick-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="quick-card" data-view="policies" href="#policyer">
+            <span class="quick-icon tone-blue"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <span class="quick-copy"><strong>Policyer <b id="home-policy-count">–</b></strong><span>Uppförandekod och företagets policyer</span></span>
+            <svg class="icon quick-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="quick-card" data-view="forms" href="#blanketter">
+            <span class="quick-icon tone-teal"><svg class="icon" aria-hidden="true"><use href="#i-forms"/></svg></span>
+            <span class="quick-copy"><strong>Blanketter <b id="home-form-count">–</b></strong><span>Fyll i på skärmen och skriv ut</span></span>
+            <svg class="icon quick-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="quick-card" data-view="training" href="#upplarningsdokument">
+            <span class="quick-icon tone-violet"><svg class="icon" aria-hidden="true"><use href="#i-documents"/></svg></span>
+            <span class="quick-copy"><strong>Upplärningsdokument <b id="home-training-count">–</b></strong><span>Introduktion, instruktioner och checklistor</span></span>
+            <svg class="icon quick-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </section>
+      <aside class="overview-side">
+        <button class="install-tile" id="install-tile" type="button"><span class="install-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span><span><strong>Handboken i mobilen</strong><span>Lägg till på hemskärmen</span></span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      </aside>
     </section>
-    <section id="library" class="library" aria-labelledby="section-title" hidden>
-      <div class="section-head"><div><span class="eyebrow" id="section-eyebrow">PERSONALHANDBOK</span><h1 id="section-title">Rutiner</h1><p class="page-intro" id="section-description">Rutiner och information för din arbetsdag.</p></div><span class="total-pill" id="total">– rutiner</span></div>
+    <section id="library" class="library" aria-labelledby="page-title" hidden>
       <div id="forms-info" class="forms-info" hidden><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><p>Välj Fyll i på ifyllbara blanketter, eller Skriv ut direkt i listan. Blanketter utan formulärfält fylls i för hand. Uppgifterna tas bort när du stänger blanketten.</p></div>
-      <div class="toolbar"><div class="select-row"><label class="sr-only" for="format">Filtyp</label><select id="format"><option value="all">Alla filtyper</option><option value="word">Word</option><option value="pdf">PDF</option><option value="excel">Excel</option><option value="powerpoint">PowerPoint</option></select><label class="sr-only" for="sort">Sortering</label><select id="sort"><option value="az">Namn A–Ö</option><option value="recent">Senast uppdaterade</option></select></div></div>
-      <div id="categories" class="categories" role="group" aria-label="Filtrera kategori"></div>
-      <div class="list-toolbar"><p id="results-count" role="status" aria-live="polite">Läser in dokument…</p><button class="text-button" id="clear-filters" hidden>Rensa filter</button></div>
+      <div class="list-toolbar">
+        <div>
+          <h2 id="search-title" hidden>Sökresultat</h2>
+          <p id="results-count" role="status" aria-live="polite">Läser in dokument…</p>
+        </div>
+        <button class="text-button" id="clear-search" type="button" hidden>Rensa sökning</button>
+      </div>
       <div id="documents" class="documents"></div>
-      <div id="empty" class="empty" hidden><span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></span><h2 id="empty-title">Inga dokument att visa</h2><p id="empty-text"></p><button id="reset" class="secondary" hidden>Rensa filter</button></div>
+      <div id="empty" class="empty" hidden><span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></span><h2 id="empty-title">Inga dokument att visa</h2><p id="empty-text"></p><button id="retry" class="secondary" type="button" hidden>Försök igen</button></div>
     </section>
     <footer><span>DOMETIC <span class="footer-dot">·</span> TIDAHOLM</span><button class="text-button install-help">Om personalhandboken</button></footer>
   </main>
@@ -87,7 +128,7 @@
 </div>
 <dialog id="reader" aria-labelledby="reader-title"><div class="reader-head"><button id="close-reader" class="secondary">← Tillbaka</button></div><div class="reader-body"><span class="eyebrow" id="reader-meta"></span><h2 id="reader-title"></h2><div class="reader-actions"><button id="print-pdf" class="primary" type="button" hidden>Skriv ut</button><a id="download" class="primary" download>Hämta original</a><a id="open-pdf" class="secondary" target="_blank" rel="noopener" hidden>Öppna PDF</a><button id="share" class="secondary">Kopiera länk</button></div><p class="reading-note" id="reader-note" hidden></p><div id="reader-content"></div></div></dialog>
 <dialog id="quick-print-dialog" aria-labelledby="quick-print-title"><div class="quick-print-heading"><span class="eyebrow">DIREKTUTSKRIFT</span><button id="quick-print-close" class="secondary" type="button">Stäng</button></div><h2 id="quick-print-title"></h2><p id="quick-print-info"></p><p id="quick-print-status" role="status" aria-live="polite">Förbereder utskrift…</p><button id="quick-print-go" class="primary" type="button" disabled>Skriv ut</button><div id="quick-print-host" aria-hidden="true"></div></dialog>
-<dialog id="help" aria-labelledby="help-title"><button id="close-help" class="close" aria-label="Stäng"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button><span class="eyebrow">PERSONALHANDBOK</span><h2 id="help-title">Det du behöver i arbetsdagen.</h2><p>På översikten hittar du genvägar och kategorier. Det gemensamma sökfältet söker bland rutiner, policyer, blanketter och upplärningsdokument medan du skriver.</p><h3>Lägg till på hemskärmen</h3><p id="install-instructions">Välj Installera app för att komma igång.</p><button id="install-from-help" class="primary" type="button">Installera app</button><p><strong>iPhone:</strong> öppna i Safari, tryck på Dela och välj Lägg till på hemskärmen.</p><p><strong>Android:</strong> öppna webbläsarens meny och välj Installera app eller Lägg till på startskärmen.</p><h3>Rutiner och blanketter</h3><p>Rutiner, blanketter och upplärningsdokument har knappen Skriv ut direkt i listan. Ifyllbara blanketter har dessutom Fyll i. Rutiner och policyer med PDF-förhandsvisning skrivs ut med samma sidlayout. Blanketter saknar nedladdningsknapp i appen.</p></dialog>
+<dialog id="help" aria-labelledby="help-title"><button id="close-help" class="close" aria-label="Stäng"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button><span class="eyebrow">PERSONALHANDBOK</span><h2 id="help-title">Det du behöver i arbetsdagen.</h2><p>På översikten finns genvägar som öppnar utvalda dokument direkt. Det gemensamma sökfältet söker bland rutiner, policyer, blanketter och upplärningsdokument medan du skriver.</p><h3>Lägg till på hemskärmen</h3><p id="install-instructions">Välj Installera app för att komma igång.</p><button id="install-from-help" class="primary" type="button">Installera app</button><p><strong>iPhone:</strong> öppna i Safari, tryck på Dela och välj Lägg till på hemskärmen.</p><p><strong>Android:</strong> öppna webbläsarens meny och välj Installera app eller Lägg till på startskärmen.</p><h3>Rutiner och blanketter</h3><p>Rutiner, blanketter och upplärningsdokument har knappen Skriv ut direkt i listan. Ifyllbara blanketter har dessutom Fyll i. Rutiner och policyer med PDF-förhandsvisning skrivs ut med samma sidlayout. Blanketter saknar nedladdningsknapp i appen.</p></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript><p class="noscript">Aktivera JavaScript för att söka och läsa personalhandboken.</p></noscript>
 </body>
