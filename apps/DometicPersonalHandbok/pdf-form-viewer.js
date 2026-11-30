@@ -147,6 +147,9 @@ async function renderPages() {
           control.setAttribute('autocomplete', 'off');
           control.setAttribute('spellcheck', 'false');
           if (!control.getAttribute('aria-label')) control.setAttribute('aria-label', control.name || 'Formulärfält');
+          // Placeholder text stays in the screen control, never in PDF values
+          // or the annotation storage used for printing.
+          if (control.name === 'Ovrig_komplettering') control.placeholder = 'Exempel: skidresa';
         });
       }
     }

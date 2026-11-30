@@ -19,6 +19,7 @@ html, body { margin: 0; min-width: 0; }
 .annotationLayer :is(input, textarea, select) { border-radius: 0; }
 .annotationLayer .buttonWidgetAnnotation input:required:not(:focus) { outline: none; }
 .annotationLayer .textWidgetAnnotation :is(input, textarea) { padding: 0 2px; }
+.annotationLayer :is(input, textarea)::placeholder { color: #6c7780; opacity: 1; }
 #print-pages { display: none; }
 body[data-printing] #pdf-pages { pointer-events: none; }
 @media (max-width: 600px) { #pdf-pages { padding: 4px; } .pdf-page { margin-bottom: 8px; box-shadow: none; } }
@@ -35,4 +36,5 @@ body[data-printing] #pdf-pages { pointer-events: none; }
   body:not([data-print-ready]) .pdf-page { margin: 0 auto !important; box-shadow: none; break-inside: avoid; break-after: page; }
   .annotationLayer :is(input, textarea, select) { background: transparent !important; border: none !important; outline: none !important; box-shadow: none !important; }
   .annotationLayer [data-canvas-name] { filter: none !important; }
+  .annotationLayer :is(input, textarea)::placeholder { color: transparent !important; }
 }

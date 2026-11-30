@@ -23,10 +23,10 @@ MANUAL_FIELDS = {
 }
 GLASSES_CHECKS = [
     ("Synundersokning", "Synundersökning", (111, 234, 120, 243)),
-    ("Skyddsglasogon", "Skyddsglasögon med fasta sidoskydd", (111, 261, 120, 270)),
-    ("Terminalglasogon", "Terminalglasögon", (294, 261, 303, 270)),
-    ("Terminalglasogon_sidoskydd", "Terminalglasögon med fasta sidoskydd", (404, 234, 413, 243)),
-    ("Lagning", "Lagning av glasögon", (111, 288, 120, 297)),
+    ("Skyddsglasogon", "Skyddsglasögon med fasta sidoskydd", (111, 249, 120, 258)),
+    ("Terminalglasogon", "Terminalglasögon", (111, 264, 120, 273)),
+    ("Terminalglasogon_sidoskydd", "Terminalglasögon med fasta sidoskydd", (111, 279, 120, 288)),
+    ("Lagning", "Lagning av glasögon", (111, 294, 120, 303)),
 ]
 GLASSES_TEXT = [
     ("Anstnr", "Anställningsnummer", (111, 359, 280, 372)),
@@ -48,10 +48,11 @@ def paper_only(widget):
     )
 
 
-def repair_pdf(path, glasses=False):
+def repair_pdf(path, glasses=False, leave=False):
     pdf = fitz.open(path)
     removed = []
     added = []
+    adjusted = []
     for page in pdf:
         for widget in list(page.widgets() or []):
             if paper_only(widget):
@@ -61,11 +62,21 @@ def repair_pdf(path, glasses=False):
 
     if glasses:
         page = pdf[0]
-        existing = {w.field_name for w in page.widgets() or []}
-        if "Terminalglasogon" not in existing:
-            # Make space for a checkbox without covering the preceding option.
-            page.draw_rect(fitz.Rect(290, 258, 394, 273), color=None, fill=(1, 1, 1))
-            page.insert_text((308, 269), "Terminalglasögon", fontname="helv", fontsize=9.5)
+        existing = {w.field_name: w for w in page.widgets() or []}
+        layout_needed = any(
+            name not in existing
+            or any(abs(a - b) > 0.01 for a, b in zip(existing[name].rect, rect))
+            for name, _, rect in GLASSES_CHECKS
+        )
+        if layout_needed:
+            # One vertical list, with matching spacing, alignment and typeface.
+            page.draw_rect(fitz.Rect(109, 231, 536, 307), color=None, fill=(1, 1, 1))
+            for name, label, rect in GLASSES_CHECKS:
+                page.insert_text((125, rect[3] - 1), label, fontname="helv", fontsize=9.5)
+                if name in existing:
+                    existing[name].rect = fitz.Rect(rect)
+                    existing[name].update()
+            adjusted.append("glasses_choice_layout")
         for name, label, rect in GLASSES_CHECKS + GLASSES_TEXT:
             if name in existing:
                 continue
@@ -83,10 +94,25 @@ def repair_pdf(path, glasses=False):
             page.add_widget(widget)
             added.append(name)
 
-    if removed or added:
+    if leave:
+        page = pdf[0]
+        existing = {w.field_name: w for w in page.widgets() or []}
+        if "Ev_skidresa" in existing:
+            page.delete_widget(existing["Ev_skidresa"])
+            removed.append("Ev_skidresa")
+            # The source artwork contains the printed example. Clear the inner
+            # area without touching the box border or the heading above it.
+            page.draw_rect(fitz.Rect(84, 327, 541, 352.5), color=None, fill=(1, 1, 1))
+            notes = existing["Ovrig_komplettering"]
+            notes.rect = fitz.Rect(85.2, 327.5, 539.5, 351.5)
+            notes.field_flags |= fitz.PDF_TX_FIELD_IS_MULTILINE
+            notes.update()
+            adjusted.append("Ovrig_komplettering")
+
+    if removed or added or adjusted:
         path.write_bytes(pdf.tobytes(garbage=4, deflate=True))
     pdf.close()
-    return removed, added
+    return removed, added, adjusted
 
 
 def main():
@@ -94,12 +120,14 @@ def main():
     catalog = json.loads(catalog_path.read_text())
     glasses = next(d for d in catalog["documents"] if d["id"] == "pers015-blankett")
     glasses_paths = {ROOT / glasses["path"], ROOT / "blanketter/PERS_015_Rekvisitation_glasogon.pdf"}
+    leave = next(d for d in catalog["documents"] if d["id"] == "pers021-ledighetsansokan")
+    leave_paths = {ROOT / leave["path"], ROOT / "blanketter/PERS_021_Ansokan_om_ledighet_ifyllbar.pdf"}
     changed = set()
     for path in sorted(ROOT.rglob("*.pdf")):
-        removed, added = repair_pdf(path, glasses=path in glasses_paths)
-        if removed or added:
+        removed, added, adjusted = repair_pdf(path, glasses=path in glasses_paths, leave=path in leave_paths)
+        if removed or added or adjusted:
             changed.add(path)
-            print(f"{path.relative_to(ROOT)}: removed {removed}; added {added}")
+            print(f"{path.relative_to(ROOT)}: removed {removed}; added {added}; adjusted {adjusted}")
 
     for document in catalog["documents"]:
         path = ROOT / document["path"]
