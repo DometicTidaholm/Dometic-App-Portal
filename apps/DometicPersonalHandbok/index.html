@@ -9,7 +9,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=20261130-ljust-portaltema">
+  <link rel="stylesheet" href="style.css?v=20261130-ledighetstest">
   <script src="app.js?v=20261130-pappersunderskrifter" defer></script>
 </head>
 <body>
@@ -106,7 +106,11 @@
       <div id="documents" class="documents"></div>
       <div id="empty" class="empty" hidden><span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></span><h2 id="empty-title">Inga dokument att visa</h2><p id="empty-text"></p><button id="retry" class="secondary" type="button" hidden>Försök igen</button></div>
     </section>
-    <footer><span>DOMETIC <span class="footer-dot">·</span> TIDAHOLM</span><button class="text-button install-help">Om personalhandboken</button></footer>
+    <footer class="handbook-footer">
+      <span>DOMETIC <span class="footer-dot">·</span> TIDAHOLM</span>
+      <button class="text-button install-help">Om personalhandboken</button>
+      <div class="footer-test"><a href="./ledighetsansokan-test/">Ledighetsansökan (testversion)</a></div>
+    </footer>
   </main>
   <nav class="mobile-nav" aria-label="Mobilmeny"><a href="#oversikt" class="active" data-view="home"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Översikt</a><a href="#rutiner" data-view="documents"><svg class="icon" aria-hidden="true"><use href="#i-documents"/></svg>Rutiner</a><a href="#policyer" data-view="policies"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Policyer</a><a href="#blanketter" data-view="forms"><svg class="icon" aria-hidden="true"><use href="#i-forms"/></svg>Blanketter</a><a href="#upplarningsdokument" data-view="training"><svg class="icon" aria-hidden="true"><use href="#i-training"/></svg>Upplärning</a></nav>
 </div>

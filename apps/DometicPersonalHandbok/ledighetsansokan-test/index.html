@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1c2832">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Ledighetsansökan – testversion | Dometic Tidaholm</title>
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Till formuläret</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../" aria-label="Dometic Tidaholm, tillbaka till Personalhandboken">
+        <img src="../dometic-logo.png" width="2023" height="269" alt="Dometic">
+        <span>Tidaholm</span>
+      </a>
+      <a class="back-link" href="../"><span aria-hidden="true">←</span> Personalhandboken</a>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="intro">
+      <h1>Ledighetsansökan</h1>
+      <p>Prova att fylla i ledighet och se hur mejlet till chefen skulle se ut.</p>
+    </div>
+
+    <section class="notice" aria-labelledby="test-notice">
+      <span class="notice-icon" aria-hidden="true">!</span>
+      <div>
+        <h2 id="test-notice">Endast test – använd ej för riktig ledighet</h2>
+        <p>Använd fiktiva uppgifter. Inga ansökningar skickas eller sparas.</p>
+        <a href="../#dokument/pers021-ledighetsansokan">Öppna den vanliga utskriftsblanketten i Personalhandboken <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <div class="layout">
+      <form id="leave-form" class="panel form-panel" autocomplete="off">
+        <section class="form-section" aria-labelledby="employee-heading">
+          <div class="section-heading">
+            <h2 id="employee-heading">Dina uppgifter</h2>
+            <button id="fill-example" class="example-button" type="button" disabled>Fyll i testexempel</button>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label for="employee">Anställningsnummer</label>
+              <input id="employee" type="text" inputmode="numeric" maxlength="6" placeholder="000101" aria-describedby="employee-help" required>
+              <p id="employee-help" class="hint">Testnummer <strong>000101</strong> eller <strong>000202</strong></p>
+            </div>
+            <div class="field">
+              <label for="employee-name">Namn</label>
+              <input id="employee-name" type="text" maxlength="100" placeholder="Exempel: Alex Test" required>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="period-heading">
+          <h2 id="period-heading">Ledighetsperiod</h2>
+          <div class="fields date-fields">
+            <div class="field">
+              <label for="start-date">Från och med</label>
+              <input id="start-date" type="date" min="0001-01-01" max="9999-12-31" aria-describedby="period-error" required>
+            </div>
+            <div class="field">
+              <label for="end-date">Till och med</label>
+              <input id="end-date" type="date" min="0001-01-01" max="9999-12-31" aria-describedby="period-error" required>
+            </div>
+          </div>
+          <p id="period-error" class="field-error" role="status" hidden></p>
+          <div class="metrics" role="status" aria-atomic="true">
+            <div class="metric">
+              <span>Arbetsdagar</span>
+              <strong id="workdays">–</strong>
+              <small>Måndag–fredag</small>
+            </div>
+            <div class="metric">
+              <span>Kalenderdagar</span>
+              <strong id="calendar-days">–</strong>
+              <small>Alla dagar i perioden</small>
+            </div>
+          </div>
+          <p class="hint">Båda datumen ingår. Röda dagar på vardagar räknas som arbetsdagar i testet.</p>
+        </section>
+
+        <section class="form-section" aria-labelledby="leave-heading">
+          <h2 id="leave-heading">Typ av ledighet</h2>
+          <div class="fields">
+            <div class="field">
+              <label for="leave-type">Ledighetsorsak</label>
+              <select id="leave-type" required>
+                <option value="">Välj ledighetsorsak</option>
+                <option>Semester</option>
+                <option>Semester sparad år 5</option>
+                <option>Föräldraledighet</option>
+                <option>Arbetstidsförkortning</option>
+                <option>Kompensationsledighet</option>
+                <option>Permission</option>
+                <option>Tjänstledighet, egna angelägenheter</option>
+                <option>Studier</option>
+                <option>Fackligt uppdrag</option>
+                <option>Militärtjänstgöring</option>
+                <option>Annan orsak</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pay">Betald eller obetald <span class="optional">(valfritt)</span></label>
+              <select id="pay">
+                <option value="">Välj om det är känt</option>
+                <option>Betald</option>
+                <option>Obetald</option>
+              </select>
+            </div>
+          </div>
+          <div class="field comment">
+            <label for="comment">Kommentar <span class="optional">(valfritt)</span></label>
+            <textarea id="comment" rows="3" maxlength="500" placeholder="Till exempel önskemål om ledighetsperioden"></textarea>
+          </div>
+        </section>
+      </form>
+
+      <aside class="panel review-panel" aria-labelledby="review-heading">
+        <h2 id="review-heading">Mejl till chef</h2>
+        <p class="review-intro">Testmottagaren hämtas från anställningsnumret.</p>
+        <div class="recipient" role="status" aria-atomic="true">
+          <span class="recipient-icon" aria-hidden="true">@</span>
+          <div>
+            <strong id="recipient-name">Inväntar testnummer</strong>
+            <p id="recipient-email">Fyll i anställningsnummer i formuläret.</p>
+          </div>
+        </div>
+        <button id="preview-button" class="primary-button" type="submit" form="leave-form" disabled>Förhandsvisa testmejl <span aria-hidden="true">→</span></button>
+        <noscript><p class="hint">Aktivera JavaScript för att testa formuläret.</p></noscript>
+      </aside>
+    </div>
+
+    <section id="preview" class="panel email-panel" aria-labelledby="preview-heading" tabindex="-1" hidden>
+      <div class="email-heading">
+        <h2 id="preview-heading">Förhandsvisning av testmejl</h2>
+        <span>Inget mejl skickat</span>
+      </div>
+      <dl class="email-header">
+        <div><dt>Till</dt><dd id="email-to"></dd></div>
+        <div><dt>Ämne</dt><dd id="email-subject"></dd></div>
+      </dl>
+      <p id="email-body" class="email-body"></p>
+    </section>
+  </main>
+</body>
+</html>

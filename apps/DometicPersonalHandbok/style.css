@@ -552,3 +552,16 @@ main { padding-inline: var(--gutter); }
   .quick-copy strong { font-size: 15px; }
   .search-box input::placeholder { font-size: 13px; }
 }
+
+.handbook-footer { flex-wrap: wrap; row-gap: 2px; }
+.footer-test { display: flex; flex-basis: 100%; justify-content: flex-end; }
+.footer-test a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #536b78;
+  font-size: 11px;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
