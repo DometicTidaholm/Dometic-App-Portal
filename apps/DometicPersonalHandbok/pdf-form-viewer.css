@@ -11,8 +11,13 @@ html, body { margin: 0; min-width: 0; }
 #pdf-pages { padding: 12px; }
 .pdf-page { position: relative; background: #fff; margin: 0 auto 12px; box-shadow: 0 1px 5px #18333d26; overflow: hidden; --scale-round-x: 1px; --scale-round-y: 1px; --user-unit: 1; }
 .pdf-page > canvas { display: block; width: 100%; height: 100%; }
-.pdf-page .annotationLayer { z-index: 2; }
+.pdf-page .annotationLayer {
+  z-index: 2;
+  --annotation-unfocused-field-background: linear-gradient(#266eaf12, #266eaf12);
+  --annotation-unfocused-field-filter: none;
+}
 .annotationLayer :is(input, textarea, select) { border-radius: 0; }
+.annotationLayer .buttonWidgetAnnotation input:required:not(:focus) { outline: none; }
 .annotationLayer .textWidgetAnnotation :is(input, textarea) { padding: 0 2px; }
 #print-pages { display: none; }
 body[data-printing] #pdf-pages { pointer-events: none; }
@@ -29,4 +34,5 @@ body[data-printing] #pdf-pages { pointer-events: none; }
   body:not([data-print-ready]) #pdf-pages { padding: 0 !important; }
   body:not([data-print-ready]) .pdf-page { margin: 0 auto !important; box-shadow: none; break-inside: avoid; break-after: page; }
   .annotationLayer :is(input, textarea, select) { background: transparent !important; border: none !important; outline: none !important; box-shadow: none !important; }
+  .annotationLayer [data-canvas-name] { filter: none !important; }
 }

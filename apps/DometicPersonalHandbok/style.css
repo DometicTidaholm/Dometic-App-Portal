@@ -52,3 +52,5 @@ dialog{background:#fff;color:var(--text);border:1px solid #cfdee5;border-radius:
 #quick-print-host iframe{display:block;width:850px;height:1050px;border:0;background:white}
 @media(max-width:720px){.doc-actions{gap:5px;padding:7px 9px 7px 0}.doc-quick-action{font-size:10px;min-height:34px;min-width:67px;padding:7px 8px}#quick-print-dialog{padding:20px}}
 @media(max-width:360px){.doc-quick-action{min-width:60px;padding:6px}.doc-open{padding-right:3px}}
+
+.reader-actions:has(#open-pdf:not([hidden])) { margin-bottom: 16px; }

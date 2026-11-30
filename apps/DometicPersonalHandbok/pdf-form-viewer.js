@@ -11,6 +11,9 @@ const printButton = document.querySelector('#viewer-print');
 const printElement = document.querySelector('#print-pages');
 const embedded = window.parent !== window;
 const parameters = new URLSearchParams(location.search);
+const mode = parameters.get('mode') || 'form';
+const renderFields = mode !== 'document';
+const documentLabel = mode === 'form' ? 'Blanketten' : 'Dokumentet';
 const state = { loading: null, pdf: null, fields: null, pages: [], layers: [], ready: false, printing: false, rendering: false, resizePending: false, width: 0, destroyed: false };
 let printStyle = null;
 let printURLs = [];
@@ -47,7 +50,7 @@ function documentURL() {
   const supplied = parameters.get('file');
   if (!supplied) throw new Error('Ingen blankett har valts.');
   const url = new URL(supplied, location.href);
-  const allowedPaths = ['blanketter', 'upplarningsdokument', 'dokument']
+  const allowedPaths = ['blanketter', 'upplarningsdokument', 'dokument', 'forhandsvisningar']
     .map(folder => new URL('./' + folder + '/', location.href).pathname);
   if (url.origin !== location.origin || !allowedPaths.some(prefix => url.pathname.startsWith(prefix)) || !/\.pdf$/i.test(url.pathname)) {
     throw new Error('Dokumentets adress är inte giltig.');
@@ -56,14 +59,18 @@ function documentURL() {
   return url;
 }
 
-// The source forms have ordinary AcroForm widgets. PDF actions and attachments
-// are deliberately not installed; controls are confined to filling and printing.
+// Forms expose their fields. The read-only preview can also open web links.
 const linkService = {
   eventBus: { dispatch() {} },
-  externalLinkEnabled: false,
+  externalLinkEnabled: !renderFields,
   getAnchorUrl: anchor => anchor,
   getDestinationHash: () => '#',
-  addLinkAttributes(link) { link.removeAttribute('href'); },
+  addLinkAttributes(link, url) {
+    if (renderFields || !/^https?:\/\//i.test(url)) return;
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  },
   executeNamedAction(action) { if (action === 'Print') void printPDF(); },
   async goToDestination() {},
   async executeSetOCGState() {},
@@ -101,29 +108,37 @@ async function renderPages() {
       wrapper.style.setProperty('--total-scale-factor', String(viewport.scale));
       const canvas = document.createElement('canvas');
       canvas.setAttribute('aria-hidden', 'true');
-      const pixelRatio = Math.min(devicePixelRatio || 1, 2);
+      const annotationCanvasMap = renderFields ? new Map() : null;
+      // Oversample also at standard pixel density. Bound the canvas size for
+      // high-density screens and keep the fields in unscaled CSS coordinates.
+      const pagePixels = viewport.width * viewport.height;
+      const maxPixels = Math.min(5_000_000, 25_000_000 / state.pages.length);
+      const pixelRatio = Math.min(Math.max(2, devicePixelRatio || 1), 3, Math.sqrt(maxPixels / pagePixels));
       canvas.width = Math.ceil(viewport.width * pixelRatio);
       canvas.height = Math.ceil(viewport.height * pixelRatio);
       wrapper.append(canvas);
       pagesElement.append(wrapper);
       await page.render({
         canvas, viewport,
-        transform: pixelRatio === 1 ? null : [pixelRatio, 0, 0, pixelRatio, 0, 0],
-        annotationMode: AnnotationMode.ENABLE_FORMS,
+        transform: [canvas.width / viewport.width, 0, 0, canvas.height / viewport.height, 0, 0],
+        annotationMode: renderFields ? AnnotationMode.ENABLE_FORMS : AnnotationMode.ENABLE,
+        annotationCanvasMap,
       }).promise;
       const annotations = (await page.getAnnotations({ intent: 'display' }))
-        .filter(annotation => annotation.annotationType === AnnotationType.WIDGET && !annotation.pushButton);
-      widgets += annotations.length;
+        .filter(annotation => renderFields
+          ? annotation.annotationType === AnnotationType.WIDGET && !annotation.pushButton
+          : annotation.annotationType === AnnotationType.LINK && /^https?:\/\//i.test(annotation.url));
+      if (renderFields) widgets += annotations.length;
       if (annotations.length) {
         const div = document.createElement('div');
         div.className = 'annotationLayer';
         wrapper.append(div);
         const layer = new AnnotationLayer({
           div, page, viewport: viewport.clone({ dontFlip: true }),
-          annotationStorage: state.pdf.annotationStorage, linkService,
+          annotationStorage: state.pdf.annotationStorage, annotationCanvasMap, linkService,
         });
         await layer.render({
-          annotations, renderForms: true, enableScripting: false,
+          annotations, renderForms: renderFields, enableScripting: false,
           enableAnnotationEditing: false, enableComment: false,
           fieldObjects: state.fields, optionalContentConfig,
         });
@@ -143,8 +158,8 @@ async function renderPages() {
     status('');
     notify('pdf-form-ready', { pages: state.pages.length, fields: widgets, fillable: widgets > 0, pdfjsVersion });
   } catch (error) {
-    status('Blanketten kunde inte visas. Stäng den och försök igen.', true);
-    notify('pdf-form-error', { message: 'Blanketten kunde inte visas.' });
+    status(`${documentLabel} kunde inte visas. Stäng och försök igen.`, true);
+    notify('pdf-form-error', { message: `${documentLabel} kunde inte visas.` });
     console.error('PDF rendering failed', error);
   } finally {
     state.rendering = false;
@@ -182,7 +197,7 @@ async function printPDF() {
       status(`Förbereder utskrift, sida ${index + 1} av ${state.pages.length}…`);
       const page = state.pages[index];
       const viewport = page.getViewport({ scale: 1 });
-      const printScale = 150 / 72;
+      const printScale = (mode === 'form' ? 216 : 150) / 72;
       const canvas = document.createElement('canvas');
       canvas.width = Math.ceil(viewport.width * printScale);
       canvas.height = Math.ceil(viewport.height * printScale);
@@ -275,6 +290,8 @@ printButton.addEventListener('click', () => void printPDF());
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
 
 if (embedded) document.querySelector('#viewer-toolbar').hidden = true;
+status(mode === 'form' ? 'Öppnar blanketten…' : 'Öppnar dokumentet…');
+pagesElement.setAttribute('aria-label', `${documentLabel}s sidor`);
 try {
   const url = documentURL();
   const title = parameters.get('title') || decodeURIComponent(url.pathname.split('/').pop());
@@ -287,11 +304,11 @@ try {
   });
   state.loading = loading;
   state.pdf = await loading.promise;
-  state.fields = await state.pdf.getFieldObjects();
+  if (renderFields) state.fields = await state.pdf.getFieldObjects();
   for (let page = 1; page <= state.pdf.numPages; page++) state.pages.push(await state.pdf.getPage(page));
   await renderPages();
 } catch (error) {
-  status('Blanketten kunde inte öppnas. Stäng den och försök igen.', true);
-  notify('pdf-form-error', { message: 'Blanketten kunde inte öppnas.' });
+  status(`${documentLabel} kunde inte öppnas. Stäng och försök igen.`, true);
+  notify('pdf-form-error', { message: `${documentLabel} kunde inte öppnas.` });
   console.error('PDF loading failed', error);
 }

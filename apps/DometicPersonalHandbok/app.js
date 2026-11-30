@@ -9,6 +9,10 @@ const isForm = doc => doc.kind==='form'||(!doc.kind&&/^(blanketter\/|dokument\/b
 const isPolicy = doc => !isForm(doc)&&doc.category==='Policyer';
 const isTraining = doc => doc.kind==='training'||doc.category==='Upplärningsdokument';
 const fileUrl = doc => doc.path.split('/').map(encodeURIComponent).join('/')+(doc.sha256?'?v='+encodeURIComponent(doc.sha256.slice(0,16)):'');
+function pdfPreview(doc){
+ if(doc.format.toUpperCase()==='PDF')return doc;
+ return doc.preview?.sourceSha256&&doc.preview.sourceSha256===doc.sha256 ? doc.preview : null;
+}
 const byName = (a,b) => a.title.localeCompare(b.title,'sv');
 const byRecent = (a,b) => (b.updated||'').localeCompare(a.updated||'')||byName(a,b);
 function formatDate(value){if(!value)return '';const date=new Date(value+'T12:00:00');return Number.isNaN(date.getTime())?'':date.toLocaleDateString('sv-SE',{day:'numeric',month:'short',year:'numeric'});}
@@ -34,7 +38,7 @@ function documentCard(doc,compact=false){
  if(!compact&&state.query.trim()){const term=normalize(state.query).trim().split(/\s+/)[0];const text=doc.text||'';const at=normalize(text).indexOf(term);if(at>=0){const start=Math.max(0,at-40);copy.append(el('p','snippet',(start?'…':'')+text.slice(start,start+160)+(text.length>start+160?'…':'')));}}
  open.append(copy);open.onclick=()=>openDocument(doc.id);card.append(open);
  const actions=el('div','doc-actions');
- if(doc.format.toUpperCase()==='PDF'||(doc.blocks||[]).length>0){const print=el('button','doc-quick-action','Skriv ut');print.type='button';print.setAttribute('aria-label','Skriv ut '+doc.title);print.onclick=()=>quickPrint(doc);actions.append(print);}
+ if(pdfPreview(doc)||(doc.blocks||[]).length>0){const print=el('button','doc-quick-action','Skriv ut');print.type='button';print.setAttribute('aria-label','Skriv ut '+doc.title);print.onclick=()=>quickPrint(doc);actions.append(print);}
  if(isForm(doc)&&doc.fillable===true){const fill=el('button','doc-quick-action fill','Fyll i');fill.type='button';fill.setAttribute('aria-label','Fyll i '+doc.title);fill.onclick=()=>openDocument(doc.id);actions.append(fill);}
  if(actions.childElementCount)card.append(actions);
  return card;
@@ -68,25 +72,55 @@ function render(){
  else{$('#empty-title').textContent=state.view==='forms'?'Inga blanketter hittades':'Inga dokument hittades';$('#empty-text').textContent='Prova ett annat sökord eller rensa dina filter.';$('#reset').hidden=false;$('#reset').textContent='Rensa filter';}
 }
 function openDocument(id,highlight=null){const hash='#dokument/'+id;state.highlight=highlight;const origin=state.current?(history.state?.readerOrigin||returnHash):pageHash();if(location.hash!==hash){const record={handbookReader:true,readerOrigin:origin};if(state.current)history.replaceState(record,'',hash);else history.pushState(record,'',hash);}returnHash=origin;route();}
+function pdfFrame(doc,pdf){
+ const frame=document.createElement('iframe');
+ frame.title=doc.title;
+ frame.setAttribute('referrerpolicy','no-referrer');
+ const mode=isForm(doc)?'form':isTraining(doc)?'training':'document';
+ const params=new URLSearchParams({file:fileUrl(pdf),title:doc.title,mode});
+ frame.src='pdf-form-viewer.html?'+params;
+ return frame;
+}
 function renderReader(doc){
- state.current=doc;$('#reader-title').textContent=doc.title;$('#reader-meta').textContent=[isForm(doc)?'Blankett':null,doc.category,doc.format,formatDate(doc.updated)].filter(Boolean).join(' · ');
- $('#download').href=isForm(doc)?'#':fileUrl(doc);$('#download').download=doc.path.split('/').pop();$('#download').textContent='Hämta original';$('#share').textContent='Kopiera länk';
- $('#reader-note').textContent=isForm(doc)?'Öppna blanketten och skriv ut när du är klar.':'Textvy · Bilder, diagram och fullständig formatering visas i originalfilen.';
- if(isForm(doc)&&doc.format.toUpperCase()==='PDF'){
-  $('#download').hidden=true;$('#share').hidden=true;$('#print-pdf').hidden=false;$('#print-pdf').disabled=true;
-  $('#reader-note').textContent=doc.fillable?'Fyll i blanketten här och välj Skriv ut. Uppgifterna tas bort när du stänger blanketten.':'Skriv ut blanketten och fyll i den för hand. Den här PDF:en saknar ifyllbara formulärfält.';
-  const content=$('#reader-content');content.replaceChildren();
-  const frame=document.createElement('iframe');const params=new URLSearchParams({file:fileUrl(doc),title:doc.title,embedded:'1'});frame.src='pdf-form-viewer.html?'+params;frame.title='Blankett: '+doc.title;frame.className='kiosk-form-frame';frame.dataset.formViewer='true';frame.setAttribute('referrerpolicy','no-referrer');content.append(frame);
-  if(!$('#reader').open)$('#reader').showModal();$('#reader').scrollTop=0;state.highlight=null;return;
+ state.current=doc;
+ const form=isForm(doc),training=isTraining(doc),pdf=pdfPreview(doc);
+ const download=$('#download'),openPdf=$('#open-pdf'),note=$('#reader-note'),print=$('#print-pdf'),content=$('#reader-content');
+ $('#reader-title').textContent=doc.title;
+ $('#reader-meta').textContent=[form?'Blankett':null,doc.category,doc.format,formatDate(doc.updated)].filter(Boolean).join(' · ');
+ download.href=form?'#':fileUrl(doc);
+ download.download=doc.path.split('/').pop();
+ download.hidden=form;
+ $('#share').textContent='Kopiera länk';
+ $('#share').hidden=form;
+ openPdf.hidden=!pdf||form||training;
+ if(!openPdf.hidden)openPdf.href=fileUrl(pdf);
+ const usePdfViewer=Boolean(pdf&&(form||(!training&&navigator.pdfViewerEnabled===false)));
+ print.hidden=!usePdfViewer;
+ print.disabled=usePdfViewer;
+ print.textContent='Skriv ut';
+ note.hidden=Boolean(pdf&&!form&&!training);
+ note.textContent='Textvy · Fullständig sidlayout finns i originalet.';
+ content.replaceChildren();
+
+ if(pdf){
+  let frame;
+  if(usePdfViewer){
+   frame=pdfFrame(doc,pdf);
+   frame.dataset.formViewer='true';
+  }else{
+   frame=document.createElement('iframe');
+   frame.title=doc.title;
+   frame.setAttribute('referrerpolicy','no-referrer');
+   frame.src=fileUrl(pdf)+'#toolbar=1&navpanes=0&scrollbar=1'+(training?'':'&view=FitH');
+  }
+  frame.className='kiosk-form-frame';
+  if(form)note.textContent=doc.fillable?'Fyll i blanketten här och välj Skriv ut. Uppgifterna tas bort när du stänger blanketten.':'Skriv ut blanketten och fyll i den för hand.';
+  if(training)note.textContent='Upplärningsdokument i PDF-format. Dokumentet kan läsas och skrivas ut.';
+  content.append(frame);
+ }else{
+  if(doc.warning)content.append(el('p','reading-note',doc.warning));
+  for(const [index,block] of (doc.blocks||[]).entries()){const matched=state.highlight?.id===doc.id&&state.highlight.index===index;if(block.type==='table'){const wrap=el('div','table-wrap');const table=el('table');table.setAttribute('aria-label','Tabell från '+doc.title);for(const row of block.rows){const tr=el('tr');for(const cell of row)tr.append(el('td','',cell));table.append(tr);}wrap.append(table);if(matched)wrap.classList.add('reader-match');content.append(wrap);}else{const node=el(block.type==='heading'?'h3':'p',matched?'reader-match':'',block.text);content.append(node);}}
  }
- $('#download').hidden=isForm(doc);$('#share').hidden=isForm(doc);$('#print-pdf').hidden=true;$('#print-pdf').disabled=false;
- if(isTraining(doc)&&doc.format.toUpperCase()==='PDF'){
-  $('#reader-note').textContent='Upplärningsdokument i PDF-format. Dokumentet kan läsas och skrivas ut.';
-  const content=$('#reader-content');content.replaceChildren();const frame=document.createElement('iframe');frame.src=fileUrl(doc)+'#toolbar=1&navpanes=0&scrollbar=1';frame.title=doc.title;frame.className='kiosk-form-frame';frame.setAttribute('referrerpolicy','no-referrer');content.append(frame);
-  if(!$('#reader').open)$('#reader').showModal();$('#reader').scrollTop=0;state.highlight=null;return;
- }
- const content=$('#reader-content');content.replaceChildren();if(doc.warning)content.append(el('p','reading-note',doc.warning));
- for(const [index,block] of (doc.blocks||[]).entries()){const matched=state.highlight?.id===doc.id&&state.highlight.index===index;if(block.type==='table'){const wrap=el('div','table-wrap');const table=el('table');table.setAttribute('aria-label','Tabell från '+doc.title);for(const row of block.rows){const tr=el('tr');for(const cell of row)tr.append(el('td','',cell));table.append(tr);}wrap.append(table);if(matched)wrap.classList.add('reader-match');content.append(wrap);}else{const node=el(block.type==='heading'?'h3':'p');if(matched){node.classList.add('reader-match');node.textContent=block.text;}else node.textContent=block.text;content.append(node);}}
  if(!$('#reader').open)$('#reader').showModal();const matchNode=content.querySelector('.reader-match');if(matchNode)requestAnimationFrame(()=>matchNode.scrollIntoView({block:'center'}));else $('#reader').scrollTop=0;state.highlight=null;
 }
 function parsePage(hash){const [slug,query='']=hash.replace(/^#/,'').split('?');const view=Object.keys(pageNames).find(key=>pageNames[key]===slug||(key==='documents'&&slug==='dokument'))||'home';const params=new URLSearchParams(query);state.view=view;state.query=params.get('q')||'';state.category=params.get('kategori')||'Alla';const format=params.get('filtyp');state.format=['word','pdf','excel','powerpoint'].includes(format)?format:'all';state.sort=params.get('sort')==='recent'?'recent':'az';}
@@ -117,7 +151,7 @@ $('#clear-filters').onclick=clearFilters;$('#reset').onclick=()=>state.error?loa
 $('#close-reader').onclick=()=>$('#reader').close();
 $('#reader').addEventListener('close',()=>{$('#reader-content').replaceChildren();if(suppressReaderClose){suppressReaderClose=false;return;}state.current=null;if(location.hash.startsWith('#dokument/')){if(history.state?.handbookReader&&history.state.readerOrigin)history.back();else{history.replaceState({handbookPage:true},'',returnHash);route();}}});
 $('#print-pdf').onclick=()=>{const frame=$('#reader-content iframe[data-form-viewer]');if(!frame)return;frame.contentWindow.postMessage({type:'print-pdf'},location.origin);};
-window.addEventListener('message',event=>{const frame=$('#reader-content iframe[data-form-viewer]');if(!frame||event.origin!==location.origin||event.source!==frame.contentWindow)return;const type=event.data?.type;if(type==='pdf-form-ready'||type==='pdf-form-print-finished'){$('#print-pdf').disabled=false;$('#print-pdf').textContent='Skriv ut';}else if(type==='pdf-form-loading'||type==='pdf-form-printing'){$('#print-pdf').disabled=true;$('#print-pdf').textContent=type==='pdf-form-printing'?'Förbereder utskrift…':'Skriv ut';}else if(type==='pdf-form-error'){$('#print-pdf').disabled=true;$('#print-pdf').textContent='Skriv ut';toast(event.data.message||'Blanketten kunde inte öppnas. Stäng den och försök igen.');}});
+window.addEventListener('message',event=>{const frame=$('#reader-content iframe[data-form-viewer]');if(!frame||event.origin!==location.origin||event.source!==frame.contentWindow)return;const type=event.data?.type;if(type==='pdf-form-ready'||type==='pdf-form-print-finished'){$('#print-pdf').disabled=false;$('#print-pdf').textContent='Skriv ut';}else if(type==='pdf-form-loading'||type==='pdf-form-printing'){$('#print-pdf').disabled=true;$('#print-pdf').textContent=type==='pdf-form-printing'?'Förbereder utskrift…':'Skriv ut';}else if(type==='pdf-form-error'){$('#print-pdf').disabled=true;$('#print-pdf').textContent='Skriv ut';toast(event.data.message||'PDF-filen kunde inte öppnas.');}});
 
 let quickPrintDoc=null,quickPrintSerial=0,quickPrintAuto=false;
 const quickStatus=(s,e=false)=>{const n=$('#quick-print-status');n.textContent=s;n.classList.toggle('error',e);};
@@ -129,18 +163,20 @@ function printTextMarkup(doc){
 function quickPrintGo(){
  const frame=$('#quick-print-host iframe');if(!frame||!quickPrintDoc)return;
  $('#quick-print-go').disabled=true;quickStatus('Öppnar utskriftsdialogen…');
- if(quickPrintDoc.format.toUpperCase()==='PDF')frame.contentWindow.postMessage({type:'print-pdf'},location.origin);
+ if(frame.dataset.quickPrintViewer)frame.contentWindow.postMessage({type:'print-pdf'},location.origin);
  else{try{frame.contentWindow.focus();frame.contentWindow.print();quickStatus('Utskriftsdialogen har öppnats.');}catch{quickStatus('Kunde inte öppna utskriften.',true);}finally{$('#quick-print-go').disabled=false;}}
 }
 function quickPrint(doc){
- if(doc.format.toUpperCase()!=='PDF'&&!(doc.blocks||[]).length){toast('Ingen utskriftsversion tillgänglig.');return;}
+ const pdf=pdfPreview(doc);
+ if(!pdf&&!(doc.blocks||[]).length){toast('Ingen utskriftsversion tillgänglig.');return;}
  const token=++quickPrintSerial;quickPrintDoc=doc;quickPrintAuto=false;
  $('#quick-print-title').textContent=doc.title;
- $('#quick-print-info').textContent=doc.format.toUpperCase()==='PDF'?'PDF:en skrivs ut härifrån utan att öppna originalet.':'Textutskrift. Bilder och sidlayout kan avvika från originalet.';
+ $('#quick-print-info').textContent=pdf?'PDF-layouten används vid utskrift.':'Textutskrift. Bilder och sidlayout kan avvika från originalet.';
  quickStatus('Förbereder utskrift…');$('#quick-print-go').disabled=true;
  if(!$('#quick-print-dialog').open)$('#quick-print-dialog').showModal();
- const frame=document.createElement('iframe');frame.title='Utskrift av '+doc.title;frame.setAttribute('referrerpolicy','no-referrer');
- if(doc.format.toUpperCase()==='PDF'){frame.dataset.quickPrintViewer='true';frame.src='pdf-form-viewer.html?'+new URLSearchParams({file:fileUrl(doc),title:doc.title,embedded:'1'});}
+ const frame=pdf?pdfFrame(doc,pdf):document.createElement('iframe');
+ frame.title='Utskrift av '+doc.title;
+ if(pdf)frame.dataset.quickPrintViewer='true';
  else{frame.addEventListener('load',()=>{if(token!==quickPrintSerial||!$('#quick-print-dialog').open)return;$('#quick-print-go').disabled=false;if(!quickPrintAuto){quickPrintAuto=true;quickPrintGo();}},{once:true});frame.srcdoc=printTextMarkup(doc);}
  $('#quick-print-host').replaceChildren(frame);
 }
@@ -182,7 +218,7 @@ if(standalone()){$('#install-app').hidden=true;$('#install-tile').hidden=true;}
 document.querySelectorAll('.install-help').forEach(button=>button.onclick=()=>$('#help').showModal());$('#close-help').onclick=()=>$('#help').close();
 document.querySelectorAll('a[href="#main"]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();$('#main').focus();$('#main').scrollIntoView({block:'start'});}));
 window.addEventListener('popstate',route);window.addEventListener('hashchange',route);
-document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='p'&&state.current&&isForm(state.current)) {event.preventDefault();if(!$('#print-pdf').disabled)$('#print-pdf').click();return;}if(event.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){event.preventDefault();$('#search').focus();}});
+document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='p'&&$('#reader').open&&!$('#print-pdf').hidden) {event.preventDefault();if(!$('#print-pdf').disabled)$('#print-pdf').click();return;}if(event.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){event.preventDefault();$('#search').focus();}});
 $('#today-date').textContent=new Date().toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long'});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 parsePage(location.hash);load();

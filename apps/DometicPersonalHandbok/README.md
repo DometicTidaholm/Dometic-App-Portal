@@ -6,9 +6,11 @@ Adress: https://dometictidaholm.github.io/Dometic-App-Portal/apps/DometicPersona
 
 ## Dokument
 
-Lägg originalfiler i `dokument/`. Undermappar blir kategorier, till exempel `dokument/Arbetsmiljö/Rutin.docx`. GitHub Actions publicerar automatiskt efter varje commit till main. Tio personalrutiner finns nu i handboken. Lägg till fler i samma mappstruktur.
+Originalfilerna för rutiner och policyer ligger i `dokument/` och listas i `catalog.json`.
 
-DOCX och PPTX får sökbar text och läsvy. Wordtabeller visas som tabeller. PowerPointtext visas i bildordning. Bilder, diagram och ursprunglig layout läses i originalet som finns för nedladdning. DOC/PPT/PDF/XLS/XLSX går att ladda ner och söka på filnamn och kategori; spara äldre Word- och PowerPointfiler som DOCX/PPTX för fulltextsökning. Text i bilder OCR-tolkas inte, och Excelinnehåll läses inte in i textvyn.
+PDF-filer visas direkt. För Word och PowerPoint används en PDF-förhandsvisning med dokumentets sidlayout. Originalfilen kan hämtas och den indexerade texten används i sökningen.
+
+När en Office-fil läggs till eller uppdateras, uppdatera dess katalogpost och kör `python scripts/build-previews.py` från personalhandbokens mapp. Skriptet kräver LibreOffice. Checka in katalogen, originalfilen och PDF:en i `forhandsvisningar/` tillsammans.
 
 Favoriter lagras lokalt i webbläsaren och följer dokumentets sökväg. Byte av filnamn/mapp ger ett nytt dokument-ID. Dokumentdatum avser senaste commit som ändrade filen, inte datum för godkännande av rutinen.
 
@@ -18,7 +20,7 @@ Lägg tomma blanketter och mallar i `blanketter/`. De visas på sidan **Blankett
 
 Filer i en undermapp med namnet `Blanketter` under `dokument/` visas också som blanketter. Befintliga dokument behöver inte flyttas. Sökväg och dokument-ID bevaras när byggskriptet skapar den nya katalogen.
 
-Inga separata blanketter finns uppladdade ännu. Sidan visar detta tills de första filerna lagts till. Rutiner räknas inte automatiskt som blanketter, och appen skickar inte in ifyllda blanketter.
+Använd genomskinlig fältbakgrund när du skapar ifyllbara PDF-blanketter. Visaren markerar fälten diskret på skärmen. Fältens innehåll följer med vid utskrift.
 
 ## Publicering
 
