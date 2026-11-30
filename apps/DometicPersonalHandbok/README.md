@@ -22,6 +22,10 @@ Filer i en undermapp med namnet `Blanketter` under `dokument/` visas också som 
 
 Använd genomskinlig fältbakgrund när du skapar ifyllbara PDF-blanketter. Visaren markerar fälten diskret på skärmen. Fältens innehåll följer med vid utskrift.
 
+Underskrifter, attestering och beslut om ledighet fylls i för hand efter utskrift. Dessa ytor har inga digitala formulärfält. Datum och namnförtydliganden kan fortfarande fyllas i digitalt när de har separata fält.
+
+`python scripts/prepare-print-forms.py` tar bort sådana kontroller i samtliga PDF-filer, inklusive äldre filnamn, lägger till glasögonrekvisitionens fem valrutor och uppdaterar katalogens fältantal och filversioner. Skriptet kräver PyMuPDF och kan köras flera gånger.
+
 ## Publicering
 
 Pages är aktiverat. GitHub Actions bygger handboken vid varje commit till main och synkar även webbapp och katalog till repots rot för publicering från main. Se status under Actions.
