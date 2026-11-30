@@ -42,18 +42,20 @@ function updateSearch(query){
 }
 function documentCard(doc){
  const card=el('article','doc-card');
+ const form=isForm(doc);
+ card.dataset.documentGroup=form?'forms':isPolicy(doc)?'policies':isTraining(doc)?'training':'documents';
  const open=el('button','doc-open');open.type='button';open.setAttribute('aria-label','Öppna '+doc.title);
  const type=doc.format.toUpperCase();const kind=type.startsWith('PPT')?'ppt':type.startsWith('XLS')?'excel':type==='PDF'?'pdf':'word';
  open.append(el('span','file-icon '+kind,kind==='ppt'?'P':kind==='excel'?'X':kind==='pdf'?'PDF':'W'));
  const copy=el('div','doc-copy');const code=doc.title.match(/^(PERS\s*(?:Blankett\s*)?\d+)\s*[-–—]?\s*/i);const title=code?doc.title.slice(code[0].length)||doc.title:doc.title;
  copy.append(el('strong','',title));
- const meta=[code?.[1],doc.category,doc.format];if(isForm(doc)){if(typeof doc.fillable==='boolean')meta.push(doc.fillable?'Ifyllbar':'För utskrift');const size=fileSize(doc.size);if(size)meta.push(size);}else if(doc.updated)meta.push(formatDate(doc.updated));
+ const meta=[code?.[1],doc.category,doc.format];if(form){if(typeof doc.fillable==='boolean')meta.push(doc.fillable?'Ifyllbar':'För utskrift');const size=fileSize(doc.size);if(size)meta.push(size);}else if(doc.updated)meta.push(formatDate(doc.updated));
  copy.append(el('p','',meta.filter(Boolean).join(' · ')));
  if(state.query.trim()){const term=normalize(state.query).trim().split(/\s+/)[0];const text=doc.text||'';const at=normalize(text).indexOf(term);if(at>=0){const start=Math.max(0,at-40);copy.append(el('p','snippet',(start?'…':'')+text.slice(start,start+160)+(text.length>start+160?'…':'')));}}
  open.append(copy);open.onclick=()=>openDocument(doc.id);card.append(open);
  const actions=el('div','doc-actions');
  if(pdfPreview(doc)||(doc.blocks||[]).length>0){const print=el('button','doc-quick-action','Skriv ut');print.type='button';print.setAttribute('aria-label','Skriv ut '+doc.title);print.onclick=()=>quickPrint(doc);actions.append(print);}
- if(isForm(doc)&&doc.fillable===true){const fill=el('button','doc-quick-action fill','Fyll i');fill.type='button';fill.setAttribute('aria-label','Fyll i '+doc.title);fill.onclick=()=>openDocument(doc.id);actions.append(fill);}
+ if(form&&doc.fillable===true){const fill=el('button','doc-quick-action fill','Fyll i');fill.type='button';fill.setAttribute('aria-label','Fyll i '+doc.title);fill.onclick=()=>openDocument(doc.id);actions.append(fill);}
  if(actions.childElementCount)card.append(actions);
  return card;
 }
