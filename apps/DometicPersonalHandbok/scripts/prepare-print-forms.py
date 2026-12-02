@@ -121,7 +121,7 @@ def main():
     glasses = next(d for d in catalog["documents"] if d["id"] == "pers015-blankett")
     glasses_paths = {ROOT / glasses["path"], ROOT / "blanketter/PERS_015_Rekvisitation_glasogon.pdf"}
     leave = next(d for d in catalog["documents"] if d["id"] == "pers021-ledighetsansokan")
-    leave_paths = {ROOT / leave["path"], ROOT / "blanketter/PERS_021_Ansokan_om_ledighet_ifyllbar.pdf"}
+    leave_paths = {ROOT / leave["path"]}
     changed = set()
     for path in sorted(ROOT.rglob("*.pdf")):
         removed, added, adjusted = repair_pdf(path, glasses=path in glasses_paths, leave=path in leave_paths)

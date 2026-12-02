@@ -127,6 +127,9 @@ async function renderPages() {
       const annotations = (await page.getAnnotations({ intent: 'display' }))
         .filter(annotation => renderFields
           ? annotation.annotationType === AnnotationType.WIDGET && !annotation.pushButton
+            && !(mode === 'form' && (annotation.fieldType === 'Sig'
+              || /underskrift|namnteckning|signature|signatur|\bsign\./i.test(
+                (annotation.alternativeText || annotation.fieldName || '').replaceAll('_', ' '))))
           : annotation.annotationType === AnnotationType.LINK && /^https?:\/\//i.test(annotation.url));
       if (renderFields) widgets += annotations.length;
       if (annotations.length) {
