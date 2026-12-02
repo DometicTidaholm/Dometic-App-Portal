@@ -819,14 +819,14 @@
       "format": "PDF",
       "path": "blanketter/PERS Blankett 021 Ansökan om ledighet 261201.pdf",
       "updated": "2026-12-02",
-      "size": 388287,
+      "size": 381338,
       "blocks": [],
       "text": "PERS Blankett 021 Ansökan om ledighet 261201.pdf Ifyllbar blankett Ledighetsansökan Semester ATF Kompensationsledighet Permission Föräldraledighet Studieledighet Facklig ledighet Mottagningsdatum Sista svarsdag tio arbetsdagar Besked",
       "warning": null,
       "fillable": true,
       "pages": 1,
-      "fieldCount": 29,
-      "sha256": "ad3911c255485cd29a094c947e90881e9409825167baf741f2ed735526b72116",
+      "fieldCount": 20,
+      "sha256": "ababe25c788a7c29a1654fb774d3ed35c456faf0257d30276999317a3a8b48c8",
       "originalName": "PERS Blankett 021 Ansökan om ledighet 261201.pdf"
     },
     {

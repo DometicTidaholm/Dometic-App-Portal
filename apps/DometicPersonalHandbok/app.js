@@ -149,7 +149,7 @@ function renderReader(doc){
    frame.src=fileUrl(pdf)+'#toolbar=1&navpanes=0&scrollbar=1'+(training?'':'&view=FitH');
   }
   frame.className='kiosk-form-frame';
-  if(form)note.textContent=doc.fillable?'Fyll i blanketten här och välj Skriv ut. Underskrifter och attestering görs för hand efter utskrift.'+(doc.id==='pers021-ledighetsansokan'?' Beslut om ledighet fylls också i efter utskrift.':'')+' Uppgifterna tas bort när du stänger blanketten.':'Skriv ut blanketten och fyll i den för hand.';
+  if(form)note.textContent=doc.fillable?'Fyll i blanketten här och välj Skriv ut. Underskrifter och attestering görs för hand efter utskrift.'+(doc.id==='pers021-ledighetsansokan'?' Avsnitt 3 och 4 fylls i av arbetsgivaren efter utskrift.':'')+' Uppgifterna tas bort när du stänger blanketten.':'Skriv ut blanketten och fyll i den för hand.';
   if(training)note.textContent='Upplärningsdokument i PDF-format. Dokumentet kan läsas och skrivas ut.';
   content.append(frame);
  }else{

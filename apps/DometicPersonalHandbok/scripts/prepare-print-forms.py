@@ -21,6 +21,16 @@ MANUAL_FIELDS = {
     # This cell belongs to the rehabilitation plan's signature section.
     "Ev_Facklig_representant",
 }
+LEAVE_EMPLOYER_FIELDS = {
+    "Mottagningsdatum_dag_0",
+    "Sista_svarsdag_dag_10",
+    "Mottagarens_namn",
+    "Mottagarens_underskrift",
+    "Motivering_vid_avslag_delbeslut",
+    "Beslutsdatum",
+    "Ansvarig_chef_underskrift",
+    "Datum_da_skriftligt_besked_lamnats",
+}
 GLASSES_CHECKS = [
     ("Synundersokning", "Synundersökning", (111, 234, 120, 243)),
     ("Skyddsglasogon", "Skyddsglasögon med fasta sidoskydd", (111, 249, 120, 258)),
@@ -55,7 +65,7 @@ def repair_pdf(path, glasses=False, leave=False):
     adjusted = []
     for page in pdf:
         for widget in list(page.widgets() or []):
-            if paper_only(widget):
+            if paper_only(widget) or (leave and widget.field_name in LEAVE_EMPLOYER_FIELDS):
                 removed.append(widget.field_name)
                 # Delete the control, not the printed line, box, or label.
                 page.delete_widget(widget)

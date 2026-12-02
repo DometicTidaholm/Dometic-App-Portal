@@ -24,7 +24,7 @@ Använd genomskinlig fältbakgrund när du skapar ifyllbara PDF-blanketter. Visa
 
 Underskrifter, attestering och beslut om ledighet fylls i för hand efter utskrift. Visaren döljer underskriftsfält även när det uppladdade PDF-originalet innehåller sådana fält. Datum och namnförtydliganden kan fortfarande fyllas i digitalt när de har separata fält.
 
-Ledighetsansökan använder den uppladdade blanketten `PERS Blankett 021 Ansökan om ledighet 261201.pdf` (utgåva 6). PDF-originalet bevaras oförändrat och katalogpostens ID `pers021-ledighetsansokan` behålls så att befintliga applänkar fungerar. Tidigare PDF-versioner och det äldre kioskformuläret har tagits bort.
+Ledighetsansökan använder den uppladdade blanketten `PERS Blankett 021 Ansökan om ledighet 261201.pdf` (utgåva 6). Sidlayouten och katalogpostens ID `pers021-ledighetsansokan` behålls så att befintliga applänkar fungerar. Avsnitt 3 (Mottagning) och 4 (Besked) saknar digitala formulärfält, även i själva PDF-filen, och fylls i av arbetsgivaren efter utskrift. Tidigare PDF-versioner och det äldre kioskformuläret har tagits bort.
 
 `python scripts/prepare-print-forms.py` tar bort sådana kontroller i samtliga PDF-filer, inklusive äldre filnamn, lägger till glasögonrekvisitionens fem valrutor och uppdaterar katalogens fältantal och filversioner. Skriptet kräver PyMuPDF och kan köras flera gånger.
 
