@@ -1,6 +1,6 @@
 {
-  "revision": "2026-11-30",
-  "added": 1,
+  "revision": "2026-12-02",
+  "added": 2,
   "stories": [
     {
       "category": "industry",
@@ -536,6 +536,37 @@
         }
       ],
       "family": "Climate & ventilation"
+    },
+    {
+      "id": "story-1d1a0a9d7338b64cec59",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "China",
+      "date": "2026-12-01",
+      "title": "2026双12抄底房车世界，年终特惠只此2天！",
+      "summary": "",
+      "links": [
+        {
+          "name": "21RV",
+          "url": "https://www.21rv.com/c/dc76rftdib6c73boe3eg"
+        }
+      ],
+      "language": "zh-CN"
+    },
+    {
+      "id": "story-851d30399ba3fc93eeee",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Europe",
+      "date": "2026-12-01",
+      "title": "Latin America’s largest camping and caravan fair reaches successful conclusion",
+      "summary": "",
+      "links": [
+        {
+          "name": "Aboutcamp BtoB",
+          "url": "https://www.aboutcampbtob.eu/latin-americas-largest-camping-and-caravan-fair-reaches-successful-conclusion/"
+        }
+      ]
     },
     {
       "id": "story-783b412f64c9a436e3fc",
@@ -1209,8 +1240,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-11-30T17:40:52.416753+00:00",
-    "Europe": "2026-11-30T17:40:52.416753+00:00"
+    "China": "2026-12-02T00:38:52.603805+00:00",
+    "Europe": "2026-12-02T00:38:52.603805+00:00"
   },
-  "lastScan": "2026-11-30T17:40:52.416753+00:00"
+  "lastScan": "2026-12-02T00:38:52.603805+00:00"
 }
