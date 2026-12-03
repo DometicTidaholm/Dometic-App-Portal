@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-02",
-  "added": 2,
+  "revision": "2026-12-03",
+  "added": 6,
   "stories": [
     {
       "category": "industry",
@@ -536,6 +536,101 @@
         }
       ],
       "family": "Climate & ventilation"
+    },
+    {
+      "id": "story-284db33395656037e2e3",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "China",
+      "date": "2026-12-02",
+      "title": "2026年双12抄底瑞弗房车，只此2天！",
+      "summary": "",
+      "links": [
+        {
+          "name": "21RV",
+          "url": "https://www.21rv.com/c/dc7q1u5dib6c73boe5ng"
+        }
+      ],
+      "language": "zh-CN"
+    },
+    {
+      "id": "story-764db1dc0d2d6eb61c57",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "China",
+      "date": "2026-12-02",
+      "title": "2026年双12抄底览众房车，只此2天！",
+      "summary": "",
+      "links": [
+        {
+          "name": "21RV",
+          "url": "https://www.21rv.com/c/dc7protdib6c73boe5ig"
+        }
+      ],
+      "language": "zh-CN"
+    },
+    {
+      "id": "story-448d01a352f21c75297d",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "China",
+      "date": "2026-12-02",
+      "title": "2026年双12抄底瓦纳卡房车，只此2天！",
+      "summary": "",
+      "links": [
+        {
+          "name": "21RV",
+          "url": "https://www.21rv.com/c/dc7q38ldib6c73boe5pg"
+        }
+      ],
+      "language": "zh-CN"
+    },
+    {
+      "id": "story-e7fe0d8fcd146e53b6d6",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "China",
+      "date": "2026-12-02",
+      "title": "2026年双12抄底大驰房车，只此2天！",
+      "summary": "",
+      "links": [
+        {
+          "name": "21RV",
+          "url": "https://www.21rv.com/c/dc7ph8ldib6c73boe5gg"
+        }
+      ],
+      "language": "zh-CN"
+    },
+    {
+      "id": "story-962cb14d50593e4ae8c9",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Europe",
+      "date": "2026-12-02",
+      "title": "Sweden enjoys best year for motorhome registrations since 2018",
+      "summary": "",
+      "links": [
+        {
+          "name": "Aboutcamp BtoB",
+          "url": "https://www.aboutcampbtob.eu/sweden-enjoys-best-year-for-motorhome-registrations-since-2018/"
+        }
+      ]
+    },
+    {
+      "id": "story-1b8ddcf9fcdd0e2b3cae",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-02",
+      "title": "Heckküchen-Wohnmobil aus Spanien für kalte Tage: Benimar Amphitryon A981 mit Winterpaketen",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/neuheiten/heckkuechen-wohnmobil-aus-spanien-fuer-kalte-tage-benimar-amphitryon-a981-mit-winterpaketen/"
+        }
+      ],
+      "language": "de"
     },
     {
       "id": "story-1d1a0a9d7338b64cec59",
@@ -1240,8 +1335,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-02T00:38:52.603805+00:00",
-    "Europe": "2026-12-02T00:38:52.603805+00:00"
+    "China": "2026-12-03T05:50:21.062322+00:00",
+    "Europe": "2026-12-03T05:50:21.062322+00:00"
   },
-  "lastScan": "2026-12-02T00:38:52.603805+00:00"
+  "lastScan": "2026-12-03T05:50:21.062322+00:00"
 }
