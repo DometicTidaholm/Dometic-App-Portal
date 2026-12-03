@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-01T23:55:48.781Z",
+  "checkedAt": "2026-12-03T05:05:30.962Z",
   "restaurants": [
     {
       "id": "jives",
@@ -61,8 +61,8 @@
       },
       "state": "parsed",
       "snapshot": false,
-      "checkedAt": "2026-12-01T23:55:48.781Z",
-      "menuFetchedAt": "2026-12-01T23:55:48.781Z",
+      "checkedAt": "2026-12-03T05:05:30.962Z",
+      "menuFetchedAt": "2026-12-03T05:05:30.962Z",
       "lastFetchError": null,
       "fetchSource": "Webbsida",
       "rank": 1,
@@ -127,14 +127,14 @@
       "publishedAt": "2026-11-29T20:01:18.000Z",
       "includes": "Salladsbuffé, hembakat bröd, kaffe och kaka",
       "hours": "",
-      "postUrl": "https://www.facebook.com/ehnskok/posts/pfbid0BaspSHCRkEk8gtNbp9A4T66cnFwyEGUpR65PrcVLSaLdSTtsrNzcNxJoBfipX38rl/",
+      "postUrl": "https://www.facebook.com/ehnskok/posts/pfbid02ExN14JZ3n6giEGsZNYPNVRjXjMV1XcvW8Cn7rhJntLNUrnG2Q1pTNMf4rVWeUUZsl/",
       "imageData": [],
       "imageWeek": 49,
       "imageYear": 2026,
       "state": "parsed",
       "snapshot": false,
-      "checkedAt": "2026-12-01T23:55:48.781Z",
-      "menuFetchedAt": "2026-12-01T23:55:48.781Z",
+      "checkedAt": "2026-12-03T05:05:30.962Z",
+      "menuFetchedAt": "2026-12-03T05:05:30.962Z",
       "lastFetchError": null,
       "rank": 2,
       "upcomingImageData": []
@@ -164,7 +164,7 @@
       "imageYear": 2026,
       "state": "image",
       "snapshot": true,
-      "checkedAt": "2026-12-01T23:55:48.781Z",
+      "checkedAt": "2026-12-03T05:05:30.962Z",
       "menuFetchedAt": "2026-11-30T16:58:42.413Z",
       "lastFetchError": "Ingen ny verifierad Facebook-meny hittades",
       "rank": 3,
@@ -183,7 +183,7 @@
       "daily": false,
       "menu": null,
       "state": "general",
-      "checkedAt": "2026-12-01T23:55:48.781Z",
+      "checkedAt": "2026-12-03T05:05:30.962Z",
       "dessert": "Dessert ingår enligt turistinformationen. Sort anges inte.",
       "includes": "Allmän information – dagens exakta bufférätter och pris är inte bekräftade.",
       "rank": 4,
@@ -203,7 +203,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-01T23:55:48.781Z",
+      "checkedAt": "2026-12-03T05:05:30.962Z",
       "rank": 5,
       "imageData": [],
       "upcomingImageData": []
@@ -222,7 +222,7 @@
       "facebook": "https://www.facebook.com/fyranhuset/",
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-01T23:55:48.781Z",
+      "checkedAt": "2026-12-03T05:05:30.962Z",
       "rank": 6,
       "imageData": [],
       "upcomingImageData": []
@@ -286,8 +286,8 @@
       },
       "state": "parsed",
       "snapshot": false,
-      "checkedAt": "2026-12-01T23:55:48.781Z",
-      "menuFetchedAt": "2026-12-01T23:55:48.781Z",
+      "checkedAt": "2026-12-03T05:05:30.962Z",
+      "menuFetchedAt": "2026-12-03T05:05:30.962Z",
       "lastFetchError": null,
       "fetchSource": "WordPress-API",
       "rank": 7,
@@ -307,7 +307,7 @@
       "daily": false,
       "menu": null,
       "state": "general",
-      "checkedAt": "2026-12-01T23:55:48.781Z",
+      "checkedAt": "2026-12-03T05:05:30.962Z",
       "images": [
         "https://www.turbinentidaholm.se/images/2026/05/06/meny-2026-pizza-m.m-sommar-rtt.jpg",
         "https://www.turbinentidaholm.se/images/2026/05/06/meny-2026-sommar-mackor-m.m.-rtt.jpg"
@@ -331,7 +331,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-01T23:55:48.781Z",
+      "checkedAt": "2026-12-03T05:05:30.962Z",
       "rank": 9,
       "imageData": [],
       "upcomingImageData": []
@@ -349,7 +349,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-01T23:55:48.781Z",
+      "checkedAt": "2026-12-03T05:05:30.962Z",
       "rank": 10,
       "imageData": [],
       "upcomingImageData": []
@@ -367,7 +367,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-01T23:55:48.781Z",
+      "checkedAt": "2026-12-03T05:05:30.962Z",
       "rank": 11,
       "imageData": [],
       "upcomingImageData": []
@@ -385,7 +385,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-01T23:55:48.781Z",
+      "checkedAt": "2026-12-03T05:05:30.962Z",
       "rank": 12,
       "imageData": [],
       "upcomingImageData": []
@@ -403,7 +403,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-01T23:55:48.781Z",
+      "checkedAt": "2026-12-03T05:05:30.962Z",
       "rank": 13,
       "imageData": [],
       "upcomingImageData": []
@@ -422,7 +422,7 @@
       "facebook": "https://www.facebook.com/atitathaifood/",
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-01T23:55:48.781Z",
+      "checkedAt": "2026-12-03T05:05:30.962Z",
       "rank": 14,
       "imageData": [],
       "upcomingImageData": []
