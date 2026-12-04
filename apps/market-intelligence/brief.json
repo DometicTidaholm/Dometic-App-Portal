@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-03",
-  "added": 6,
+  "revision": "2026-12-04",
+  "added": 2,
   "stories": [
     {
       "category": "industry",
@@ -536,6 +536,38 @@
         }
       ],
       "family": "Climate & ventilation"
+    },
+    {
+      "id": "story-072397fbca352ec1762a",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-03",
+      "title": "27 Neuheiten auf der CMT 2027: Diese Wohnmobil- und Camper sprengen alle Vorstellungen",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/neuheiten/27-neuheiten-auf-der-cmt-2027-diese-wohnmobil-und-camper-sprengen-alle-vorstellungen/"
+        }
+      ],
+      "language": "de"
+    },
+    {
+      "id": "story-7aba4915902a1fb042d7",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "China",
+      "date": "2026-12-02",
+      "title": "2026年双12抄底七狼房车，只此2天！",
+      "summary": "",
+      "links": [
+        {
+          "name": "21RV",
+          "url": "https://www.21rv.com/c/dc7pu4ldib6c73boe5l0"
+        }
+      ],
+      "language": "zh-CN"
     },
     {
       "id": "story-284db33395656037e2e3",
@@ -1335,8 +1367,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-03T05:50:21.062322+00:00",
-    "Europe": "2026-12-03T05:50:21.062322+00:00"
+    "China": "2026-12-04T06:31:37.112382+00:00",
+    "Europe": "2026-12-04T06:31:37.112382+00:00"
   },
-  "lastScan": "2026-12-03T05:50:21.062322+00:00"
+  "lastScan": "2026-12-04T06:31:37.112382+00:00"
 }
