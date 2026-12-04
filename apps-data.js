@@ -201,26 +201,6 @@ window.PORTAL_APPS = [
     "featured": false
   },
   {
-    "id": "supply-sync-logistik",
-    "category": "production",
-    "icon": "📦",
-    "sv": {
-      "name": "SupplySync – Logistikapp",
-      "description": "Behörighet krävs."
-    },
-    "en": {
-      "name": "SupplySync – Logistics App",
-      "description": "Access permission required."
-    },
-    "de": {
-      "name": "SupplySync – Logistik-App",
-      "description": "Zugriffsberechtigung erforderlich."
-    },
-    "url": "https://apps.powerapps.com/play/e/f635e9d4-5e74-e26a-af66-a04bfb80fa43/a/c590a3c0-1990-45b3-b2e7-2dfdfc1176cc?tenantId=c83e430b-cad8-46eb-b0c7-47e6cb3eb387&hint=6857f2ab-59f4-4f51-81d2-5f9f9f7e3167&sourcetime=1789365479241&source=portal#",
-    "external": true,
-    "featured": false
-  },
-  {
     "id": "DometicPersonalHandbok",
     "category": "info",
     "icon": "📚",
@@ -281,26 +261,6 @@ window.PORTAL_APPS = [
     "featured": false
   },
   {
-    "id": "RTM",
-    "category": "info",
-    "icon": "📈",
-    "sv": {
-      "name": "RTM 3.0 – Produktionsuppföljning",
-      "description": "Följ produktion, säkerhet, kvalitet och nyckeltal i den befintliga Power BI-rapporten."
-    },
-    "en": {
-      "name": "RTM 3.0 – Production Performance",
-      "description": "View production, safety, quality and KPIs in the existing Power BI report."
-    },
-    "de": {
-      "name": "RTM 3.0 – Produktionssteuerung",
-      "description": "Produktion, Sicherheit, Qualität und Kennzahlen im bestehenden Power-BI-Bericht verfolgen."
-    },
-    "url": "https://app.powerbi.com/links/PhqzYzhymt?ctid=c83e430b-cad8-46eb-b0c7-47e6cb3eb387&pbi_source=linkShare",
-    "external": true,
-    "featured": false
-  },
-  {
     "id": "Fotoapp",
     "category": "info",
     "icon": "📸",
@@ -321,24 +281,60 @@ window.PORTAL_APPS = [
     "featured": false
   },
   {
-    "id": "flodeslabbet",
-    "category": "process",
-    "icon": "🏭",
+    "id": "RTM",
+    "category": "internalTools",
+    "icon": "📈",
     "sv": {
-      "name": "Flödeslabbet",
-      "description": "Behörighet krävs."
+      "name": "RTM 3.0 – Produktionsuppföljning",
+      "description": "Följ produktion, säkerhet, kvalitet och nyckeltal i den befintliga Power BI-rapporten."
     },
     "en": {
-      "name": "Flödeslabbet",
-      "description": "Access permission required."
+      "name": "RTM 3.0 – Production Performance",
+      "description": "View production, safety, quality and KPIs in the existing Power BI report."
     },
     "de": {
-      "name": "Flödeslabbet",
-      "description": "Zugriffsberechtigung erforderlich."
+      "name": "RTM 3.0 – Produktionssteuerung",
+      "description": "Produktion, Sicherheit, Qualität und Kennzahlen im bestehenden Power-BI-Bericht verfolgen."
+    },
+    "url": "https://app.powerbi.com/links/PhqzYzhymt?ctid=c83e430b-cad8-46eb-b0c7-47e6cb3eb387&pbi_source=linkShare",
+    "external": true,
+    "featured": false,
+    "access": "organization"
+  },
+  {
+    "id": "flodeslabbet",
+    "category": "internalTools",
+    "icon": "🏭",
+    "sv": {
+      "name": "Flödeslabbet"
+    },
+    "en": {
+      "name": "Flödeslabbet"
+    },
+    "de": {
+      "name": "Flödeslabbet"
     },
     "url": "https://dometic-robot-window-cell.makemartin.chatgpt.site",
     "external": true,
     "featured": false,
-    "listLast": true
+    "access": "restricted"
+  },
+  {
+    "id": "supply-sync-logistik",
+    "category": "internalTools",
+    "icon": "📦",
+    "sv": {
+      "name": "SupplySync – Logistikapp"
+    },
+    "en": {
+      "name": "SupplySync – Logistics App"
+    },
+    "de": {
+      "name": "SupplySync – Logistik-App"
+    },
+    "url": "https://apps.powerapps.com/play/e/f635e9d4-5e74-e26a-af66-a04bfb80fa43/a/c590a3c0-1990-45b3-b2e7-2dfdfc1176cc?tenantId=c83e430b-cad8-46eb-b0c7-47e6cb3eb387&hint=6857f2ab-59f4-4f51-81d2-5f9f9f7e3167&sourcetime=1789365479241&source=portal#",
+    "external": true,
+    "featured": false,
+    "access": "organization"
   }
 ];

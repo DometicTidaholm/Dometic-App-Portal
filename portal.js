@@ -8,9 +8,9 @@
   }
   const apps = Array.isArray(window.PORTAL_APPS) ? window.PORTAL_APPS : [];
   const categories = {
-    sv: {all:"Alla appar",process:"Processanalys",ergonomi:"Ergonomi",production:"Produktionsstöd",info:"Information"},
-    en: {all:"All apps",process:"Process analysis",ergonomi:"Ergonomics",production:"Production support",info:"Information"},
-    de: {all:"Alle Apps",process:"Prozessanalyse",ergonomi:"Ergonomie",production:"Produktionsunterstützung",info:"Information"}
+    sv: {all:"Alla appar",process:"Processanalys",ergonomi:"Ergonomi",production:"Produktionsstöd",info:"Information",internalTools:"Interna verktyg"},
+    en: {all:"All apps",process:"Process analysis",ergonomi:"Ergonomics",production:"Production support",info:"Information",internalTools:"Internal Tools"},
+    de: {all:"Alle Apps",process:"Prozessanalyse",ergonomi:"Ergonomie",production:"Produktionsunterstützung",info:"Information",internalTools:"Interne Werkzeuge"}
   };
   const translations = {
     sv:{
@@ -20,7 +20,7 @@
       appCount:"appar & verktyg",categoryCount:"arbetsområden",platform:"Webb & mobil",platformSub:"samma verktyg, överallt",
       sectionKicker:"APPBIBLIOTEK",sectionTitle:"Hitta ditt verktyg",sectionDescription:"Sök efter app eller välj arbetsområde.",
       search:"Sök app, process eller funktion…",searchLabel:"Sök bland apparna",
-      resultCount:"appar visas",clear:"Rensa filter",open:"Öppna app",external:"Extern tjänst",internal:"I portalen",none:"Inga appar matchar din sökning.",
+      resultCount:"appar visas",clear:"Rensa filter",open:"Öppna app",internal:"I portalen",access:{organization:"Organisationskonto och behörighet krävs",restricted:"Inloggning och behörighet krävs"},none:"Inga appar matchar din sökning.",
       helpTitle:"En portal, alla verktyg.",helpDescription:"Spara portalen på skrivbordet eller hemskärmen så hittar du tillbaka med ett tryck.",
       install:"Installera app",introVideo:"Se presentationsfilmen",installShort:"Installera",installed:"Appen är redan installerad",
       footer:"Digitala verktyg & kontinuerliga förbättringar",footerNote:"Endast information avsedd för offentlig webbpublicering.",
@@ -37,7 +37,7 @@
       appCount:"apps & tools",categoryCount:"work areas",platform:"Web & mobile",platformSub:"the same tools everywhere",
       sectionKicker:"APP LIBRARY",sectionTitle:"Find your tool",sectionDescription:"Search for an app or filter by work area.",
       search:"Search app, process or function…",searchLabel:"Search the apps",
-      resultCount:"apps shown",clear:"Clear filters",open:"Open app",external:"External service",internal:"In portal",none:"No apps match your search.",
+      resultCount:"apps shown",clear:"Clear filters",open:"Open app",internal:"In portal",access:{organization:"Organization account and permission required",restricted:"Sign-in and permission required"},none:"No apps match your search.",
       helpTitle:"One portal. Every tool.",helpDescription:"Install a shortcut on your desktop or home screen for instant access.",
       install:"Install app",introVideo:"Watch introduction",installShort:"Install",installed:"The app is already installed",
       footer:"Digital tools & continuous improvement",footerNote:"Only information suitable for public web publishing.",
@@ -54,7 +54,7 @@
       appCount:"Apps & Werkzeuge",categoryCount:"Arbeitsbereiche",platform:"Web & Mobil",platformSub:"gleiche Werkzeuge, überall",
       sectionKicker:"APP-ÜBERSICHT",sectionTitle:"Werkzeug finden",sectionDescription:"Nach App suchen oder Arbeitsbereich auswählen.",
       search:"App, Prozess oder Funktion suchen…",searchLabel:"Apps durchsuchen",
-      resultCount:"Apps angezeigt",clear:"Filter zurücksetzen",open:"App öffnen",external:"Externer Dienst",internal:"Im Portal",none:"Keine passenden Apps gefunden.",
+      resultCount:"Apps angezeigt",clear:"Filter zurücksetzen",open:"App öffnen",internal:"Im Portal",access:{organization:"Organisationskonto und Berechtigung erforderlich",restricted:"Anmeldung und Berechtigung erforderlich"},none:"Keine passenden Apps gefunden.",
       helpTitle:"Ein Portal. Alle Werkzeuge.",helpDescription:"Portal auf Desktop oder Startbildschirm speichern und mit einem Klick öffnen.",
       install:"App installieren",introVideo:"Präsentationsfilm ansehen",installShort:"Installieren",installed:"Die App ist bereits installiert",
       footer:"Digitale Werkzeuge & kontinuierliche Verbesserung",footerNote:"Nur Informationen für die öffentliche Webveröffentlichung.",
@@ -71,7 +71,7 @@
   let activeCategory = "all";
   let query = "";
   let deferredPrompt = null;
-  const categoriesOrder = ["all","process","ergonomi","production","info"];
+  const appCategories = ["process","ergonomi","production","info","internalTools"];
   function tr() { return translations[language]; }
   function setText(id,value) { const node=$(id); if(node) node.textContent = value; }
   function applyLanguage(){
@@ -101,7 +101,7 @@
   function renderFilters(){
     const holder=$("filters");
     holder.replaceChildren();
-    for(const key of categoriesOrder){
+    for(const key of ["all",...appCategories]){
       const btn=document.createElement("button");
       btn.type="button";btn.className="filter-button"+(activeCategory===key?" active":"");
       btn.setAttribute("aria-pressed",String(activeCategory===key));
@@ -158,15 +158,19 @@
     return button;
   }
 
-  function addCard(app){
+  function addCard(app,headingTag="h3"){
     const t=tr();const copy=app[language]||app.sv;
     const article=document.createElement("article");article.className="app-card";article.dataset.category=app.category;
     const top=document.createElement("div");top.className="card-top";
     const pic=document.createElement("span");pic.className="card-icon";pic.textContent=app.icon;pic.setAttribute("aria-hidden","true");
-    const kind=document.createElement("span");kind.className="card-kind"+(app.external?" external":"");kind.textContent=app.external?t.external:t.internal;
-    top.append(pic,kind);
-    const heading=document.createElement("h3");heading.textContent=copy.name;
-    const desc=document.createElement("p");desc.textContent=copy.description;
+    top.appendChild(pic);
+    const accessLabel=t.access[app.access];
+    if(accessLabel||!app.external){
+      const kind=document.createElement("span");kind.className="card-kind"+(accessLabel?" restricted":"");
+      kind.textContent=accessLabel||t.internal;
+      top.appendChild(kind);
+    }
+    const heading=document.createElement(headingTag);heading.className="card-title";heading.textContent=copy.name;
     const bottom=document.createElement("div");bottom.className="card-bottom";
     const category=document.createElement("span");category.className="category-name";category.textContent=categories[language][app.category];
     const arrow=document.createElement("span");arrow.className="card-arrow";
@@ -175,7 +179,11 @@
     const hit=document.createElement("a");hit.className="card-click-target";
     hit.href=app.url;hit.target="_blank";hit.rel="noopener noreferrer";
     hit.setAttribute("aria-label",t.open+": "+copy.name);
-    article.append(top,heading,desc);
+    article.append(top,heading);
+    if(copy.description){
+      const desc=document.createElement("p");desc.textContent=copy.description;
+      article.appendChild(desc);
+    }
     if(app.id==="20CycleCheck"){
       const row=document.createElement("div");row.className="video-actions";
       row.append(makeFilmButton(videoText[language].sv,"sv"),makeFilmButton(videoText[language].en,"en"));
@@ -188,15 +196,35 @@
     article.appendChild(hit);
     return article;
   }
+  function addAppSection(key,categoryApps){
+    const section=document.createElement("section");section.className="app-section";
+    const heading=document.createElement("h3");heading.className="app-section-title";
+    heading.id="app-section-"+key;
+    heading.textContent=categories[language][key];
+    section.setAttribute("aria-labelledby",heading.id);
+    const grid=document.createElement("div");grid.className="card-grid";
+    grid.append(...categoryApps.map(app=>addCard(app,"h4")));
+    section.append(heading,grid);
+    return section;
+  }
   function renderApps(){
     const visible=apps.filter(matches);
-    visible.sort((a,b)=>
-      Number(Boolean(a.listLast))-Number(Boolean(b.listLast))||
-      Number(b.featured)-Number(a.featured)||
-      categoriesOrder.indexOf(a.category)-categoriesOrder.indexOf(b.category)||
-      a.sv.name.localeCompare(b.sv.name,"sv")
-    );
-    const holder=$("cards");holder.replaceChildren(...visible.map(addCard));
+    const holder=$("cards");
+    holder.replaceChildren();
+    const showSections=activeCategory==="all";
+    const keys=showSections?appCategories:[activeCategory];
+    for(const key of keys){
+      const categoryApps=visible.filter(app=>app.category===key);
+      if(!categoryApps.length)continue;
+      if(key!=="internalTools"){
+        categoryApps.sort((a,b)=>Number(b.featured)-Number(a.featured)||a.sv.name.localeCompare(b.sv.name,"sv"));
+      }
+      if(showSections){
+        holder.appendChild(addAppSection(key,categoryApps));
+      }else{
+        holder.append(...categoryApps.map(app=>addCard(app)));
+      }
+    }
     $("emptyMessage").hidden=visible.length>0;
     setText("resultCount",String(visible.length)+" "+(visible.length===1?tr().countSingular:tr().resultCount));
     $("resetFilter").hidden=activeCategory==="all"&&!query;
