@@ -201,6 +201,26 @@ window.PORTAL_APPS = [
     "featured": false
   },
   {
+    "id": "supply-sync-logistik",
+    "category": "production",
+    "icon": "📦",
+    "sv": {
+      "name": "SupplySync – Logistikapp",
+      "description": "Behörighet krävs."
+    },
+    "en": {
+      "name": "SupplySync – Logistics App",
+      "description": "Access permission required."
+    },
+    "de": {
+      "name": "SupplySync – Logistik-App",
+      "description": "Zugriffsberechtigung erforderlich."
+    },
+    "url": "https://apps.powerapps.com/play/e/f635e9d4-5e74-e26a-af66-a04bfb80fa43/a/c590a3c0-1990-45b3-b2e7-2dfdfc1176cc?tenantId=c83e430b-cad8-46eb-b0c7-47e6cb3eb387&hint=6857f2ab-59f4-4f51-81d2-5f9f9f7e3167&sourcetime=1789365479241&source=portal#",
+    "external": true,
+    "featured": false
+  },
+  {
     "id": "DometicPersonalHandbok",
     "category": "info",
     "icon": "📚",
