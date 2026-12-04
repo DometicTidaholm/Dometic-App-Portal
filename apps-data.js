@@ -299,5 +299,26 @@ window.PORTAL_APPS = [
     "url": "https://dometic-fotoapp.vercel.app",
     "external": true,
     "featured": false
+  },
+  {
+    "id": "flodeslabbet",
+    "category": "process",
+    "icon": "🏭",
+    "sv": {
+      "name": "Flödeslabbet",
+      "description": "Behörighet krävs."
+    },
+    "en": {
+      "name": "Flödeslabbet",
+      "description": "Access permission required."
+    },
+    "de": {
+      "name": "Flödeslabbet",
+      "description": "Zugriffsberechtigung erforderlich."
+    },
+    "url": "https://dometic-robot-window-cell.makemartin.chatgpt.site",
+    "external": true,
+    "featured": false,
+    "listLast": true
   }
 ];

@@ -190,7 +190,12 @@
   }
   function renderApps(){
     const visible=apps.filter(matches);
-    visible.sort((a,b)=>Number(b.featured)-Number(a.featured)||categoriesOrder.indexOf(a.category)-categoriesOrder.indexOf(b.category)||a.sv.name.localeCompare(b.sv.name,"sv"));
+    visible.sort((a,b)=>
+      Number(Boolean(a.listLast))-Number(Boolean(b.listLast))||
+      Number(b.featured)-Number(a.featured)||
+      categoriesOrder.indexOf(a.category)-categoriesOrder.indexOf(b.category)||
+      a.sv.name.localeCompare(b.sv.name,"sv")
+    );
     const holder=$("cards");holder.replaceChildren(...visible.map(addCard));
     $("emptyMessage").hidden=visible.length>0;
     setText("resultCount",String(visible.length)+" "+(visible.length===1?tr().countSingular:tr().resultCount));
