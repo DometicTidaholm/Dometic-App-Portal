@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-04",
-  "added": 2,
+  "revision": "2026-12-05",
+  "added": 1,
   "stories": [
     {
       "category": "industry",
@@ -536,6 +536,22 @@
         }
       ],
       "family": "Climate & ventilation"
+    },
+    {
+      "id": "story-8f4a2b92fdb8d32420f9",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "China",
+      "date": "2026-12-04",
+      "title": "额头做小，生活做大！把5.99米用出“复式”的感觉，飞翔元界 Q5 小额头房车",
+      "summary": "",
+      "links": [
+        {
+          "name": "21RV",
+          "url": "https://www.21rv.com/c/dc97quddib6c73boedm0"
+        }
+      ],
+      "language": "zh-CN"
     },
     {
       "id": "story-072397fbca352ec1762a",
@@ -1367,8 +1383,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-04T06:31:37.112382+00:00",
-    "Europe": "2026-12-04T06:31:37.112382+00:00"
+    "China": "2026-12-05T14:50:59.513673+00:00",
+    "Europe": "2026-12-05T14:50:59.513673+00:00"
   },
-  "lastScan": "2026-12-04T06:31:37.112382+00:00"
+  "lastScan": "2026-12-05T14:50:59.513673+00:00"
 }
