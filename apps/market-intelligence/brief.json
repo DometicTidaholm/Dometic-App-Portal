@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-05",
+  "revision": "2026-12-06",
   "added": 1,
   "stories": [
     {
@@ -536,6 +536,22 @@
         }
       ],
       "family": "Climate & ventilation"
+    },
+    {
+      "id": "story-bdd1a0d5280ddfcd3c5e",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-06",
+      "title": "The Cosy Road: Aus der Lounge wird auf Knopfdruck ein Bett",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/neuheiten/hubbett-auf-6-96-metern-coastline-vans-the-cosy-road/"
+        }
+      ],
+      "language": "de"
     },
     {
       "id": "story-8f4a2b92fdb8d32420f9",
@@ -1383,8 +1399,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-05T14:50:59.513673+00:00",
-    "Europe": "2026-12-05T14:50:59.513673+00:00"
+    "China": "2026-12-06T14:49:37.269491+00:00",
+    "Europe": "2026-12-06T14:49:37.269491+00:00"
   },
-  "lastScan": "2026-12-05T14:50:59.513673+00:00"
+  "lastScan": "2026-12-06T14:49:37.269491+00:00"
 }
