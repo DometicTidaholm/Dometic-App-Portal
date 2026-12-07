@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-06",
+  "revision": "2026-12-07",
   "added": 1,
   "stories": [
     {
@@ -536,6 +536,22 @@
         }
       ],
       "family": "Climate & ventilation"
+    },
+    {
+      "id": "story-87c88e80d2e59c4b71c1",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "China",
+      "date": "2026-12-07",
+      "title": "匠造好车 原厂礼遇｜大通房车年终内购节诚意启幕",
+      "summary": "",
+      "links": [
+        {
+          "name": "21RV",
+          "url": "https://www.21rv.com/c/dcb6efldib6c73boef3g"
+        }
+      ],
+      "language": "zh-CN"
     },
     {
       "id": "story-bdd1a0d5280ddfcd3c5e",
@@ -1399,8 +1415,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-06T14:49:37.269491+00:00",
-    "Europe": "2026-12-06T14:49:37.269491+00:00"
+    "China": "2026-12-07T17:47:28.223472+00:00",
+    "Europe": "2026-12-07T17:47:28.223472+00:00"
   },
-  "lastScan": "2026-12-06T14:49:37.269491+00:00"
+  "lastScan": "2026-12-07T17:47:28.223472+00:00"
 }
