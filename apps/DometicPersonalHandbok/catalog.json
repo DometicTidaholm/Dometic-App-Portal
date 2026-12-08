@@ -4682,21 +4682,21 @@
     },
     {
       "id": "pers029-blankett",
-      "title": "PERS_Blankett_029 - Offboarding process 261118.pdf",
+      "title": "PERS Blankett 029 - Offboarding process 261208.pdf",
       "kind": "form",
       "category": "Blanketter",
       "format": "PDF",
       "path": "blanketter/PERS_Blankett_029 - Offboarding process 261118.pdf",
-      "updated": "2026-11-30",
-      "size": 654306,
+      "updated": "2026-12-08",
+      "size": 307613,
       "blocks": [],
-      "text": "PERS_Blankett_029 - Offboarding process 261118.pdf Ifyllbar blankett",
+      "text": "PERS Blankett 029 - Offboarding process 261208.pdf Ifyllbar blankett",
       "warning": null,
       "fillable": true,
       "pages": 3,
-      "fieldCount": 211,
-      "sha256": "69872c072f20880bde2110e830174a12e00edc2d604d059957cdd28fccf64c1a",
-      "originalName": "PERS_Blankett_029 - Offboarding process 261118.pdf"
+      "fieldCount": 164,
+      "sha256": "37533fbee06720343119317c1db99c601229599b0f52cea16c06fb20dff85510",
+      "originalName": "PERS Blankett 029 - Offboarding process 261208.pdf"
     },
     {
       "id": "pers030-blankett",
