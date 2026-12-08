@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-07",
+  "revision": "2026-12-08",
   "added": 1,
   "stories": [
     {
@@ -536,6 +536,22 @@
         }
       ],
       "family": "Climate & ventilation"
+    },
+    {
+      "id": "story-10489645f73d959698e6",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "China",
+      "date": "2026-12-07",
+      "title": "不追逐花哨，专注长线旅居！泰坦诺斯进口依维柯极途双拓展房车",
+      "summary": "",
+      "links": [
+        {
+          "name": "21RV",
+          "url": "https://www.21rv.com/c/dcb6d15dib6c73boef20"
+        }
+      ],
+      "language": "zh-CN"
     },
     {
       "id": "story-87c88e80d2e59c4b71c1",
@@ -1415,8 +1431,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-07T17:47:28.223472+00:00",
-    "Europe": "2026-12-07T17:47:28.223472+00:00"
+    "China": "2026-12-08T17:23:09.390337+00:00",
+    "Europe": "2026-12-08T17:23:09.390337+00:00"
   },
-  "lastScan": "2026-12-07T17:47:28.223472+00:00"
+  "lastScan": "2026-12-08T17:23:09.390337+00:00"
 }
