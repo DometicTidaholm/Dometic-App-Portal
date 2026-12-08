@@ -311,3 +311,43 @@ body{background:radial-gradient(ellipse 950px 650px at 87% -15%,#354b57 0%,trans
 .hero-film-length{font-size:11px;color:#4b6a79;padding-left:9px;border-left:1px solid #b4d1d7}
 @media(max-width:750px){.hero-film-button{margin-top:20px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.hero-film-button{transition:none}}
+
+/* KIM password dialog */
+.install-dialog:has(#kimPassword){max-width:420px}
+.install-dialog:has(#kimPassword) form{
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  gap:12px;
+  padding:clamp(18px,5vw,26px);
+}
+.install-dialog:has(#kimPassword) .dialog-heading,
+.install-dialog:has(#kimPassword) form > p,
+#kimPassword{grid-column:1 / -1}
+.install-dialog:has(#kimPassword) .dialog-heading{padding:0;margin-bottom:8px}
+.install-dialog:has(#kimPassword) .dialog-heading h2{margin:0}
+.install-dialog:has(#kimPassword) form > p{margin:0}
+#kimPassword{
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  padding:10px 12px;
+  border:1px solid #82969f;
+  border-radius:9px;
+  background:#172128;
+  color:#f3f8fa;
+  font:inherit;
+  font-size:16px;
+}
+#kimPassword:focus-visible{outline:2px solid #b7e9f2;outline-offset:2px}
+#kimError{color:#ffc7bc}
+#kimError:empty{display:none}
+.install-dialog:has(#kimPassword) .dialog-done{margin:8px 0 0;padding-inline:16px;cursor:pointer}
+.install-dialog:has(#kimPassword) [type="button"]{
+  grid-column:2;
+  grid-row:4;
+  color:#f3f8fa;
+  background:transparent;
+  box-shadow:inset 0 0 0 1px #82969f;
+}
+.install-dialog:has(#kimPassword) [type="submit"]{grid-column:3;grid-row:4}
+.install-dialog:has(#kimPassword) form:has(#kimError:not(:empty)) .dialog-done{grid-row:5}
