@@ -176,8 +176,18 @@
     const arrow=document.createElement("span");arrow.className="card-arrow";
     arrow.textContent="↗";arrow.setAttribute("aria-hidden","true");
     bottom.append(category,arrow);
-    const hit=document.createElement("a");hit.className="card-click-target";
-    hit.href=app.url;hit.target="_blank";hit.rel="noopener noreferrer";
+    const locked = kimApps.has(app.id);
+    const hit = document.createElement(locked ? "button" : "a");
+    hit.className = "card-click-target";
+    if (locked) {
+      hit.type = "button";
+      hit.setAttribute("aria-haspopup", "dialog");
+      hit.addEventListener("click", () => openKimDialog(app, copy.name));
+    } else {
+      hit.href = app.url;
+      hit.target = "_blank";
+      hit.rel = "noopener noreferrer";
+    }
     hit.setAttribute("aria-label",t.open+": "+copy.name);
     article.append(top,heading);
     if(copy.description){
@@ -196,6 +206,57 @@
     article.appendChild(hit);
     return article;
   }
+
+  const kimApps = new Set(["ErgonomicAnalysis", "KIM2", "KIM3"]);
+  const kimLabels = {
+    sv: ["Lösenord", "Öppna app", "Avbryt", "Fel lösenord. Försök igen."],
+    en: ["Password", "Open app", "Cancel", "Incorrect password. Try again."],
+    de: ["Passwort", "App öffnen", "Abbrechen", "Falsches Passwort. Bitte erneut versuchen."]
+  };
+
+  function openKimDialog(app, name) {
+    const [label, open, cancel, error] = kimLabels[language];
+    const dialog = document.createElement("dialog");
+    dialog.className = "install-dialog";
+    dialog.setAttribute("aria-labelledby", "kimTitle");
+    dialog.innerHTML = `
+      <form>
+        <div class="dialog-heading"><div><h2 id="kimTitle"></h2></div></div>
+        <p><label for="kimPassword"></label></p>
+        <input id="kimPassword" type="password" autocapitalize="off" spellcheck="false"
+          autocomplete="off" aria-describedby="kimError" required autofocus>
+        <p id="kimError" role="status"></p>
+        <button class="dialog-done" type="submit"></button>
+        <button class="dialog-done" type="button"></button>
+      </form>`;
+    dialog.querySelector("h2").textContent = name;
+    dialog.querySelector("label").textContent = label;
+    dialog.querySelector('[type="submit"]').textContent = open;
+    const cancelButton = dialog.querySelector('[type="button"]');
+    cancelButton.textContent = cancel;
+    cancelButton.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => dialog.remove(), {once: true});
+
+    const input = dialog.querySelector("input");
+    dialog.querySelector("form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const password = input.value;
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(password));
+      if (!dialog.open || input.value !== password) return;
+      const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+      if (hex === "691400235224c762d5190b18a3eedd1ae69f6b45ab020fbdbe6380177d10633b") {
+        dialog.close();
+        location.assign(app.url);
+        return;
+      }
+      dialog.querySelector("#kimError").textContent = error;
+      input.select();
+    });
+
+    document.body.appendChild(dialog);
+    dialog.showModal();
+  }
+
   function addAppSection(key,categoryApps){
     const section=document.createElement("section");section.className="app-section";
     const heading=document.createElement("h3");heading.className="app-section-title";
