@@ -181,6 +181,7 @@
     hit.className = "card-click-target";
     if (locked) {
       hit.type = "button";
+      hit.style.cssText = "background:transparent;border:0;cursor:pointer";
       hit.setAttribute("aria-haspopup", "dialog");
       hit.addEventListener("click", () => openKimDialog(app, copy.name));
     } else {
