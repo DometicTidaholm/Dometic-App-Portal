@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-08",
-  "added": 1,
+  "revision": "2026-12-09",
+  "added": 3,
   "stories": [
     {
       "category": "industry",
@@ -536,6 +536,54 @@
         }
       ],
       "family": "Climate & ventilation"
+    },
+    {
+      "id": "story-82c98ed43f6ea475a037",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-09",
+      "title": "Unter den Sternen schlafen im Wohnwagen TraileeH",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/wohnwagen/neuheiten/ausziehbett-und-aussenkueche-der-wohnwagen-traileeh/"
+        }
+      ],
+      "language": "de"
+    },
+    {
+      "id": "story-bd603d535d37b6682122",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-09",
+      "title": "Rote Zahlen bei der Erwin-Hymer-Gruppe: Verluste und ein Lichtblick",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/neuheiten/rote-geschaeftszahlen-bei-der-erwin-hymer-gruppe-verluste-und-ein-lichtblick/"
+        }
+      ],
+      "language": "de"
+    },
+    {
+      "id": "story-d1c4cae6a7c861f0ba92",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-08",
+      "title": "\"Traumschublade\" macht den Dacia Jogger zum Camper: Campingmodul für Familienautos",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/neuheiten/die-traumschublade-macht-den-dacia-jogger-zum-camper-campingmodul-fuer-familienautos/"
+        }
+      ],
+      "language": "de"
     },
     {
       "id": "story-10489645f73d959698e6",
@@ -1431,8 +1479,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-08T17:23:09.390337+00:00",
-    "Europe": "2026-12-08T17:23:09.390337+00:00"
+    "China": "2026-12-09T19:35:53.222373+00:00",
+    "Europe": "2026-12-09T19:35:53.222373+00:00"
   },
-  "lastScan": "2026-12-08T17:23:09.390337+00:00"
+  "lastScan": "2026-12-09T19:35:53.222373+00:00"
 }
