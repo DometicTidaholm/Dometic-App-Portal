@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-09",
-  "added": 3,
+  "revision": "2026-12-10",
+  "added": 5,
   "stories": [
     {
       "category": "industry",
@@ -536,6 +536,85 @@
         }
       ],
       "family": "Climate & ventilation"
+    },
+    {
+      "id": "story-2a0a9ff9cb8ff89554f9",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "China",
+      "date": "2026-12-10",
+      "title": "340L大水箱＋20.4度电，免营地也能长线住！鲁道尔阿尔卑斯商旅款C型房车",
+      "summary": "",
+      "links": [
+        {
+          "name": "21RV",
+          "url": "https://www.21rv.com/c/dcd4bu5dib6c73boei0g"
+        }
+      ],
+      "language": "zh-CN"
+    },
+    {
+      "id": "story-dfd623e9ff1887f982f0",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Europe",
+      "date": "2026-12-10",
+      "title": "Best campervans and motorhomes in UK market named in 2027 Out & About Live Awards",
+      "summary": "",
+      "links": [
+        {
+          "name": "Aboutcamp BtoB",
+          "url": "https://www.aboutcampbtob.eu/best-campervans-and-motorhomes-in-uk-market-named-in-2027-out-about-live-awards/"
+        }
+      ]
+    },
+    {
+      "id": "story-97c2af0301be09b484d8",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-10",
+      "title": "Wohnmobil schräg geparkt: Warum Sie Probleme bekommen",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/weitere-ratgeber/wohnmobil-schraeg-geparkt-warum-sie-probleme-bekommen/"
+        }
+      ],
+      "language": "de"
+    },
+    {
+      "id": "story-6c82a75cf83bdc4441e9",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-10",
+      "title": "Schlafen unter Sternen: Winnebago baut US-Camper mit Smart-Glasdach",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/wohnwagen/neuheiten/winnebago-rhapsody-soll-fifth-wheeler-aufliegecaravans-zurueckbringen/"
+        }
+      ],
+      "language": "de"
+    },
+    {
+      "id": "story-04ed387737c6d2a7f160",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-10",
+      "title": "Für Campingfans: pro+ statt noch mehr Zubehör",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/weitere-ratgeber/fuer-campingfans-pro-statt-noch-mehr-zubehoer/"
+        }
+      ],
+      "language": "de"
     },
     {
       "id": "story-82c98ed43f6ea475a037",
@@ -1479,8 +1558,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-09T19:35:53.222373+00:00",
-    "Europe": "2026-12-09T19:35:53.222373+00:00"
+    "China": "2026-12-10T21:34:37.877171+00:00",
+    "Europe": "2026-12-10T21:34:37.877171+00:00"
   },
-  "lastScan": "2026-12-09T19:35:53.222373+00:00"
+  "lastScan": "2026-12-10T21:34:37.877171+00:00"
 }
