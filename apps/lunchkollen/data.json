@@ -313,6 +313,25 @@
       "upcomingImageData": []
     },
     {
+      "id": "sushinara",
+      "name": "Sushi Nära Tidaholm",
+      "initial": "SN",
+      "type": "Sushi · Poké bowls · Japanskt",
+      "source": "https://qopla.com/restaurant/sushi-nara-tidaholm/qEQKNPRJQ2/order",
+      "address": "Torggatan 2",
+      "phone": "0704377688",
+      "description": "Sushi, poké bowls och japanska rätter. Se restaurangens beställningsmeny för aktuellt utbud och priser.",
+      "coupon": false,
+      "couponNote": "Dometics lunchkuponger gäller inte här.",
+      "daily": false,
+      "state": "general",
+      "menu": null,
+      "checkedAt": "2026-12-09T18:59:58.345Z",
+      "imageData": [],
+      "upcomingImageData": [],
+      "rank": 9
+    },
+    {
       "id": "happytime",
       "name": "Pizzeria Happy Time",
       "initial": "HT",
@@ -326,7 +345,7 @@
       "state": "general",
       "menu": null,
       "checkedAt": "2026-12-09T18:59:58.345Z",
-      "rank": 9,
+      "rank": 10,
       "imageData": [],
       "upcomingImageData": []
     },
@@ -344,7 +363,7 @@
       "state": "general",
       "menu": null,
       "checkedAt": "2026-12-09T18:59:58.345Z",
-      "rank": 10,
+      "rank": 11,
       "imageData": [],
       "upcomingImageData": []
     },
@@ -362,7 +381,7 @@
       "state": "general",
       "menu": null,
       "checkedAt": "2026-12-09T18:59:58.345Z",
-      "rank": 11,
+      "rank": 12,
       "imageData": [],
       "upcomingImageData": []
     },
@@ -380,7 +399,7 @@
       "state": "general",
       "menu": null,
       "checkedAt": "2026-12-09T18:59:58.345Z",
-      "rank": 12,
+      "rank": 13,
       "imageData": [],
       "upcomingImageData": []
     },
@@ -398,7 +417,7 @@
       "state": "general",
       "menu": null,
       "checkedAt": "2026-12-09T18:59:58.345Z",
-      "rank": 13,
+      "rank": 14,
       "imageData": [],
       "upcomingImageData": []
     },
@@ -417,7 +436,7 @@
       "state": "general",
       "menu": null,
       "checkedAt": "2026-12-09T18:59:58.345Z",
-      "rank": 14,
+      "rank": 15,
       "imageData": [],
       "upcomingImageData": []
     }

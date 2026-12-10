@@ -100,6 +100,19 @@ export const restaurants = [
     "daily": false
   },
   {
+    "id": "sushinara",
+    "name": "Sushi Nära Tidaholm",
+    "initial": "SN",
+    "type": "Sushi · Poké bowls · Japanskt",
+    "source": "https://qopla.com/restaurant/sushi-nara-tidaholm/qEQKNPRJQ2/order",
+    "address": "Torggatan 2",
+    "phone": "0704377688",
+    "description": "Sushi, poké bowls och japanska rätter. Se restaurangens beställningsmeny för aktuellt utbud och priser.",
+    "coupon": false,
+    "couponNote": "Dometics lunchkuponger gäller inte här.",
+    "daily": false
+  },
+  {
     "id": "happytime",
     "name": "Pizzeria Happy Time",
     "initial": "HT",
