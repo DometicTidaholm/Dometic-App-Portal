@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-09T18:59:58.345Z",
+  "checkedAt": "2026-12-10T10:53:18.590Z",
   "restaurants": [
     {
       "id": "jives",
@@ -61,8 +61,8 @@
       },
       "state": "parsed",
       "snapshot": false,
-      "checkedAt": "2026-12-09T18:59:58.345Z",
-      "menuFetchedAt": "2026-12-09T18:59:58.345Z",
+      "checkedAt": "2026-12-10T10:53:18.590Z",
+      "menuFetchedAt": "2026-12-10T10:53:18.590Z",
       "lastFetchError": null,
       "fetchSource": "Webbsida",
       "rank": 1,
@@ -127,15 +127,15 @@
       "publishedAt": "2026-12-06T19:43:02.000Z",
       "includes": "Salladsbuffé, hembakat bröd, kaffe och kaka",
       "hours": "",
-      "postUrl": "https://www.facebook.com/ehnskok/posts/pfbid023JMZYSDp3b3gXkCRgskq2vyqHsuBLz2QEJvMypwwtE68H9T5FqHFPn8Mg2ESqsGEl/",
+      "postUrl": "https://www.facebook.com/ehnskok/posts/pfbid023cA5owXH3uLgGaY3Dwk1iVS8pmBHmkFfSaPFRGKQqEhao9SSRFGS22NShfQtu5dpl/",
       "imageData": [],
       "imageWeek": 50,
       "imageYear": 2026,
-      "state": "snapshot",
-      "snapshot": true,
-      "checkedAt": "2026-12-09T18:59:58.345Z",
-      "menuFetchedAt": "2026-12-08T16:46:51.873Z",
-      "lastFetchError": "Ingen ny verifierad Facebook-meny hittades",
+      "state": "parsed",
+      "snapshot": false,
+      "checkedAt": "2026-12-10T10:53:18.590Z",
+      "menuFetchedAt": "2026-12-10T10:53:18.590Z",
+      "lastFetchError": null,
       "rank": 2,
       "upcomingImageData": []
     },
@@ -164,7 +164,7 @@
       "imageYear": 2026,
       "state": "image",
       "snapshot": true,
-      "checkedAt": "2026-12-09T18:59:58.345Z",
+      "checkedAt": "2026-12-10T10:53:18.590Z",
       "menuFetchedAt": "2026-12-08T16:46:51.873Z",
       "lastFetchError": "Ingen ny verifierad Facebook-meny hittades",
       "rank": 3,
@@ -183,7 +183,7 @@
       "daily": false,
       "menu": null,
       "state": "general",
-      "checkedAt": "2026-12-09T18:59:58.345Z",
+      "checkedAt": "2026-12-10T10:53:18.590Z",
       "dessert": "Dessert ingår enligt turistinformationen. Sort anges inte.",
       "includes": "Allmän information – dagens exakta bufférätter och pris är inte bekräftade.",
       "rank": 4,
@@ -203,7 +203,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-09T18:59:58.345Z",
+      "checkedAt": "2026-12-10T10:53:18.590Z",
       "rank": 5,
       "imageData": [],
       "upcomingImageData": []
@@ -222,7 +222,7 @@
       "facebook": "https://www.facebook.com/fyranhuset/",
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-09T18:59:58.345Z",
+      "checkedAt": "2026-12-10T10:53:18.590Z",
       "rank": 6,
       "imageData": [],
       "upcomingImageData": []
@@ -280,16 +280,15 @@
         "includes": "Dagens soppa , tre varmrätter varav en vegetarisk , ett generöst salladsbord , hembakat bröd och kaka eller dessert samt kaffe .",
         "note": ""
       },
-      "state": "snapshot",
-      "snapshot": true,
-      "checkedAt": "2026-12-09T18:59:58.345Z",
-      "menuFetchedAt": "2026-12-08T16:46:51.873Z",
-      "lastFetchError": "Webbsida: HTTP 403 | WordPress-API: HTTP 403 | Utan cache: HTTP 403",
+      "state": "parsed",
+      "snapshot": false,
+      "checkedAt": "2026-12-10T10:53:18.590Z",
+      "menuFetchedAt": "2026-12-10T10:53:18.590Z",
+      "lastFetchError": null,
       "fetchSource": "WordPress-API",
       "rank": 7,
       "imageData": [],
-      "upcomingImageData": [],
-      "upcomingMenu": null
+      "upcomingImageData": []
     },
     {
       "id": "turbinen",
@@ -304,8 +303,11 @@
       "daily": false,
       "menu": null,
       "state": "general",
-      "checkedAt": "2026-12-09T18:59:58.345Z",
-      "images": [],
+      "checkedAt": "2026-12-10T10:53:18.590Z",
+      "images": [
+        "https://www.turbinentidaholm.se/images/2026/05/06/meny-2026-pizza-m.m-sommar-rtt.jpg",
+        "https://www.turbinentidaholm.se/images/2026/05/06/meny-2026-sommar-mackor-m.m.-rtt.jpg"
+      ],
       "dessert": "Bakverk och fika finns. Dagens sort och vad som ingår i lunchen är inte bekräftat.",
       "includes": "Menyn kan publiceras som bild. Öppna originalmenyn för priser och aktuellt utbud.",
       "rank": 8,
@@ -326,10 +328,10 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-09T18:59:58.345Z",
+      "checkedAt": "2026-12-10T10:53:18.590Z",
+      "rank": 9,
       "imageData": [],
-      "upcomingImageData": [],
-      "rank": 9
+      "upcomingImageData": []
     },
     {
       "id": "happytime",
@@ -344,7 +346,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-09T18:59:58.345Z",
+      "checkedAt": "2026-12-10T10:53:18.590Z",
       "rank": 10,
       "imageData": [],
       "upcomingImageData": []
@@ -362,7 +364,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-09T18:59:58.345Z",
+      "checkedAt": "2026-12-10T10:53:18.590Z",
       "rank": 11,
       "imageData": [],
       "upcomingImageData": []
@@ -380,7 +382,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-09T18:59:58.345Z",
+      "checkedAt": "2026-12-10T10:53:18.590Z",
       "rank": 12,
       "imageData": [],
       "upcomingImageData": []
@@ -398,7 +400,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-09T18:59:58.345Z",
+      "checkedAt": "2026-12-10T10:53:18.590Z",
       "rank": 13,
       "imageData": [],
       "upcomingImageData": []
@@ -416,7 +418,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-09T18:59:58.345Z",
+      "checkedAt": "2026-12-10T10:53:18.590Z",
       "rank": 14,
       "imageData": [],
       "upcomingImageData": []
@@ -435,7 +437,7 @@
       "facebook": "https://www.facebook.com/atitathaifood/",
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-09T18:59:58.345Z",
+      "checkedAt": "2026-12-10T10:53:18.590Z",
       "rank": 15,
       "imageData": [],
       "upcomingImageData": []
