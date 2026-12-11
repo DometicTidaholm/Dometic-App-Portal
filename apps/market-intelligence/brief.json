@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-10",
-  "added": 5,
+  "revision": "2026-12-11",
+  "added": 3,
   "stories": [
     {
       "category": "industry",
@@ -536,6 +536,53 @@
         }
       ],
       "family": "Climate & ventilation"
+    },
+    {
+      "id": "story-c81d81d943e19a93433a",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Europe",
+      "date": "2026-12-11",
+      "title": "Italian association calls for a motorhome rest area in every municipality",
+      "summary": "",
+      "links": [
+        {
+          "name": "Aboutcamp BtoB",
+          "url": "https://www.aboutcampbtob.eu/italian-association-calls-for-a-motorhome-rest-area-in-every-municipality/"
+        }
+      ]
+    },
+    {
+      "id": "story-e0b5e7dc1052b877b4e1",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-11",
+      "title": "Adrias Markenzeichen hat einen Knacks: Campingbus-Rückruf wegen Panoramafenstern",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/neuheiten/adrias-markenzeichen-hat-einen-knacks-campingbus-rueckruf-wegen-panoramafenstern/"
+        }
+      ],
+      "language": "de"
+    },
+    {
+      "id": "story-152af71909a65ecb0b34",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-11",
+      "title": "Solar, Aufstelldach, Offroad: Bruder RV zeigt Wohnwagen für Rallye Dakar",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/wohnwagen/neuheiten/solar-und-aufstelldach-bruder-rv-zeigt-dakar-campinganhaenger/"
+        }
+      ],
+      "language": "de"
     },
     {
       "id": "story-2a0a9ff9cb8ff89554f9",
@@ -1558,8 +1605,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-10T21:34:37.877171+00:00",
-    "Europe": "2026-12-10T21:34:37.877171+00:00"
+    "China": "2026-12-11T22:36:46.179077+00:00",
+    "Europe": "2026-12-11T22:36:46.179077+00:00"
   },
-  "lastScan": "2026-12-10T21:34:37.877171+00:00"
+  "lastScan": "2026-12-11T22:36:46.179077+00:00"
 }
