@@ -1,14 +1,24 @@
 import { restaurants as RESTAURANTS } from './restaurants.mjs';
 const DAYS=['Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag','Söndag'];
 export function decode(s){return s.replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n)).replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&apos;|&#039;/gi,"'").replace(/&lt;/gi,'<').replace(/&gt;/gi,'>');}
-export function textFromHtml(html){return decode(html.replace(/<(script|style|noscript|svg)\b[^>]*>[\s\S]*?<\/\1>/gi,'').replace(/<\/(?:p|div|h[1-6]|li|tr|section|article)>|<br\s*\/?\s*>/gi,'\n').replace(/<[^>]*>/g,' ')).split('\n').map(s=>s.replace(/\s+/g,' ').trim()).filter(Boolean).join('\n');}
+// Strip invisible break hints before matching weeks and days. Keep line boundaries.
+function normalizeMenuText(text){
+ return text.replace(/[\u00AD\u200B\u2060\uFEFF]/g,'')
+  .replace(/\r\n?|[\u2028\u2029]/g,'\n')
+  .replace(/[^\S\n]+/g,' ');
+}
+export function textFromHtml(html){
+ const plain=decode(html.replace(/<(script|style|noscript|svg)\b[^>]*>[\s\S]*?<\/\1>/gi,'').replace(/<\/(?:p|div|h[1-6]|li|tr|section|article)>|<br\s*\/?\s*>/gi,'\n').replace(/<[^>]*>/g,' '));
+ return normalizeMenuText(plain.replace(/&ZeroWidthSpace;/gi,'')).split('\n').map(s=>s.trim()).filter(Boolean).join('\n');
+}
 export function isoWeek(date){const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));const year=d.getUTCFullYear();return {year,week:Math.ceil((((d-new Date(Date.UTC(year,0,1)))/86400000)+1)/7)};}
 export function parseMenu(text){
+ text=normalizeMenuText(text);
  const heading=/(?:lunchmeny|meny|lunch(?:\s+på[^\n]{0,35})?)\s*(?:för\s*)?(?:vecka|v\s*\.?)[\s:]*(\d{1,2})(?:\s*[,/–-]?\s*(20\d{2}))?/i.exec(text);
  if(!heading)return null;
  const week=+heading[1];if(week<1||week>53)return null;
  let body=text.slice(heading.index+heading[0].length).split(/Copyright|Kontakta oss|Vi serverar endast|Med reservation|Logga in/i)[0];
- const matches=[...body.matchAll(/(?:^|\n)(Måndag|Tisdag|Onsdag|Torsdag|Fredag|Lördag|Söndag)\s*(?:\d{1,2}[/.-]\d{1,2})?\s*:?\s*(?=\n|$)/gi)];
+ const matches=[...body.matchAll(/^ *(Måndag|Tisdag|Onsdag|Torsdag|Fredag|Lördag|Söndag)(?: *\d{1,2}[/.-]\d{1,2})? *:? *$/gim)];
  if(matches.length<2)return null;
  const days={};let shared='';
  for(let i=0;i<matches.length;i++){

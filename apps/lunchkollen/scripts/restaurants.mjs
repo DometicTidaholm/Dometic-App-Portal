@@ -109,7 +109,6 @@ export const restaurants = [
     "phone": "0704377688",
     "description": "Sushi, poké bowls och japanska rätter. Se restaurangens beställningsmeny för aktuellt utbud och priser.",
     "coupon": false,
-    "couponNote": "Dometics lunchkuponger gäller inte här.",
     "daily": false
   },
   {

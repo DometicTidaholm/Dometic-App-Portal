@@ -4,7 +4,7 @@ App: https://dometictidaholm.github.io/Dometic-App-Portal/apps/lunchkollen/
 
 All frontend files, source adapters, saved menus and scheduled updates are in this GitHub repository. There are no OpenAI runtime dependencies and no API keys.
 
-The first six restaurants accept Dometic lunch coupons according to Martin's supplied local list. Their order is fixed, including when favorites are saved. Sushi Nära explicitly does not accept Dometic lunch coupons, according to Martin. Remaining restaurants have no coupon assertion.
+The first six restaurants carry the Dometic lunch coupon badge and appear in the coupon filter. The other restaurants have no coupon label. The order stays fixed when favorites are saved.
 
 ## Updates
 

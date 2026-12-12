@@ -88,8 +88,12 @@
           "Måndag": {
             "dishes": [
               "Pannbiff med skysås, knaprigt sidfläsk, purjolök och potatismos",
-              "Alaskafilé med örtsås serveras med kokt potatis",
-              "Tisdag:​",
+              "Alaskafilé med örtsås serveras med kokt potatis"
+            ],
+            "dessert": ""
+          },
+          "Tisdag": {
+            "dishes": [
               "Stekt fläsk med raggmunk alt. löksås",
               "Sej med spenatsås serveras med kokt potatis",
               "Pasta med ost och skinksås"
@@ -370,7 +374,6 @@
       "phone": "0704377688",
       "description": "Sushi, poké bowls och japanska rätter. Se restaurangens beställningsmeny för aktuellt utbud och priser.",
       "coupon": false,
-      "couponNote": "Dometics lunchkuponger gäller inte här.",
       "daily": false,
       "state": "general",
       "menu": null,
