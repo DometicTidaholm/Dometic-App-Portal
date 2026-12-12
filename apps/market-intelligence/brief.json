@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-11",
-  "added": 0,
+  "revision": "2026-12-12",
+  "added": 4,
   "stories": [
     {
       "category": "industry",
@@ -536,6 +536,70 @@
         }
       ],
       "family": "Climate & ventilation"
+    },
+    {
+      "id": "story-1a880e92b79ccde2ba50",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-12",
+      "title": "Sechs Monate Vorlauf: Wohnmobil frühzeitig mieten für 2027",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/weitere-ratgeber/sechs-monate-vorlauf-wohnmobil-mieten-2027/"
+        }
+      ],
+      "language": "de"
+    },
+    {
+      "id": "story-22379fd288ec9bcefb40",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-12",
+      "title": "Yucon V-City 6.0 GD und 7.0 GD: Endlich Einzelbetten im Sprinter-Campingbus",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/neuheiten/yucon-v-city-6-0-gd-und-7-0-gd-neue-grundrisse-mit-einzelbetten/"
+        }
+      ],
+      "language": "de"
+    },
+    {
+      "id": "story-9292e8797e95f0665528",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-12",
+      "title": "Aussichtsgondel als Wohnwagen? Das kann der Mini-Caravan Carpento 380",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/wohnwagen/neuheiten/aussichtsgondel-als-wohnwagen-das-kann-der-mini-caravan-carpento-380/"
+        }
+      ],
+      "language": "de"
+    },
+    {
+      "id": "story-51f4a496896005fa2357",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "China",
+      "date": "2026-12-11",
+      "title": "从“卖车”到“共生”新吉奥 RV 推出股权合伙人招募计划，探索房车渠道合作新模式",
+      "summary": "",
+      "links": [
+        {
+          "name": "21RV",
+          "url": "https://www.21rv.com/c/dcdkrutdib6c73boeis0"
+        }
+      ],
+      "language": "zh-CN"
     },
     {
       "id": "story-c81d81d943e19a93433a",
@@ -1605,8 +1669,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-11T23:30:14.201286+00:00",
-    "Europe": "2026-12-11T23:30:14.201286+00:00"
+    "China": "2026-12-12T21:12:41.749190+00:00",
+    "Europe": "2026-12-12T21:12:41.749190+00:00"
   },
-  "lastScan": "2026-12-11T23:30:14.201286+00:00"
+  "lastScan": "2026-12-12T21:12:41.749190+00:00"
 }
