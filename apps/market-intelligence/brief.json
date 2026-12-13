@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-12",
-  "added": 4,
+  "revision": "2026-12-13",
+  "added": 3,
   "stories": [
     {
       "category": "industry",
@@ -536,6 +536,54 @@
         }
       ],
       "family": "Climate & ventilation"
+    },
+    {
+      "id": "story-afd238e93a856ba3c0f9",
+      "category": "launch",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-13",
+      "title": "Die luxuriöseste CMT-2027-Neuheit könnte aus China kommen: Lidu Cube 800",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/wohnwagen/neuheiten/die-luxurioeseste-cmt-2027-neuheit-koennte-aus-china-kommen-lidu-cube-800/"
+        }
+      ],
+      "language": "de"
+    },
+    {
+      "id": "story-a32f4e0d39a60bca7f97",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-13",
+      "title": "Galaxy- und Pacific-Wohnmobile mit krass viel Ausstattung: Pilote Edition Evidence (2027)",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/neuheiten/neue-wohnmobile-mit-umfangreicher-serienausstattung-die-pilote-edition-evidence/"
+        }
+      ],
+      "language": "de"
+    },
+    {
+      "id": "story-7d360911f3feb76b9578",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-13",
+      "title": "Toy Factory Gioia: Japan-Camper mit extra langem Bett",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/neuheiten/toy-factory-gioia-japan-camper-mit-extra-langem-bett/"
+        }
+      ],
+      "language": "de"
     },
     {
       "id": "story-1a880e92b79ccde2ba50",
@@ -1669,8 +1717,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-12T21:12:41.749190+00:00",
-    "Europe": "2026-12-12T21:12:41.749190+00:00"
+    "China": "2026-12-13T20:33:30.290975+00:00",
+    "Europe": "2026-12-13T20:33:30.290975+00:00"
   },
-  "lastScan": "2026-12-12T21:12:41.749190+00:00"
+  "lastScan": "2026-12-13T20:33:30.290975+00:00"
 }
