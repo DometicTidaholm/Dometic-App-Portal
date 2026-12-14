@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-13",
-  "added": 3,
+  "revision": "2026-12-15",
+  "added": 4,
   "stories": [
     {
       "category": "industry",
@@ -536,6 +536,69 @@
         }
       ],
       "family": "Climate & ventilation"
+    },
+    {
+      "id": "story-33b46232595c9d8336e3",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Europe",
+      "date": "2026-12-14",
+      "title": "JB Group announces acquisition of Vantec RV Care",
+      "summary": "",
+      "links": [
+        {
+          "name": "Aboutcamp BtoB",
+          "url": "https://www.aboutcampbtob.eu/jb-group-announces-acquisition-of-vantec-rv-care/"
+        }
+      ]
+    },
+    {
+      "id": "story-9bbd7b971a479df4cbb1",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-14",
+      "title": "Ehekrise im Urlaub abwenden: Wohnmobil-Fahrtraining für Paare",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/weitere-ratgeber/mitfahren-oder-selbst-ueben-wohnmobil-fahrtraining-fuer-paare/"
+        }
+      ],
+      "language": "de"
+    },
+    {
+      "id": "story-e911943684dca4534b60",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-14",
+      "title": "Sauber Campen im Rossmönster Loft: Rain Room direkt am Wohnmobil-Einstieg",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/neuheiten/sauber-campen-im-roessmonster-loft-mudroom-dusche-direkt-am-einstieg/"
+        }
+      ],
+      "language": "de"
+    },
+    {
+      "id": "story-f00a97bb3bb3524dc037",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-14",
+      "title": "Wohnmobil-Fahrsicherheitstraining: Mehr Fahrsicherheit auf der Straße und im Gelände",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/weitere-ratgeber/wohnmobil-fahrtraining-mehr-fahrsicherheit-auf-der-strasse-und-im-gelaende/"
+        }
+      ],
+      "language": "de"
     },
     {
       "id": "story-afd238e93a856ba3c0f9",
@@ -1717,8 +1780,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-13T20:33:30.290975+00:00",
-    "Europe": "2026-12-13T20:33:30.290975+00:00"
+    "China": "2026-12-14T23:47:32.844094+00:00",
+    "Europe": "2026-12-14T23:47:32.844094+00:00"
   },
-  "lastScan": "2026-12-13T20:33:30.290975+00:00"
+  "lastScan": "2026-12-14T23:47:32.844094+00:00"
 }
