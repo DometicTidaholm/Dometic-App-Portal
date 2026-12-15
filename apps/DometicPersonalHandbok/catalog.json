@@ -4664,21 +4664,21 @@
     },
     {
       "id": "pers028-blankett",
-      "title": "PERS Blankett 028 - Recruitment Onboarding process 261123.pdf",
+      "title": "PERS Blankett 028 - Recruitment Onboarding process 261215.pdf",
       "kind": "form",
       "category": "Blanketter",
       "format": "PDF",
       "path": "blanketter/PERS Blankett 028 - Recruitment Onboarding process 261123.pdf",
-      "updated": "2026-11-30",
-      "size": 1186461,
+      "updated": "2026-12-15",
+      "size": 124265,
       "blocks": [],
-      "text": "PERS Blankett 028 - Recruitment Onboarding process 261123.pdf Ifyllbar blankett",
+      "text": "PERS Blankett 028 - Recruitment Onboarding process 261215.pdf Ifyllbar blankett",
       "warning": null,
       "fillable": true,
       "pages": 3,
-      "fieldCount": 296,
-      "sha256": "b03e3a0e33804cc2669f8cb1f3e1c91f52adbfcd54c3df59de1ef264b2e7af2f",
-      "originalName": "PERS Blankett 028 - Recruitment Onboarding process 261123.pdf"
+      "fieldCount": 225,
+      "sha256": "abb9cbdd2d1eeebe27990adc32b0ca3804c131f98283abd6f3e645ffb9ec4add",
+      "originalName": "PERS Blankett 028 - Recruitment Onboarding process 261215.pdf"
     },
     {
       "id": "pers029-blankett",
