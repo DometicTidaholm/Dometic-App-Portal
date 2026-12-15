@@ -12,6 +12,23 @@ export function textFromHtml(html){
  return normalizeMenuText(plain.replace(/&ZeroWidthSpace;/gi,'')).split('\n').map(s=>s.trim()).filter(Boolean).join('\n');
 }
 export function isoWeek(date){const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));const year=d.getUTCFullYear();return {year,week:Math.ceil((((d-new Date(Date.UTC(year,0,1)))/86400000)+1)/7)};}
+function parseDay(lines){
+ const dishes=[],desserts=[];
+ let closingTime;
+ for(let i=0;i<lines.length;i++){
+  const line=lines[i];
+  const closing=/^(?:obs[!:. ]+)?(?:i ?dag )?(?:vi )?stänger (?:vi )?(?:i ?dag )?(?:kl(?:ockan)?\.? *)?([01]?\d|2[0-3])[:.]([0-5]\d)\b/i.exec(line);
+  if(closing){
+   closingTime=closing[1].padStart(2,'0')+':'+closing[2];
+   // Only skip a reason immediately following the announcement.
+   if(/^(?:på grund av\b|p\.?g\.?a\.?(?: |$))/i.test(lines[i+1]))i++;
+  }else if(/^(?:Dessert|Efterrätt|Fredagsdessert)\s*:/i.test(line))desserts.push(line);
+  else dishes.push(line);
+ }
+ const day={dishes:dishes.slice(0,7),dessert:desserts.join('\n')};
+ if(closingTime)day.closingTime=closingTime;
+ return day;
+}
 export function parseMenu(text){
  text=normalizeMenuText(text);
  const heading=/(?:lunchmeny|meny|lunch(?:\s+på[^\n]{0,35})?)\s*(?:för\s*)?(?:vecka|v\s*\.?)[\s:]*(\d{1,2})(?:\s*[,/–-]?\s*(20\d{2}))?/i.exec(text);
@@ -26,8 +43,7 @@ export function parseMenu(text){
   const cut=section.search(/(?:^|\n)(?:Veckans\s+(?:vegetariska?|sallad)|Fredagsfika)\s*:/i);
   if(cut>=0){shared+='\n'+section.slice(cut);section=section.slice(0,cut);}
   const lines=section.split('\n').map(s=>s.trim()).filter(s=>s.length>2&&s.length<450);
-  const dessert=lines.filter(s=>/^(?:Dessert|Efterrätt|Fredagsdessert)\s*:/i.test(s));
-  days[day]={dishes:lines.filter(s=>!dessert.includes(s)).slice(0,7),dessert:dessert.join('\n')};
+  days[day]=parseDay(lines);
  }
  const veg=shared.match(/Veckans\s+vegetariska?\s*:\s*([^\n]+)/i)?.[1]||'';
  const friday=shared.match(/Fredagsfika\s*:\s*([^\n]+)/i)?.[1]||'';

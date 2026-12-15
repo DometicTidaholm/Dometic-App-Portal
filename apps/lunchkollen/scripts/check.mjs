@@ -21,6 +21,22 @@ for(const space of ['&#8203;','&#x200B;','&ZeroWidthSpace;']){
  assert.deepEqual(post.menu?.days,expectedDays);
 }
 
+// Ehn's week 51 post put the reason for an early closing on a separate line.
+const lunch=['Stekt fläsk med morotspannkaka alt. löksås','Krämig Laxpasta med spenat och dill'];
+const earlyClose=parseFacebookPost([
+ 'Lunchmeny vecka 51','Tisdag:&#8203;','Idag stänger vi 12:45',
+ 'på grund av att Svenska tändsticks har abonnerat för Julbuffé',...lunch,
+ 'Onsdag:',...wednesday
+].join('<br>'));
+assert.deepEqual(earlyClose.menu.days.Tisdag,{dishes:lunch,dessert:'',closingTime:'12:45'});
+assert.deepEqual(earlyClose.menu.days.Onsdag,expectedDays.Onsdag);
+const alternate=parseMenu([
+ 'Meny v.51','Måndag','Vi stänger kl. 13.00 p.g.a. bokning','Julbuffé','Dessert: Kaka',
+ 'Tisdag','Stänger kl 12:45'
+].join('\n'));
+assert.deepEqual(alternate.days.Måndag,{dishes:['Julbuffé'],dessert:'Dessert: Kaka',closingTime:'13:00'});
+assert.deepEqual(alternate.days.Tisdag,{dishes:[],dessert:'',closingTime:'12:45'});
+
 // Preserve dates, line breaks, shared dishes and dessert in short weeks.
 const dated=parseMenu([
  'Lunchmeny v.51 2026',

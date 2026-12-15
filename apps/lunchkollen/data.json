@@ -93,12 +93,11 @@
           },
           "Tisdag": {
             "dishes": [
-              "Idag stänger vi 12:45",
-              "på grund av att Svenska tändsticks har abonnerat för Julbuffé",
               "Stekt fläsk med morotspannkaka alt. löksås",
               "Krämig Laxpasta med spenat och dill"
             ],
-            "dessert": ""
+            "dessert": "",
+            "closingTime": "12:45"
           },
           "Onsdag": {
             "dishes": [
