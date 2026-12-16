@@ -1,6 +1,6 @@
 {
   "revision": "2026-12-16",
-  "added": 3,
+  "added": 5,
   "stories": [
     {
       "category": "industry",
@@ -536,6 +536,84 @@
         }
       ],
       "family": "Climate & ventilation"
+    },
+    {
+      "id": "story-74ed7683dcca2c01c901",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "China",
+      "date": "2026-12-16",
+      "title": "长途旅居神器！大水电多床位，诺沃伦自由极客混动双拓轻卡房车",
+      "summary": "",
+      "links": [
+        {
+          "name": "21RV",
+          "url": "https://www.21rv.com/c/dcge21lrcios73f340hg"
+        }
+      ],
+      "language": "zh-CN"
+    },
+    {
+      "id": "story-b7ee248a2a1699bac5d0",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "China",
+      "date": "2026-12-16",
+      "title": "插电混动自驱拖挂！Aboard T4 ，把野奢露营的门槛往下拉",
+      "summary": "",
+      "links": [
+        {
+          "name": "21RV",
+          "url": "https://www.21rv.com/c/dcgf3nlrcios73f3410g"
+        }
+      ],
+      "language": "zh-CN"
+    },
+    {
+      "id": "story-7e73680150523d6ee2ce",
+      "category": "launch",
+      "family": "Vehicle market",
+      "market": "Europe",
+      "date": "2026-12-16",
+      "title": "FORVIA HELLA introduces compact LED lighting platform for motorhomes and special vehicles",
+      "summary": "",
+      "links": [
+        {
+          "name": "Aboutcamp BtoB",
+          "url": "https://www.aboutcampbtob.eu/forvia-hella-introduces-compact-led-lighting-platform-for-motorhomes-and-special-vehicles/"
+        }
+      ]
+    },
+    {
+      "id": "story-532779e69fdc93af4ed3",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Europe",
+      "date": "2026-12-16",
+      "title": "Strong caravan industry presence expected at CMT 2027 in January",
+      "summary": "",
+      "links": [
+        {
+          "name": "Aboutcamp BtoB",
+          "url": "https://www.aboutcampbtob.eu/strong-caravan-industry-presence-expected-at-cmt-2027-in-january/"
+        }
+      ]
+    },
+    {
+      "id": "story-d409f119277292bd5281",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-16",
+      "title": "Pössl und Clever Vans 2027: Vier Campingbus-Neuheiten",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/neuheiten/poessl-und-clever-vans-2027-vier-campingbus-neuheiten/"
+        }
+      ],
+      "language": "de"
     },
     {
       "id": "story-3e87c8e69c6922a075cb",
@@ -1828,8 +1906,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-16T01:42:10.481152+00:00",
-    "Europe": "2026-12-16T01:42:10.481152+00:00"
+    "China": "2026-12-16T16:27:16.887255+00:00",
+    "Europe": "2026-12-16T16:27:16.887255+00:00"
   },
-  "lastScan": "2026-12-16T01:42:10.481152+00:00"
+  "lastScan": "2026-12-16T16:27:16.887255+00:00"
 }
