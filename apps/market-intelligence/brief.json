@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-15",
-  "added": 4,
+  "revision": "2026-12-16",
+  "added": 3,
   "stories": [
     {
       "category": "industry",
@@ -536,6 +536,54 @@
         }
       ],
       "family": "Climate & ventilation"
+    },
+    {
+      "id": "story-3e87c8e69c6922a075cb",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "China",
+      "date": "2026-12-15",
+      "title": "V90后双胎B型房车！爱旅途揽途满配大水电太适合长途自驾",
+      "summary": "",
+      "links": [
+        {
+          "name": "21RV",
+          "url": "https://www.21rv.com/c/dcfo1vdrcios73f33u40"
+        }
+      ],
+      "language": "zh-CN"
+    },
+    {
+      "id": "story-bcae25ecad5785f189d8",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "China",
+      "date": "2026-12-14",
+      "title": "仅430公斤极简越野水滴拖挂！Custom Compacts S：轻量出发，奔赴旷野",
+      "summary": "",
+      "links": [
+        {
+          "name": "21RV",
+          "url": "https://www.21rv.com/c/dcfpkitrcios73f33ueg"
+        }
+      ],
+      "language": "zh-CN"
+    },
+    {
+      "id": "story-b672a2265dd438e045e0",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "China",
+      "date": "2026-12-14",
+      "title": "2026中国房车露营年度评选拉开帷幕，聚势新基本盘，见证品牌力量",
+      "summary": "",
+      "links": [
+        {
+          "name": "21RV",
+          "url": "https://www.21rv.com/c/dcbpmh5dib6c73boefi0"
+        }
+      ],
+      "language": "zh-CN"
     },
     {
       "id": "story-33b46232595c9d8336e3",
@@ -1780,8 +1828,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-14T23:47:32.844094+00:00",
-    "Europe": "2026-12-14T23:47:32.844094+00:00"
+    "China": "2026-12-16T01:42:10.481152+00:00",
+    "Europe": "2026-12-16T01:42:10.481152+00:00"
   },
-  "lastScan": "2026-12-14T23:47:32.844094+00:00"
+  "lastScan": "2026-12-16T01:42:10.481152+00:00"
 }
