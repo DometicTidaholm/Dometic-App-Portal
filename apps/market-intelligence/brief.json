@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-16",
-  "added": 5,
+  "revision": "2026-12-17",
+  "added": 2,
   "stories": [
     {
       "category": "industry",
@@ -536,6 +536,37 @@
         }
       ],
       "family": "Climate & ventilation"
+    },
+    {
+      "id": "story-6b14a73bc630f939072c",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Europe",
+      "date": "2026-12-17",
+      "title": "Could Saudi Arabia become an emerging caravan manufacturing market?",
+      "summary": "",
+      "links": [
+        {
+          "name": "Aboutcamp BtoB",
+          "url": "https://www.aboutcampbtob.eu/could-saudi-arabia-become-an-emerging-caravan-manufacturing-market/"
+        }
+      ]
+    },
+    {
+      "id": "story-f6fc49451ab1c2fd1c89",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-17",
+      "title": "Vollelektrisch campen sogar mit Allrad: neuer Wavecamper VW Transporter Flex E-Line",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/neuheiten/wavecamper-vw-transporter-flex-e-line-elektrischer-camper/"
+        }
+      ],
+      "language": "de"
     },
     {
       "id": "story-74ed7683dcca2c01c901",
@@ -1906,8 +1937,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-16T16:27:16.887255+00:00",
-    "Europe": "2026-12-16T16:27:16.887255+00:00"
+    "China": "2026-12-17T12:01:36.882844+00:00",
+    "Europe": "2026-12-17T12:01:36.882844+00:00"
   },
-  "lastScan": "2026-12-16T16:27:16.887255+00:00"
+  "lastScan": "2026-12-17T12:01:36.882844+00:00"
 }
