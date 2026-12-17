@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-17T11:43:15.106Z",
+  "checkedAt": "2026-12-17T17:56:44.464Z",
   "restaurants": [
     {
       "id": "jives",
@@ -60,8 +60,8 @@
       },
       "state": "parsed",
       "snapshot": false,
-      "checkedAt": "2026-12-17T11:43:15.106Z",
-      "menuFetchedAt": "2026-12-17T11:43:15.106Z",
+      "checkedAt": "2026-12-17T17:56:44.464Z",
+      "menuFetchedAt": "2026-12-17T17:56:44.464Z",
       "lastFetchError": null,
       "fetchSource": "Webbsida",
       "rank": 1,
@@ -134,11 +134,11 @@
       "imageData": [],
       "imageWeek": 51,
       "imageYear": 2026,
-      "state": "parsed",
-      "snapshot": false,
-      "checkedAt": "2026-12-17T11:43:15.106Z",
+      "state": "snapshot",
+      "snapshot": true,
+      "checkedAt": "2026-12-17T17:56:44.464Z",
       "menuFetchedAt": "2026-12-17T11:43:15.106Z",
-      "lastFetchError": null,
+      "lastFetchError": "Ingen ny verifierad Facebook-meny hittades",
       "rank": 2,
       "upcomingImageData": []
     },
@@ -167,7 +167,7 @@
       "imageYear": 2026,
       "state": "image",
       "snapshot": true,
-      "checkedAt": "2026-12-17T11:43:15.106Z",
+      "checkedAt": "2026-12-17T17:56:44.464Z",
       "menuFetchedAt": "2026-12-14T07:04:34.185Z",
       "lastFetchError": "Ingen ny verifierad Facebook-meny hittades",
       "rank": 3,
@@ -181,14 +181,12 @@
       "source": "https://www.vastsverige.com/tidaholm/produkter/thaipalatset/",
       "address": "Stallängsvägen 6",
       "phone": "050212760",
-      "description": "Lunchbuffé med förrätt, huvudrätt och dessert.",
+      "description": "Lunchbuffé med förrätt, huvudrätt och dessert. Dagens exakta rätter och pris bekräftas hos restaurangen.",
       "coupon": true,
       "daily": false,
       "menu": null,
-      "state": "general",
-      "checkedAt": "2026-12-17T11:43:15.106Z",
-      "dessert": "Dessert ingår enligt turistinformationen. Sort anges inte.",
-      "includes": "Allmän information – dagens exakta bufférätter och pris är inte bekräftade.",
+      "state": "unavailable",
+      "checkedAt": "2026-12-17T17:56:44.464Z",
       "rank": 4,
       "imageData": [],
       "upcomingImageData": []
@@ -206,7 +204,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-17T11:43:15.106Z",
+      "checkedAt": "2026-12-17T17:56:44.464Z",
       "rank": 5,
       "imageData": [],
       "upcomingImageData": []
@@ -225,7 +223,7 @@
       "facebook": "https://www.facebook.com/fyranhuset/",
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-17T11:43:15.106Z",
+      "checkedAt": "2026-12-17T17:56:44.464Z",
       "rank": 6,
       "imageData": [],
       "upcomingImageData": []
@@ -287,15 +285,16 @@
         "includes": "Dagens soppa , tre varmrätter varav en vegetarisk , ett generöst salladsbord , hembakat bröd och kaka eller dessert samt kaffe .",
         "note": ""
       },
-      "state": "parsed",
-      "snapshot": false,
-      "checkedAt": "2026-12-17T11:43:15.106Z",
+      "state": "snapshot",
+      "snapshot": true,
+      "checkedAt": "2026-12-17T17:56:44.464Z",
       "menuFetchedAt": "2026-12-17T11:43:15.106Z",
-      "lastFetchError": null,
+      "lastFetchError": "Webbsida: HTTP 403 | WordPress-API: HTTP 403 | Utan cache: HTTP 403",
       "fetchSource": "WordPress-API",
       "rank": 7,
       "imageData": [],
-      "upcomingImageData": []
+      "upcomingImageData": [],
+      "upcomingMenu": null
     },
     {
       "id": "turbinen",
@@ -310,11 +309,8 @@
       "daily": false,
       "menu": null,
       "state": "general",
-      "checkedAt": "2026-12-17T11:43:15.106Z",
-      "images": [
-        "https://www.turbinentidaholm.se/images/2026/05/06/meny-2026-pizza-m.m-sommar-rtt.jpg",
-        "https://www.turbinentidaholm.se/images/2026/05/06/meny-2026-sommar-mackor-m.m.-rtt.jpg"
-      ],
+      "checkedAt": "2026-12-17T17:56:44.464Z",
+      "images": [],
       "dessert": "Bakverk och fika finns. Dagens sort och vad som ingår i lunchen är inte bekräftat.",
       "includes": "Menyn kan publiceras som bild. Öppna originalmenyn för priser och aktuellt utbud.",
       "rank": 8,
@@ -334,7 +330,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-17T11:43:15.106Z",
+      "checkedAt": "2026-12-17T17:56:44.464Z",
       "rank": 9,
       "imageData": [],
       "upcomingImageData": []
@@ -352,7 +348,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-17T11:43:15.106Z",
+      "checkedAt": "2026-12-17T17:56:44.464Z",
       "rank": 10,
       "imageData": [],
       "upcomingImageData": []
@@ -370,7 +366,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-17T11:43:15.106Z",
+      "checkedAt": "2026-12-17T17:56:44.464Z",
       "rank": 11,
       "imageData": [],
       "upcomingImageData": []
@@ -388,7 +384,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-17T11:43:15.106Z",
+      "checkedAt": "2026-12-17T17:56:44.464Z",
       "rank": 12,
       "imageData": [],
       "upcomingImageData": []
@@ -406,7 +402,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-17T11:43:15.106Z",
+      "checkedAt": "2026-12-17T17:56:44.464Z",
       "rank": 13,
       "imageData": [],
       "upcomingImageData": []
@@ -424,7 +420,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-17T11:43:15.106Z",
+      "checkedAt": "2026-12-17T17:56:44.464Z",
       "rank": 14,
       "imageData": [],
       "upcomingImageData": []
@@ -443,7 +439,7 @@
       "facebook": "https://www.facebook.com/atitathaifood/",
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-17T11:43:15.106Z",
+      "checkedAt": "2026-12-17T17:56:44.464Z",
       "rank": 15,
       "imageData": [],
       "upcomingImageData": []
