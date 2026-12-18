@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-17",
-  "added": 2,
+  "revision": "2026-12-18",
+  "added": 4,
   "stories": [
     {
       "category": "industry",
@@ -536,6 +536,68 @@
         }
       ],
       "family": "Climate & ventilation"
+    },
+    {
+      "id": "story-2cf8ee5428d53427249f",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Europe",
+      "date": "2026-12-18",
+      "title": "Stefan Lüer appointed as Manager Sales and Service at Thetford for DACH region",
+      "summary": "",
+      "links": [
+        {
+          "name": "Aboutcamp BtoB",
+          "url": "https://www.aboutcampbtob.eu/stefan-luer-appointed-as-manager-sales-and-service-at-thetford-for-dach-region/"
+        }
+      ]
+    },
+    {
+      "id": "story-07abaf7c856ecbb3e875",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "China",
+      "date": "2026-12-17",
+      "title": "拖着稳，住着爽！全铝内装+AKS防摇摆，喜顺隆魔方700双轴拖挂房车",
+      "summary": "",
+      "links": [
+        {
+          "name": "21RV",
+          "url": "https://www.21rv.com/c/dchmvd5rcios73f342i0"
+        }
+      ],
+      "language": "zh-CN"
+    },
+    {
+      "id": "story-f7277c7f079928388d28",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Europe",
+      "date": "2026-12-17",
+      "title": "THOR Industries signs letter of intent to acquire Carthago Reisemobilbau",
+      "summary": "",
+      "links": [
+        {
+          "name": "Aboutcamp BtoB",
+          "url": "https://www.aboutcampbtob.eu/thor-industries-signs-letter-of-intent-to-acquire-carthago-reisemobilbau/"
+        }
+      ]
+    },
+    {
+      "id": "story-ef95bacb47d53aac45e0",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-17",
+      "title": "Kommentar: Hymer und Carthago – wie passen diese zwei Branchenriesen zusammen?",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/neuheiten/kommentar-hymer-und-carthago-wie-passen-diese-zwei-branchenriesen-zusammen/"
+        }
+      ],
+      "language": "de"
     },
     {
       "id": "story-6b14a73bc630f939072c",
@@ -1937,8 +1999,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-17T12:01:36.882844+00:00",
-    "Europe": "2026-12-17T12:01:36.882844+00:00"
+    "China": "2026-12-18T11:43:47.974016+00:00",
+    "Europe": "2026-12-18T11:43:47.974016+00:00"
   },
-  "lastScan": "2026-12-17T12:01:36.882844+00:00"
+  "lastScan": "2026-12-18T11:43:47.974016+00:00"
 }
