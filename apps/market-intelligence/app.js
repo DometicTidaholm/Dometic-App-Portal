@@ -331,7 +331,7 @@ function render() {
       (state.category === 'saved' ? saved.has(story.id) : matchesCategory(story, state.category));
     const market = !state.market || story.market === state.market;
     const family = !state.family || story.family === state.family;
-    const text = [story.title, story.summary, story.family, story.market, story.brand, ...story.links.map((link) => link.name)].join(' ').toLowerCase();
+    const text = [story.title, story.summary, story.dometicRelevance, story.family, story.market, story.brand, ...story.links.map((link) => link.name)].join(' ').toLowerCase();
     return category && market && family && (!state.sentiment || story.sentiment === state.sentiment) && text.includes(state.query);
   });
   $('feed-title').textContent = state.category === 'all' ? 'Search results' : categoryFor(state.category).name;
@@ -457,8 +457,16 @@ function showStory(story, trigger) {
     (story.comparisonHeaders || ['Specification', 'Dometic S4', 'Carbest RW Eco']).map((column) => '<th scope="col">' + escape(column) + '</th>').join('') +
     '</tr></thead><tbody>' + story.comparison.map(([field, ...values]) =>
       '<tr><th scope="row">' + escape(field) + '</th>' + values.map((value) => '<td>' + escape(value) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' : '';
+  const relevance = story.dometicRelevance
+    ? '<section class="story-relevance"><h3>What it could mean for Dometic</h3>' +
+      '<p>' + escape(story.dometicRelevance) + '</p><small>AI analysis</small></section>'
+    : '';
+  const summary = story.summary && (!story.detail || relevance)
+    ? '<p>' + escape(story.summary) + '</p>' : '';
+  const detail = story.detail ? '<p>' + escape(story.detail) + '</p>' : '';
   openDialog(categoryFor(story.category).name, '<h2 id="dialog-title">' + escape(story.title) + '</h2>' + meta(story) +
-    '<p>' + escape(story.detail || story.summary) + '</p>' + comparison + '<div class="dialog-links">' + storySources(story) + '</div>', trigger);
+    (summary || detail ? summary + detail : '<p>Summary pending. Open the source below to read the article.</p>') +
+    relevance + comparison + '<div class="dialog-links">' + storySources(story) + '</div>', trigger);
 }
 
 document.addEventListener('click', (event) => {
@@ -499,8 +507,10 @@ $('about').addEventListener('click', (event) => {
   const brief = state.brief;
   const date = brief?.lastScan ? 'Last successful scan: ' + formatScan(brief.lastScan) + ' (Stockholm).' : 'Latest editorial brief: ' + (brief ? formatDate(brief.revision) + '.' : 'unavailable.');
   const checks = Object.entries(brief?.marketChecks || {}).map(([market, stamp]) => escape(market + ' · ' + formatScan(stamp))).join('<br>');
+  const coverage = brief ? '<p><strong>' + brief.summarised + ' of ' + brief.imported +
+    '</strong> imported stories have a summary.</p>' : '';
   openDialog('MARKET BRIEF', '<h2 id="dialog-title">Brief status</h2><p>' + escape(date) +
-    '</p><p>Scheduled daily at 07:00 Stockholm time.</p>' + (checks ? '<p>' + checks + '</p>' : '') +
+    '</p><p>News collection is scheduled for 07:00 and summary review for 18:00 Stockholm time.</p>' + coverage + (checks ? '<p>' + checks + '</p>' : '') +
     '<p>Coverage includes specialist press, trade associations and public owner forums.</p>', event.currentTarget);
 });
 dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
@@ -517,6 +527,9 @@ async function loadBrief() {
       if (!response.ok) continue;
       const brief = await response.json();
       if (!Array.isArray(brief.stories)) continue;
+      // Count the imported feed before adding the separate local feedback examples.
+      brief.imported = brief.stories.length;
+      brief.summarised = brief.stories.filter((story) => story.summary?.trim()).length;
       const originalUrls = new Set(brief.stories.flatMap((story) => story.links.map(({ url }) => url.replace(/\/$/, ''))));
       brief.stories.push(...otherBrandFeedback.filter((story) => !originalUrls.has(story.links[0].url.replace(/\/$/, ''))));
       brief.stories.sort((left, right) => (right.date || '').localeCompare(left.date || ''));

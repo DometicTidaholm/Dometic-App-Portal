@@ -314,3 +314,8 @@ main { max-width: none; padding-inline: clamp(13px, 1.6vw, 29px); }
   .is-overview .insights .side-card { padding: 9px; }
   .is-overview .insights .side-card + .side-card { margin-top: 7px; }
 }
+
+.story-relevance{margin:16px 0 4px;padding:13px 15px;border-left:3px solid var(--teal);border-radius:0 7px 7px 0;background:#f0f8f6}
+.story-relevance h3{margin:0;color:#145850;font-size:14px;letter-spacing:-.01em}
+.story-relevance p{margin:6px 0;color:#294952}
+.story-relevance small{color:#466760;font-size:11px}
