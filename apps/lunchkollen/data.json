@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-20T20:35:57.767Z",
+  "checkedAt": "2026-12-21T12:45:28.092Z",
   "restaurants": [
     {
       "id": "jives",
@@ -14,68 +14,14 @@
       "daily": true,
       "facebook": "https://www.facebook.com/jivestidaholm/",
       "menu": {
-        "week": 51,
-        "year": 2026,
-        "days": {
-          "Måndag": {
-            "dishes": [
-              "kålpudding serveras med kokt potatis , gräddsås och lingon",
-              "Husets fiskgratäng toppad med handskalade räkor och dill serveras med kokt potatis",
-              "Extrarätt: krämig pasta med strimlat fläsk och grönpepparsås"
-            ],
-            "dessert": ""
-          },
-          "Tisdag": {
-            "dishes": [
-              "Stekt fläsk serveras med raggmunk alt. löksås och kokt potatis",
-              "fisk provncale toppad med haricots Verts serveras med kokt potatis"
-            ],
-            "dessert": ""
-          },
-          "Onsdag": {
-            "dishes": [
-              "JULLUNCHBUFFÉ 189kr"
-            ],
-            "dessert": ""
-          },
-          "Torsdag": {
-            "dishes": [
-              "fläsk schnitzel serveras med stekt potatis , bearnaisesås, skysås &ärtor",
-              "smörstekt sej serveras med rotfrukt gratäng & vitvinssås"
-            ],
-            "dessert": ""
-          },
-          "Fredag": {
-            "dishes": [
-              "BBQ glaserad fläskfilé serveras med portvinssås & kokt potatis",
-              "Fish and chips serveras med husets kalla sås"
-            ],
-            "dessert": "Jives Kärleksmums"
-          }
-        },
-        "vegetarian": "club sandwich serveras med haloumi, pommes och aioli",
-        "price": 139,
-        "includes": "måltidsdryck, kaffe & kaka",
-        "note": "Fredagsdessert ingår inte vid avhämtning eller utkörning."
-      },
-      "state": "snapshot",
-      "snapshot": true,
-      "checkedAt": "2026-12-20T20:35:57.767Z",
-      "menuFetchedAt": "2026-12-18T17:43:57.811Z",
-      "lastFetchError": "Nästa veckas meny hittad, aktuell vecka saknas",
-      "fetchSource": "Webbsida",
-      "rank": 1,
-      "imageData": [],
-      "upcomingImageData": [],
-      "upcomingMenu": {
         "week": 52,
         "year": 2026,
         "days": {
           "Måndag": {
             "dishes": [
-              "Köttbullar serveras med potatismos , gräddsås och lingon",
+              "Köttbullar serveras med potatismos , gräddsås och lingonsylt",
               "Husets fiskgratäng toppad med handskalade räkor och dill serveras med kokt potatis",
-              "Extrarätt: Husetsrätt"
+              "Extrarätt: Krämig pasta med strimlat fläsk och grönpepparsås"
             ],
             "dessert": ""
           },
@@ -95,13 +41,15 @@
           },
           "Torsdag": {
             "dishes": [
-              "STÄNGT"
+              "STÄNGT",
+              "JULAFTON"
             ],
             "dessert": ""
           },
           "Fredag": {
             "dishes": [
-              "STÄNGT"
+              "STÄNGT",
+              "JULDAGEN"
             ],
             "dessert": ""
           }
@@ -110,7 +58,16 @@
         "price": 139,
         "includes": "måltidsdryck, kaffe & kaka",
         "note": "Fredagsdessert ingår inte vid avhämtning eller utkörning."
-      }
+      },
+      "state": "parsed",
+      "snapshot": false,
+      "checkedAt": "2026-12-21T12:45:28.092Z",
+      "menuFetchedAt": "2026-12-21T12:45:28.092Z",
+      "lastFetchError": null,
+      "fetchSource": "Webbsida",
+      "rank": 1,
+      "imageData": [],
+      "upcomingImageData": []
     },
     {
       "id": "ehns",
@@ -125,67 +82,6 @@
       "daily": true,
       "facebook": "https://www.facebook.com/ehnskok/",
       "menu": {
-        "week": 51,
-        "year": 2026,
-        "days": {
-          "Måndag": {
-            "dishes": [
-              "Pannbiff med löksky serveras med potatismos",
-              "Alaskafilé i dillsås serveras med kokt potatis"
-            ],
-            "dessert": ""
-          },
-          "Tisdag": {
-            "dishes": [
-              "Stekt fläsk med morotspannkaka alt. löksås",
-              "Krämig Laxpasta med spenat och dill"
-            ],
-            "dessert": "",
-            "closingTime": "12:45"
-          },
-          "Onsdag": {
-            "dishes": [
-              "Helstekt fläskytterfilé med vitpepparsås serveras med rostade rotfrukter",
-              "Fiskgratäng med vitvinssås serveras med räkor och dill"
-            ],
-            "dessert": ""
-          },
-          "Torsdag": {
-            "dishes": [
-              "Wallenbergare serveras med skirat smör, ärtor, lingon och potatismos",
-              "Panerad flundra med dansk remouladsås och kokt potatis"
-            ],
-            "dessert": ""
-          },
-          "Fredag": {
-            "dishes": [
-              "Schnitzel med klyftpotatis, gröna ärtor och bearnaisesås",
-              "Sej i äggsås serveras med kokt potatis"
-            ],
-            "dessert": ""
-          }
-        },
-        "vegetarian": "Bönbiffar med örtdressing",
-        "price": null,
-        "includes": "Salladsbuffé, hembakat bröd, kaffe och kaka",
-        "note": ""
-      },
-      "week": 51,
-      "publishedAt": "2026-12-13T20:48:33.000Z",
-      "includes": "Salladsbuffé, hembakat bröd, kaffe och kaka",
-      "hours": "",
-      "postUrl": "https://www.facebook.com/ehnskok/posts/pfbid0Gd2K1bBmc4QpFnpMZUub9hbDCdGeZ6hQb85DW9KB2q4MTXZUKZ8KfrpcZyjK55Vgl/",
-      "imageData": [],
-      "imageWeek": 51,
-      "imageYear": 2026,
-      "state": "snapshot",
-      "snapshot": false,
-      "checkedAt": "2026-12-20T20:35:57.767Z",
-      "menuFetchedAt": "2026-12-18T17:43:57.811Z",
-      "lastFetchError": null,
-      "rank": 2,
-      "upcomingImageData": [],
-      "upcomingMenu": {
         "week": 52,
         "year": 2026,
         "days": {
@@ -213,9 +109,21 @@
         "includes": "Salladsbuffé, hembakat bröd, kaffe och kaka",
         "note": ""
       },
-      "upcomingImageWeek": 52,
-      "upcomingImageYear": 2026,
-      "upcomingPostUrl": "https://www.facebook.com/ehnskok/posts/pfbid02F3iwpeFKaVESxXuiZhjNdPAe7ZPZe9E6uMPDpuBLoVGzhZePS6Tb3kD4MD1Dy7GHl/"
+      "week": 52,
+      "publishedAt": "2026-12-20T19:15:54.000Z",
+      "includes": "Salladsbuffé, hembakat bröd, kaffe och kaka",
+      "hours": "",
+      "postUrl": "https://www.facebook.com/ehnskok/posts/pfbid0BW5kuUcxjCiP4uUkLcnpGEYxmUHKC7jpw8kb9EJUR7ozYiKM3QH5LhBPSsqYHt8Fl/",
+      "imageData": [],
+      "imageWeek": 52,
+      "imageYear": 2026,
+      "state": "parsed",
+      "snapshot": false,
+      "checkedAt": "2026-12-21T12:45:28.092Z",
+      "menuFetchedAt": "2026-12-21T12:45:28.092Z",
+      "lastFetchError": null,
+      "rank": 2,
+      "upcomingImageData": []
     },
     {
       "id": "lafamiglia",
@@ -230,29 +138,23 @@
       "daily": true,
       "facebook": "https://www.facebook.com/lafamigliatidaholm/",
       "menu": null,
-      "week": 51,
-      "publishedAt": "2026-12-13T16:10:17.000Z",
-      "includes": "fräsch sallad, pizzaslice, bröd, smör, måltidsdryck samt kaffe och kaka",
-      "hours": "11:30 - 15:00",
-      "postUrl": "https://www.facebook.com/lafamigliatidaholm/posts/pfbid0GAheaa6afyxfdvCKzqbTGxqJUfnqcnewwaPb4ACS4gzQE3kzs7Qc6g71aXUCUcSbl/",
+      "week": 52,
+      "publishedAt": "2026-12-20T19:35:54.000Z",
+      "includes": "",
+      "hours": "",
+      "postUrl": "https://www.facebook.com/lafamigliatidaholm/posts/pfbid02vHE5NfYYvbSqEhm3qMKqN5zN1xg3aXcvApZ7iee9aJdFANFouhSLJ2VkudDbpM4Tl/",
       "imageData": [
-        "images/lafamiglia-2026-w51-1-ec5ab36c9b78.jpg"
-      ],
-      "imageWeek": 51,
-      "imageYear": 2026,
-      "state": "image",
-      "snapshot": true,
-      "checkedAt": "2026-12-20T20:35:57.767Z",
-      "menuFetchedAt": "2026-12-14T07:04:34.185Z",
-      "lastFetchError": null,
-      "rank": 3,
-      "upcomingImageData": [
         "images/lafamiglia-2026-w52-1-c9308ee9ebe6.jpg"
       ],
-      "upcomingMenu": null,
-      "upcomingImageWeek": 52,
-      "upcomingImageYear": 2026,
-      "upcomingPostUrl": "https://www.facebook.com/lafamigliatidaholm/posts/pfbid0rRnNBzcj5EnQUoiwQeKsDe6Lefb13xmZy6PpuXmU7JTh2HqHSpSiHkgSMkRUwLi9l/"
+      "imageWeek": 52,
+      "imageYear": 2026,
+      "state": "image",
+      "snapshot": false,
+      "checkedAt": "2026-12-21T12:45:28.092Z",
+      "menuFetchedAt": "2026-12-21T12:45:28.092Z",
+      "lastFetchError": null,
+      "rank": 3,
+      "upcomingImageData": []
     },
     {
       "id": "thaipalatset",
@@ -267,7 +169,7 @@
       "daily": false,
       "menu": null,
       "state": "general",
-      "checkedAt": "2026-12-20T20:35:57.767Z",
+      "checkedAt": "2026-12-21T12:45:28.092Z",
       "dessert": "Dessert ingår enligt turistinformationen. Sort anges inte.",
       "includes": "Allmän information – dagens exakta bufférätter och pris är inte bekräftade.",
       "rank": 4,
@@ -287,7 +189,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-20T20:35:57.767Z",
+      "checkedAt": "2026-12-21T12:45:28.092Z",
       "rank": 5,
       "imageData": [],
       "upcomingImageData": []
@@ -306,7 +208,7 @@
       "facebook": "https://www.facebook.com/fyranhuset/",
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-20T20:35:57.767Z",
+      "checkedAt": "2026-12-21T12:45:28.092Z",
       "rank": 6,
       "imageData": [],
       "upcomingImageData": []
@@ -370,7 +272,7 @@
       },
       "state": "snapshot",
       "snapshot": true,
-      "checkedAt": "2026-12-20T20:35:57.767Z",
+      "checkedAt": "2026-12-21T12:45:28.092Z",
       "menuFetchedAt": "2026-12-18T11:22:32.336Z",
       "lastFetchError": "Webbsida: HTTP 403 | WordPress-API: visar vecka 1 | Utan cache: HTTP 403",
       "fetchSource": "WordPress-API",
@@ -392,7 +294,7 @@
       "daily": false,
       "menu": null,
       "state": "general",
-      "checkedAt": "2026-12-20T20:35:57.767Z",
+      "checkedAt": "2026-12-21T12:45:28.092Z",
       "images": [
         "https://www.turbinentidaholm.se/images/2026/05/06/meny-2026-pizza-m.m-sommar-rtt.jpg",
         "https://www.turbinentidaholm.se/images/2026/05/06/meny-2026-sommar-mackor-m.m.-rtt.jpg"
@@ -416,7 +318,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-20T20:35:57.767Z",
+      "checkedAt": "2026-12-21T12:45:28.092Z",
       "rank": 9,
       "imageData": [],
       "upcomingImageData": []
@@ -434,7 +336,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-20T20:35:57.767Z",
+      "checkedAt": "2026-12-21T12:45:28.092Z",
       "rank": 10,
       "imageData": [],
       "upcomingImageData": []
@@ -452,7 +354,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-20T20:35:57.767Z",
+      "checkedAt": "2026-12-21T12:45:28.092Z",
       "rank": 11,
       "imageData": [],
       "upcomingImageData": []
@@ -470,7 +372,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-20T20:35:57.767Z",
+      "checkedAt": "2026-12-21T12:45:28.092Z",
       "rank": 12,
       "imageData": [],
       "upcomingImageData": []
@@ -488,7 +390,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-20T20:35:57.767Z",
+      "checkedAt": "2026-12-21T12:45:28.092Z",
       "rank": 13,
       "imageData": [],
       "upcomingImageData": []
@@ -506,7 +408,7 @@
       "daily": false,
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-20T20:35:57.767Z",
+      "checkedAt": "2026-12-21T12:45:28.092Z",
       "rank": 14,
       "imageData": [],
       "upcomingImageData": []
@@ -525,7 +427,7 @@
       "facebook": "https://www.facebook.com/atitathaifood/",
       "state": "general",
       "menu": null,
-      "checkedAt": "2026-12-20T20:35:57.767Z",
+      "checkedAt": "2026-12-21T12:45:28.092Z",
       "rank": 15,
       "imageData": [],
       "upcomingImageData": []
