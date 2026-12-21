@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-19",
-  "added": 0,
+  "revision": "2026-12-21",
+  "added": 1,
   "stories": [
     {
       "id": "story-2cf8ee5428d53427249f",
@@ -2094,6 +2094,21 @@
       "family": "Climate & ventilation"
     },
     {
+      "id": "story-7c64475b1da358ac1159",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Europe",
+      "date": "2026-12-21",
+      "title": "Your guide to RV market conditions: Issue 53 is available to read now",
+      "summary": "",
+      "links": [
+        {
+          "name": "Aboutcamp BtoB",
+          "url": "https://www.aboutcampbtob.eu/your-guide-to-rv-market-conditions-issue-53-is-available-to-read-now/"
+        }
+      ]
+    },
+    {
       "id": "story-72b24662fe47ccf580f7",
       "category": "industry",
       "family": "Vehicle market",
@@ -2143,8 +2158,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-19T11:11:41.186525+00:00",
-    "Europe": "2026-12-20T12:15:23.965388+00:00"
+    "China": "2026-12-21T13:44:08.317841+00:00",
+    "Europe": "2026-12-21T13:44:08.317841+00:00"
   },
-  "lastScan": "2026-12-20T12:15:23.965388+00:00"
+  "lastScan": "2026-12-21T13:44:08.317841+00:00"
 }
