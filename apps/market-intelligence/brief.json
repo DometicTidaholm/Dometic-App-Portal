@@ -1,7 +1,44 @@
 {
-  "revision": "2026-12-21",
-  "added": 1,
+  "revision": "2026-12-22",
+  "added": 3,
   "stories": [
+    {
+      "id": "story-7c64475b1da358ac1159",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Europe",
+      "date": "2026-12-21",
+      "title": "Your guide to RV market conditions: Issue 53 is available to read now",
+      "summary": "Issue 53 of Aboutcamp BtoB covers new vehicles and components shown in Düsseldorf, Paris, Parma and Birmingham. It also features interviews with executives from Erwin Hymer Group and Fendt-Caravan.",
+      "links": [
+        {
+          "name": "Aboutcamp BtoB",
+          "url": "https://www.aboutcampbtob.eu/your-guide-to-rv-market-conditions-issue-53-is-available-to-read-now/"
+        },
+        {
+          "name": "Aboutcamp BtoB · Issue 53",
+          "url": "https://www.aboutcampbtob.eu/read-the-magazines/aboutcampbtob-n-53/"
+        }
+      ],
+      "dometicRelevance": "Comparing models across the four shows could help Dometic identify window sizes and rooflight designs that recur across European brands."
+    },
+    {
+      "id": "story-72b24662fe47ccf580f7",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-19",
+      "title": "Paar-Wohnwagen oder Männer-Höhle: Coachmen Remote 238RRB (2027)",
+      "summary": "Coachmen’s 2027 Remote 238RRB caravan separates tools and outdoor gear from the living area in a rear compartment with its own entrance. A side slide-out houses both the dinette and a 12-volt fridge.",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/wohnwagen/neuheiten/wohnwagen-oder-maenner-hoehle-coachmen-remote-238rrb-2027/"
+        }
+      ],
+      "language": "de",
+      "dometicRelevance": "The moving side section makes fridge ventilation and access for servicing worth checking with the slide-out both extended and retracted."
+    },
     {
       "id": "story-2cf8ee5428d53427249f",
       "category": "industry",
@@ -17,6 +54,40 @@
           "url": "https://www.aboutcampbtob.eu/stefan-luer-appointed-as-manager-sales-and-service-at-thetford-for-dach-region/"
         }
       ]
+    },
+    {
+      "id": "story-37790c4240e30db29eb7",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-18",
+      "title": "Gebrauchtkauf wird zum Kriminalfall: Käufer entdeckt gestohlenes Wohnmobil",
+      "summary": "A prospective buyer in Müncheberg alerted police after questioning a motorhome’s history. Police seized the 2001 Fiat Ducato, which had been listed as stolen in Berlin since 2022, and are investigating how it reached the seller.",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/weitere-ratgeber/baujahr-2001-besitz-unklar-fiat-ducato-in-muencheberg/"
+        }
+      ],
+      "language": "de",
+      "dometicRelevance": "This single case offers little evidence about demand for aftermarket door or window locks."
+    },
+    {
+      "id": "story-b39a5d3a1f292c88596d",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-18",
+      "title": "Kinder, Koffer, Kuscheltiere: 5 Wohnmobile mit 5 Sitzplätzen und 5 Betten",
+      "summary": "Promobil highlights five 2027 motorhomes designed for families of five. A double bed above the cab leaves the dinette available during the day, while rear beds give children a separate sleeping area.",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/neuheiten/5-wohnmobile-fuer-5-personen-kind-kegel-und-chaos-alle-einsteigen/"
+        }
+      ],
+      "language": "de",
+      "dometicRelevance": "Separate sleeping areas could benefit from independently operated blackout blinds and ventilation so children can sleep while the lounge remains in use."
     },
     {
       "id": "story-07abaf7c856ecbb3e875",
@@ -2094,80 +2165,57 @@
       "family": "Climate & ventilation"
     },
     {
-      "id": "story-7c64475b1da358ac1159",
+      "id": "story-6ee05ca096ee4cbb63c0",
       "category": "industry",
       "family": "Vehicle market",
-      "market": "Europe",
-      "date": "2026-12-21",
-      "title": "Your guide to RV market conditions: Issue 53 is available to read now",
-      "summary": "Issue 53 of Aboutcamp BtoB covers new vehicles and components shown in Düsseldorf, Paris, Parma and Birmingham. It also features interviews with executives from Erwin Hymer Group and Fendt-Caravan.",
+      "market": "China",
+      "date": "2026-12-22",
+      "title": "多重补贴叠加，活动截至 12 月 28 日！卫航房车年终厂价直补活动开启",
+      "summary": "",
       "links": [
         {
-          "name": "Aboutcamp BtoB",
-          "url": "https://www.aboutcampbtob.eu/your-guide-to-rv-market-conditions-issue-53-is-available-to-read-now/"
-        },
-        {
-          "name": "Aboutcamp BtoB · Issue 53",
-          "url": "https://www.aboutcampbtob.eu/read-the-magazines/aboutcampbtob-n-53/"
+          "name": "21RV",
+          "url": "https://www.21rv.com/c/dcl2gbrjn7vs73a13fr0"
         }
       ],
-      "dometicRelevance": "Comparing models across the four shows could help Dometic identify window sizes and rooflight designs that recur across European brands."
+      "language": "zh-CN"
     },
     {
-      "id": "story-72b24662fe47ccf580f7",
+      "id": "story-a94c474f5867c1a7e4ef",
       "category": "industry",
       "family": "Vehicle market",
       "market": "Germany",
-      "date": "2026-12-19",
-      "title": "Paar-Wohnwagen oder Männer-Höhle: Coachmen Remote 238RRB (2027)",
-      "summary": "Coachmen’s 2027 Remote 238RRB caravan separates tools and outdoor gear from the living area in a rear compartment with its own entrance. A side slide-out houses both the dinette and a 12-volt fridge.",
+      "date": "2026-12-22",
+      "title": "Hier steht der Hund im Mittelpunkt! Ford-Campervan für Hunde & Menschen",
+      "summary": "",
       "links": [
         {
           "name": "promobil",
-          "url": "https://www.promobil.de/wohnwagen/neuheiten/wohnwagen-oder-maenner-hoehle-coachmen-remote-238rrb-2027/"
+          "url": "https://www.promobil.de/neuheiten/platz-fuer-zwei-hunde-ford-transit-von-drifter-vans/"
         }
       ],
-      "language": "de",
-      "dometicRelevance": "The moving side section makes fridge ventilation and access for servicing worth checking with the slide-out both extended and retracted."
+      "language": "de"
     },
     {
-      "id": "story-37790c4240e30db29eb7",
+      "id": "story-938be5a395294e69b177",
       "category": "industry",
       "family": "Vehicle market",
       "market": "Germany",
-      "date": "2026-12-18",
-      "title": "Gebrauchtkauf wird zum Kriminalfall: Käufer entdeckt gestohlenes Wohnmobil",
-      "summary": "A prospective buyer in Müncheberg alerted police after questioning a motorhome’s history. Police seized the 2001 Fiat Ducato, which had been listed as stolen in Berlin since 2022, and are investigating how it reached the seller.",
+      "date": "2026-12-22",
+      "title": "Für Paare & Familien: 4 Wohnwagen mit Preisvorteil bei Hobby",
+      "summary": "",
       "links": [
         {
           "name": "promobil",
-          "url": "https://www.promobil.de/weitere-ratgeber/baujahr-2001-besitz-unklar-fiat-ducato-in-muencheberg/"
+          "url": "https://www.promobil.de/wohnwagen/neuheiten/hobby-60-years-edition-vier-caravans-mit-jubilaeums-extras/"
         }
       ],
-      "language": "de",
-      "dometicRelevance": "This single case offers little evidence about demand for aftermarket door or window locks."
-    },
-    {
-      "id": "story-b39a5d3a1f292c88596d",
-      "category": "industry",
-      "family": "Vehicle market",
-      "market": "Germany",
-      "date": "2026-12-18",
-      "title": "Kinder, Koffer, Kuscheltiere: 5 Wohnmobile mit 5 Sitzplätzen und 5 Betten",
-      "summary": "Promobil highlights five 2027 motorhomes designed for families of five. A double bed above the cab leaves the dinette available during the day, while rear beds give children a separate sleeping area.",
-      "links": [
-        {
-          "name": "promobil",
-          "url": "https://www.promobil.de/neuheiten/5-wohnmobile-fuer-5-personen-kind-kegel-und-chaos-alle-einsteigen/"
-        }
-      ],
-      "language": "de",
-      "dometicRelevance": "Separate sleeping areas could benefit from independently operated blackout blinds and ventilation so children can sleep while the lounge remains in use."
+      "language": "de"
     }
   ],
   "marketChecks": {
-    "China": "2026-12-21T13:44:08.317841+00:00",
-    "Europe": "2026-12-21T13:44:08.317841+00:00"
+    "China": "2026-12-22T13:08:06.579826+00:00",
+    "Europe": "2026-12-22T13:08:06.579826+00:00"
   },
-  "lastScan": "2026-12-21T13:44:08.317841+00:00"
+  "lastScan": "2026-12-22T13:08:06.579826+00:00"
 }
