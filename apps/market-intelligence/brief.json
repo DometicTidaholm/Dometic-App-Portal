@@ -2171,14 +2171,15 @@
       "market": "Germany",
       "date": "2026-12-24",
       "title": "Frohe Weihnachten von Ihrer promobil-Redaktion!",
-      "summary": "",
+      "summary": "In their Christmas message, Promobil’s editors thank readers and reflect on a year of vehicle tests and trade shows. They describe continued enthusiasm for camping despite softer vehicle sales.",
       "links": [
         {
           "name": "promobil",
           "url": "https://www.promobil.de/weitere-ratgeber/frohe-weihnachten-von-ihrer-promobil-redaktion/"
         }
       ],
-      "language": "de"
+      "language": "de",
+      "dometicRelevance": "The editors’ observations offer context for dealer conversations but provide no figures for forecasting window orders."
     },
     {
       "id": "story-29af701aebe01c765dc4",
@@ -2187,14 +2188,15 @@
       "market": "Germany",
       "date": "2026-12-23",
       "title": "Zwei Campingbusse ab 56.900 Euro: Chausson Explore Line 2027",
-      "summary": "",
+      "summary": "Chausson will show two Citroën-based Explore Line campervans at CMT Stuttgart in January 2027. The V594 costs €56,900 and the V697 €58,900, with framed windows, an eight-speed automatic gearbox, an awning and a 200 W solar panel included on both.",
       "links": [
         {
           "name": "promobil",
           "url": "https://www.promobil.de/neuheiten/chausson-explore-line-2027-campingbusse-mit-automatik-ab-56-900-euro/"
         }
       ],
-      "language": "de"
+      "language": "de",
+      "dometicRelevance": "Matching Challenger models give Dometic a reason to check whether the two brands share window openings and blind dimensions."
     },
     {
       "id": "story-661756c163751f2de775",
@@ -2203,13 +2205,18 @@
       "market": "Europe",
       "date": "2026-12-23",
       "title": "Weaker RV retail demand highlighted in Winnebago Industries Q1 report",
-      "summary": "",
+      "summary": "Winnebago Industries reported a 9.9% year-on-year fall in revenue to $633.1 million in its first quarter of fiscal 2027. Towable RV revenue fell 26.3% as dealers cut orders, while motorhome revenue rose 0.3%.",
       "links": [
         {
           "name": "Aboutcamp BtoB",
           "url": "https://www.aboutcampbtob.eu/weaker-rv-retail-demand-highlighted-in-winnebago-industries-q1-report/"
+        },
+        {
+          "name": "Winnebago Industries · Q1 FY2027 results",
+          "url": "https://winnebago.gcs-web.com/news-releases/news-release-details/winnebago-industries-reports-first-quarter-fiscal-2027-results"
         }
-      ]
+      ],
+      "dometicRelevance": "The split suggests tracking motorhome and trailer production separately when estimating demand for factory-fitted windows."
     },
     {
       "id": "story-38261d7872de69c2e748",
@@ -2218,13 +2225,18 @@
       "market": "Europe",
       "date": "2026-12-22",
       "title": "European Parliament votes in favour of tachograph exemption for motorhomes",
-      "summary": "",
+      "summary": "On 15 December, the European Parliament backed an EU-wide exemption from tachograph and driving-time requirements for motorhomes used exclusively for non-commercial travel. Parliament and the Council still need to agree on the final text.",
       "links": [
         {
           "name": "Aboutcamp BtoB",
           "url": "https://www.aboutcampbtob.eu/european-parliament-votes-in-favour-of-tachograph-exemption-for-motorhomes/"
+        },
+        {
+          "name": "European Parliament · Legislative Observatory",
+          "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025%2F0422%28COD%29"
         }
-      ]
+      ],
+      "dometicRelevance": "A common rule could simplify equipment planning for motorhome manufacturers selling the same models in several EU countries."
     },
     {
       "id": "story-6ee05ca096ee4cbb63c0",
@@ -2233,14 +2245,15 @@
       "market": "China",
       "date": "2026-12-22",
       "title": "多重补贴叠加，活动截至 12 月 28 日！卫航房车年终厂价直补活动开启",
-      "summary": "",
+      "summary": "Weihang RV is promoting factory sales in Yangzhou from 20 to 28 December 2026. Advertised offers include CNY 30,000 in equipment upgrades for a CNY 3,000 deposit and trade-in subsidies of up to CNY 20,000, subject to approval and availability.",
       "links": [
         {
           "name": "21RV",
           "url": "https://www.21rv.com/c/dcl2gbrjn7vs73a13fr0"
         }
       ],
-      "language": "zh-CN"
+      "language": "zh-CN",
+      "dometicRelevance": "Tracking which upgrades buyers select could help distinguish demand for optional equipment from interest driven by the promotion."
     },
     {
       "id": "story-a94c474f5867c1a7e4ef",
@@ -2249,14 +2262,15 @@
       "market": "Germany",
       "date": "2026-12-22",
       "title": "Hier steht der Hund im Mittelpunkt! Ford-Campervan für Hunde & Menschen",
-      "summary": "",
+      "summary": "Drifter Vans fitted a high-roof Ford Transit with a sleeping area for two dogs beneath the rear bed. A partition separates the dogs from luggage, and two small windows bring daylight to the bed above.",
       "links": [
         {
           "name": "promobil",
           "url": "https://www.promobil.de/neuheiten/platz-fuer-zwei-hunde-ford-transit-von-drifter-vans/"
         }
       ],
-      "language": "de"
+      "language": "de",
+      "dometicRelevance": "The two-level layout makes it worth checking how effectively side windows and roof vents circulate air below the bed."
     },
     {
       "id": "story-938be5a395294e69b177",
@@ -2265,14 +2279,15 @@
       "market": "Germany",
       "date": "2026-12-22",
       "title": "Für Paare & Familien: 4 Wohnwagen mit Preisvorteil bei Hobby",
-      "summary": "",
+      "summary": "Hobby will unveil four limited-edition caravans at CMT Stuttgart in January 2027. The 60 Years Edition models range from €33,410 to €39,350 and include rooftop air conditioning, a caravan mover and a 95 Ah battery.",
       "links": [
         {
           "name": "promobil",
           "url": "https://www.promobil.de/wohnwagen/neuheiten/hobby-60-years-edition-vier-caravans-mit-jubilaeums-extras/"
         }
       ],
-      "language": "de"
+      "language": "de",
+      "dometicRelevance": "Bundling rooftop cooling across four existing layouts could shift some air conditioner demand from dealer installations to factory orders."
     }
   ],
   "marketChecks": {
