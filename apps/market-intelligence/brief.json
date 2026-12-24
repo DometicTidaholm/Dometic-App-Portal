@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-23",
+  "revision": "2026-12-24",
   "added": 2,
   "stories": [
     {
@@ -2165,6 +2165,38 @@
       "family": "Climate & ventilation"
     },
     {
+      "id": "story-a56f00dcb7cc4d97066f",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-24",
+      "title": "Frohe Weihnachten von Ihrer promobil-Redaktion!",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/weitere-ratgeber/frohe-weihnachten-von-ihrer-promobil-redaktion/"
+        }
+      ],
+      "language": "de"
+    },
+    {
+      "id": "story-29af701aebe01c765dc4",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-23",
+      "title": "Zwei Campingbusse ab 56.900 Euro: Chausson Explore Line 2027",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/neuheiten/chausson-explore-line-2027-campingbusse-mit-automatik-ab-56-900-euro/"
+        }
+      ],
+      "language": "de"
+    },
+    {
       "id": "story-661756c163751f2de775",
       "category": "industry",
       "family": "Vehicle market",
@@ -2244,8 +2276,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-23T12:50:16.484481+00:00",
-    "Europe": "2026-12-23T12:50:16.484481+00:00"
+    "China": "2026-12-24T12:54:55.393390+00:00",
+    "Europe": "2026-12-24T12:54:55.393390+00:00"
   },
-  "lastScan": "2026-12-23T12:50:16.484481+00:00"
+  "lastScan": "2026-12-24T12:54:55.393390+00:00"
 }
