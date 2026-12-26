@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-25",
-  "added": 2,
+  "revision": "2026-12-26",
+  "added": 1,
   "stories": [
     {
       "id": "story-a56f00dcb7cc4d97066f",
@@ -2290,6 +2290,22 @@
       "family": "Climate & ventilation"
     },
     {
+      "id": "story-875c06cf0c9b68e6d725",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-25",
+      "title": "14 günstigste Wohnwagen mit Einzelbetten: Grundrisse für 2 Personen",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/wohnwagen/neuheiten/14-guenstigste-wohnwagen-mit-einzelbetten/"
+        }
+      ],
+      "language": "de"
+    },
+    {
       "id": "story-923417ea7db5d812cb96",
       "category": "industry",
       "family": "Vehicle market",
@@ -2323,8 +2339,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-25T12:47:10.820248+00:00",
-    "Europe": "2026-12-25T12:47:10.820248+00:00"
+    "China": "2026-12-26T12:03:29.126413+00:00",
+    "Europe": "2026-12-26T12:03:29.126413+00:00"
   },
-  "lastScan": "2026-12-25T12:47:10.820248+00:00"
+  "lastScan": "2026-12-26T12:03:29.126413+00:00"
 }
