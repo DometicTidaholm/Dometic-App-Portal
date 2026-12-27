@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-26",
-  "added": 1,
+  "revision": "2026-12-27",
+  "added": 2,
   "stories": [
     {
       "id": "story-a56f00dcb7cc4d97066f",
@@ -2290,6 +2290,38 @@
       "family": "Climate & ventilation"
     },
     {
+      "id": "story-f36840e704212e16130c",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-27",
+      "title": "8,5 Meter und offenes Heck: Neuer Airstream Trade Wind 2027",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/wohnwagen/neuheiten/8-5-meter-und-heckklappe-airstream-trade-wind-2027/"
+        }
+      ],
+      "language": "de"
+    },
+    {
+      "id": "story-0173943c92818dda528b",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-26",
+      "title": "Bleiben oder weiterfahren? Was CamperInnen tun, wenn das Wetter nicht mitspielt",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/weitere-ratgeber/umfrage-zu-schlechtem-wetter-beim-camping/"
+        }
+      ],
+      "language": "de"
+    },
+    {
       "id": "story-875c06cf0c9b68e6d725",
       "category": "industry",
       "family": "Vehicle market",
@@ -2339,8 +2371,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-26T12:03:29.126413+00:00",
-    "Europe": "2026-12-26T12:03:29.126413+00:00"
+    "China": "2026-12-27T12:17:58.748837+00:00",
+    "Europe": "2026-12-27T12:17:58.748837+00:00"
   },
-  "lastScan": "2026-12-26T12:03:29.126413+00:00"
+  "lastScan": "2026-12-27T12:17:58.748837+00:00"
 }
