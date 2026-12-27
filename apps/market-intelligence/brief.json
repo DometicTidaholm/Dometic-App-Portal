@@ -2296,14 +2296,19 @@
       "market": "Germany",
       "date": "2026-12-27",
       "title": "8,5 Meter und offenes Heck: Neuer Airstream Trade Wind 2027",
-      "summary": "",
+      "summary": "Airstream’s Trade Wind 27FB sleeps up to five and has an 18.5 kWh battery and a 5,000 W inverter. In the layout Promobil reviewed, removing the dining table clears a path for loading bicycles through the rear hatch.",
       "links": [
         {
           "name": "promobil",
           "url": "https://www.promobil.de/wohnwagen/neuheiten/8-5-meter-und-heckklappe-airstream-trade-wind-2027/"
+        },
+        {
+          "name": "Airstream · Trade Wind 27FB",
+          "url": "https://www.airstream.com/airstream-lifestyle/stories-hub/airstream-s-mid-model-year-upgrades-and-new-models-more-space-more-powerful-and-easy-to-tow/"
         }
       ],
-      "language": "de"
+      "language": "de",
+      "dometicRelevance": "A retractable insect screen for this opening would need to clear handlebars and pedals when owners load bikes."
     },
     {
       "id": "story-0173943c92818dda528b",
@@ -2312,14 +2317,15 @@
       "market": "Germany",
       "date": "2026-12-26",
       "title": "Bleiben oder weiterfahren? Was CamperInnen tun, wenn das Wetter nicht mitspielt",
-      "summary": "",
+      "summary": "Promobil is asking readers how bad weather affects their choice to stay at a campsite, move on or head home. The magazine invites accounts of rainy days and the role of weather forecasts by 18 January 2027.",
       "links": [
         {
           "name": "promobil",
           "url": "https://www.promobil.de/weitere-ratgeber/umfrage-zu-schlechtem-wetter-beim-camping/"
         }
       ],
-      "language": "de"
+      "language": "de",
+      "dometicRelevance": "Reader responses could reveal where campers struggle to ventilate their vehicles without letting rain in."
     },
     {
       "id": "story-875c06cf0c9b68e6d725",
@@ -2328,14 +2334,15 @@
       "market": "Germany",
       "date": "2026-12-25",
       "title": "14 günstigste Wohnwagen mit Einzelbetten: Grundrisse für 2 Personen",
-      "summary": "",
+      "summary": "CARAVANING identified 12 twin-bed caravans from six manufacturers with base prices below €25,000. Its comparison also explains how a pull-out slatted base and an extra cushion can turn separate beds into a double.",
       "links": [
         {
           "name": "promobil",
           "url": "https://www.promobil.de/wohnwagen/neuheiten/14-guenstigste-wohnwagen-mit-einzelbetten/"
         }
       ],
-      "language": "de"
+      "language": "de",
+      "dometicRelevance": "Dometic could compare how easily occupants can reach the window catches and blinds from each bed in both sleeping configurations."
     },
     {
       "id": "story-923417ea7db5d812cb96",
@@ -2344,14 +2351,15 @@
       "market": "Germany",
       "date": "2026-12-24",
       "title": "12 Streamingtipps gegen das Campingfernweh",
-      "summary": "",
+      "summary": "Promobil’s holiday streaming guide lists 12 picks, including the road movie 303 and a ZDF documentary following winter campers at three German destinations as they contend with heavy snow.",
       "links": [
         {
           "name": "promobil",
           "url": "https://www.promobil.de/weitere-ratgeber/camping-auf-dem-sofa-filme-und-serien-fuer-die-weihnachtszeit/"
         }
       ],
-      "language": "de"
+      "language": "de",
+      "dometicRelevance": "This viewing guide offers seasonal content ideas but provides no evidence of changes in equipment demand."
     },
     {
       "id": "story-be3af893296265274587",
@@ -2360,14 +2368,15 @@
       "market": "Germany",
       "date": "2026-12-24",
       "title": "500-Kilo-Luftbett: Aufblas-Faltcaravan für 7 Personen - Opus Cirro (2027)",
-      "summary": "",
+      "summary": "The 500 kg Opus Cirro folding caravan uses two battery-powered pumps to inflate its frame. It sleeps up to three inside, with two optional sleeping annexes priced at €589 each bringing capacity to seven.",
       "links": [
         {
           "name": "promobil",
           "url": "https://www.promobil.de/wohnwagen/neuheiten/sieben-schlafplaetze-nur-mit-anbau-opus-cirro-ab-2027/"
         }
       ],
-      "language": "de"
+      "language": "de",
+      "dometicRelevance": "The 250 kg payload makes the combined weight of awnings, sleeping annexes and portable cooling equipment a practical consideration for families."
     }
   ],
   "marketChecks": {
