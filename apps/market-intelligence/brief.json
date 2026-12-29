@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-28",
-  "added": 2,
+  "revision": "2026-12-29",
+  "added": 1,
   "stories": [
     {
       "id": "story-f36840e704212e16130c",
@@ -2379,6 +2379,22 @@
       "family": "Climate & ventilation"
     },
     {
+      "id": "story-438c4f78d7496c25fea3",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-29",
+      "title": "40.000 Dollar für einen Mini-Wohnwagen: Das bietet der Happier Camper HC1",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/wohnwagen/neuheiten/40-000-dollar-fuer-einen-mini-wohnwagen-das-bietet-der-happier-camper-hc1/"
+        }
+      ],
+      "language": "de"
+    },
+    {
       "id": "story-e74a9a989c95847d98b8",
       "category": "industry",
       "family": "Vehicle market",
@@ -2412,8 +2428,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-28T15:00:19.722507+00:00",
-    "Europe": "2026-12-28T15:00:19.722507+00:00"
+    "China": "2026-12-29T14:09:16.670530+00:00",
+    "Europe": "2026-12-29T14:09:16.670530+00:00"
   },
-  "lastScan": "2026-12-28T15:00:19.722507+00:00"
+  "lastScan": "2026-12-29T14:09:16.670530+00:00"
 }
