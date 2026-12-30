@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-29",
-  "added": 1,
+  "revision": "2026-12-30",
+  "added": 2,
   "stories": [
     {
       "id": "story-f36840e704212e16130c",
@@ -2379,6 +2379,38 @@
       "family": "Climate & ventilation"
     },
     {
+      "id": "story-4aa29a52d0923c5bbca8",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-30",
+      "title": "Neue Campingbusse aus Polen: Wenduro setzt das Bad ins Heck",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/neuheiten/hinten-bad-vorne-lounge-campingbusse-mit-versteckten-betten-aus-polen/"
+        }
+      ],
+      "language": "de"
+    },
+    {
+      "id": "story-e414a8bed1e10f6180d8",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-29",
+      "title": "Top 5 Wohnwagen 2026: Die meistgeklickten Texte über Caravans",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/wohnwagen/neuheiten/top-5-wohnwagen-2026-die-meistgeklickten-caravans-des-jahres/"
+        }
+      ],
+      "language": "de"
+    },
+    {
       "id": "story-438c4f78d7496c25fea3",
       "category": "industry",
       "family": "Vehicle market",
@@ -2428,8 +2460,8 @@
     }
   ],
   "marketChecks": {
-    "China": "2026-12-29T14:09:16.670530+00:00",
-    "Europe": "2026-12-29T14:09:16.670530+00:00"
+    "China": "2026-12-30T13:19:39.677429+00:00",
+    "Europe": "2026-12-30T13:19:39.677429+00:00"
   },
-  "lastScan": "2026-12-29T14:09:16.670530+00:00"
+  "lastScan": "2026-12-30T13:19:39.677429+00:00"
 }
