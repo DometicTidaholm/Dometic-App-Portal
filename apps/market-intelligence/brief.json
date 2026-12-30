@@ -2385,14 +2385,19 @@
       "market": "Germany",
       "date": "2026-12-30",
       "title": "Neue Campingbusse aus Polen: Wenduro setzt das Bad ins Heck",
-      "summary": "",
+      "summary": "Polish converter Wenduro fits a full-width rear bathroom and a bed that folds down over the front lounge in both the Space and Comfort. The opening side windows come with blinds and insect screens.",
       "links": [
         {
           "name": "promobil",
           "url": "https://www.promobil.de/neuheiten/hinten-bad-vorne-lounge-campingbusse-mit-versteckten-betten-aus-polen/"
+        },
+        {
+          "name": "autoevolution · Wenduro Space",
+          "url": "https://www.autoevolution.com/news/this-camper-van-calls-upon-a-modern-and-clean-interior-with-a-murphy-bed-and-rear-bathroom-280260.html"
         }
       ],
-      "language": "de"
+      "language": "de",
+      "dometicRelevance": "The folding bed makes clearance around window handles and access to blinds worth checking in both daytime and sleeping layouts."
     },
     {
       "id": "story-e414a8bed1e10f6180d8",
@@ -2401,14 +2406,15 @@
       "market": "Germany",
       "date": "2026-12-29",
       "title": "Top 5 Wohnwagen 2026: Die meistgeklickten Texte über Caravans",
-      "summary": "",
+      "summary": "Promobil’s most-read caravan article of 2026 featured the Adria Adora 532 UL, which has a large opening panoramic window above the front lounge. The Dethleffs C.Fold concept ranked second.",
       "links": [
         {
           "name": "promobil",
           "url": "https://www.promobil.de/wohnwagen/neuheiten/top-5-wohnwagen-2026-die-meistgeklickten-caravans-des-jahres/"
         }
       ],
-      "language": "de"
+      "language": "de",
+      "dometicRelevance": "The Adora offers a useful benchmark for panoramic window design, though article views alone cannot establish buyer demand."
     },
     {
       "id": "story-438c4f78d7496c25fea3",
@@ -2417,14 +2423,15 @@
       "market": "Germany",
       "date": "2026-12-29",
       "title": "40.000 Dollar für einen Mini-Wohnwagen: Das bietet der Happier Camper HC1",
-      "summary": "",
+      "summary": "Happier Camper announced revised windows and a lighter frame for the 2027 HC1, a 4.09-metre caravan. Owners can rearrange the interior modules to create seating, beds, dining space or storage.",
       "links": [
         {
           "name": "promobil",
           "url": "https://www.promobil.de/wohnwagen/neuheiten/40-000-dollar-fuer-einen-mini-wohnwagen-das-bietet-der-happier-camper-hc1/"
         }
       ],
-      "language": "de"
+      "language": "de",
+      "dometicRelevance": "The HC1 offers a chance to compare how easily occupants can open windows and operate blinds as furniture moves around the cabin."
     },
     {
       "id": "story-e74a9a989c95847d98b8",
@@ -2433,14 +2440,15 @@
       "market": "Germany",
       "date": "2026-12-28",
       "title": "Türkischer Mini-Familien-Wohnwagen ab 19.999 Euro kommt nach Deutschland",
-      "summary": "",
+      "summary": "Turkish manufacturer Vail is offering the 4.86-metre 300 X in Germany from €19,999. The base caravan includes a panoramic window, while the Comfort package adds a second window.",
       "links": [
         {
           "name": "promobil",
           "url": "https://www.promobil.de/wohnwagen/neuheiten/vail-300-x-im-test-check-der-4-86-meter-mini-wohnwagen-kommt-nach-deutschland/"
         }
       ],
-      "language": "de"
+      "language": "de",
+      "dometicRelevance": "The share of buyers choosing Comfort or Comfort+ would help Dometic estimate the number of windows needed per 100 caravans."
     },
     {
       "id": "story-e4c03cfcb20375a6b317",
@@ -2449,14 +2457,15 @@
       "market": "Germany",
       "date": "2026-12-27",
       "title": "Hallo Fernweh und Reiselust: Die Top 5 Camper-Videos 2026",
-      "summary": "",
+      "summary": "Promobil’s five video favourites of 2026 include the Thule Outset towbar tent, Bürstner’s electrically extending storage cabinet and a hybrid Hyundai Staria concept with two sleeping spaces in its powered pop-up roof.",
       "links": [
         {
           "name": "promobil",
           "url": "https://www.promobil.de/weitere-ratgeber/die-5-top-videos-2026-diese-campingideen-lohnen-einen-zweiten-blick/"
         }
       ],
-      "language": "de"
+      "language": "de",
+      "dometicRelevance": "The Staria concept illustrates how a roof bed can limit space for rooflights and make side ventilation more important."
     }
   ],
   "marketChecks": {
