@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-30",
-  "added": 0,
+  "revision": "2027-01-01",
+  "added": 2,
   "stories": [
     {
       "id": "story-4aa29a52d0923c5bbca8",
@@ -2466,11 +2466,43 @@
         }
       ],
       "family": "Climate & ventilation"
+    },
+    {
+      "id": "story-552c9ec1bbc84c8407d1",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2027-01-01",
+      "title": "Fünf Schlafplätze im 4,85-Meter-Wohnmobil: Nuts RV Aletta Typ RE",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/neuheiten/nuts-rv-aletta-typ-re-fuenf-schlafplaetze-auf-4-85-metern/"
+        }
+      ],
+      "language": "de"
+    },
+    {
+      "id": "story-07d517ec1040c420ffb5",
+      "category": "industry",
+      "family": "Vehicle market",
+      "market": "Germany",
+      "date": "2026-12-31",
+      "title": "Brenner-Falle & Strom-Gefahr: 5 Vorsätze, die Camping 2027 besser machen",
+      "summary": "",
+      "links": [
+        {
+          "name": "promobil",
+          "url": "https://www.promobil.de/weitere-ratgeber/brenner-falle-strom-gefahr-5-vorsaetze-die-camping-2027-besser-machen/"
+        }
+      ],
+      "language": "de"
     }
   ],
   "marketChecks": {
-    "China": "2026-12-31T14:31:42.207187+00:00",
-    "Europe": "2026-12-31T14:31:42.207187+00:00"
+    "China": "2027-01-01T14:06:18.951246+00:00",
+    "Europe": "2027-01-01T14:06:18.951246+00:00"
   },
-  "lastScan": "2026-12-31T14:31:42.207187+00:00"
+  "lastScan": "2027-01-01T14:06:18.951246+00:00"
 }
