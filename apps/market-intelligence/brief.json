@@ -2474,14 +2474,15 @@
       "market": "Germany",
       "date": "2027-01-01",
       "title": "Fünf Schlafplätze im 4,85-Meter-Wohnmobil: Nuts RV Aletta Typ RE",
-      "summary": "",
+      "summary": "Built on a Toyota Camroad chassis, the 4.85-metre Nuts RV Aletta Type RE sleeps up to five. Its six-seat dinette converts into a 185 × 180 cm bed, supplementing a fixed bed above the cab.",
       "links": [
         {
           "name": "promobil",
           "url": "https://www.promobil.de/neuheiten/nuts-rv-aletta-typ-re-fuenf-schlafplaetze-auf-4-85-metern/"
         }
       ],
-      "language": "de"
+      "language": "de",
+      "dometicRelevance": "Dometic could use this layout to assess how easily occupants can reach window latches and blinds when the dinette becomes a bed."
     },
     {
       "id": "story-07d517ec1040c420ffb5",
@@ -2490,14 +2491,15 @@
       "market": "Germany",
       "date": "2026-12-31",
       "title": "Brenner-Falle & Strom-Gefahr: 5 Vorsätze, die Camping 2027 besser machen",
-      "summary": "",
+      "summary": "For the 2027 season, promobil revisited five of its most popular guides from 2026, covering campsite power, Brenner route weight checks, refillable gas cylinders, Fiat Ducato features and cooling without air conditioning. The cooling guide pairs roof ventilation with external window shades.",
       "links": [
         {
           "name": "promobil",
           "url": "https://www.promobil.de/weitere-ratgeber/brenner-falle-strom-gefahr-5-vorsaetze-die-camping-2027-besser-machen/"
         }
       ],
-      "language": "de"
+      "language": "de",
+      "dometicRelevance": "Dometic could show owners how to combine a roof fan with an open side window for cross-ventilation and use exterior shades to limit solar heat gain."
     }
   ],
   "marketChecks": {
